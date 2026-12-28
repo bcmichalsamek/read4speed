@@ -15,7 +15,9 @@ Course data is stored in `~/.read4speed/courses.json` (default JSON format).
 - **Name:** Bc. Michal Samek
 - **Email:** bc.michal.samek@gmail.com
 
-## Docs (Czech)
+## Odkazy
+
+- [Jak vypadal původní seriál a materiály (howitlooked)](docs/howitlooked.md)
 - [Rychločtení — seriál, kurz a metoda](docs/Rychlocteni.md)
 - [Výuka — metody rychločtení](docs/Vyuka.md)
 - [Aplikace — plánování Rust terminálního TUI](docs/Aplikace.md)
