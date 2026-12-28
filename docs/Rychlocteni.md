@@ -39,5 +39,4 @@ Projekt **read4speed** na tento seriál navazuje a dokumentuje jej.
 - **Racionální čtení** = širší soubor metod a strategií
   (rychlovyhledávání + rychločtení + rychlostudium).
 
-Viz [Výuka](Vyuka.md), [Aplikace](Aplikace.md) a
-[Čeština — databáze oprav](CzJazyk.md).
+Viz [Výuka](Vyuka.md) a [Aplikace](Aplikace.md).

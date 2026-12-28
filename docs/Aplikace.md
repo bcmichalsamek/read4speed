@@ -74,4 +74,3 @@ Databáze se ukládá na `~/.read4speed/courses.json` (na Windows pod
 
 - [Rychločtení](Rychlocteni.md)
 - [Výuka](Vyuka.md)
-- [Čeština — databáze oprav](CzJazyk.md)

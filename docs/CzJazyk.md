@@ -4,6 +4,9 @@ Toto je závazná databáze pro české texty v repozitáři (`README.md`, `AGEN
 `docs/*.md`). Před psaním čehokoliv českého ji načti; při kontrole ji používej
 jako seznam zakázaných forem a pravidel.
 
+Toto je interní soubor pro agenty (odkazuje se na něj `AGENTS.md`);
+nepřidávat do `README.md` ani do veřejných odkazů v `docs/*.md`.
+
 Zakázané tvary jsou zapsané v hranatých závorkách (regex), aby se v repozitáři
 nevyskytovaly ani jako příklady.
 
