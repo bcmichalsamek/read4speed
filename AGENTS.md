@@ -14,7 +14,8 @@ git branch -m main
 ## Structure
 - Standard GitHub layout: `.github/workflows/` for CI
 - Root-level `AGENTS.md`, `README.md`, `Cargo.toml`, `Cargo.lock`
-- Rust source in `src/main.rs`
+- Rust source in `src/main.rs`, build helper `scripts/build.sh`
+- `.github/workflows/ci.yml` (build/test), `.github/workflows/release.yml` (win64, linux-amd64, rpi64)
 - Thematic Czech docs in `docs/`: `Rychlocteni.md`, `Vyuka.md`, `Aplikace.md`, `CzJazyk.md`
 - Before writing Czech text, load `docs/CzJazyk.md` as the language database; `/goal` runs the language audit until zero violations.
 

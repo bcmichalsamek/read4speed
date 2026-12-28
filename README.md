@@ -26,6 +26,12 @@ Course data is stored in `~/.read4speed/courses.json` (default JSON format).
 - `cargo run -- install <owner/repo>` — install a course from GitHub by cloning the repo and parsing its `courses.json` (a local path is also accepted)
 - `cargo run -- run <id-or-number>` — run a course
 
+## Builds
+- `./scripts/build.sh setup` — install Rust targets and check linkers
+- `./scripts/build.sh local [all|win64|linux-amd64|rpi64]` — build and package into `dist/`
+- `./scripts/build.sh gh [all|win64|linux-amd64|rpi64]` — trigger the GitHub Actions release workflow
+- `.github/workflows/release.yml` builds artifacts for `win64`, `linux-amd64` and `rpi64` (64-bit Raspberry Pi OS)
+
 ## Data format (courses.json)
 Each course is a JSON object:
 ```json

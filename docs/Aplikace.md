@@ -70,6 +70,14 @@ Databáze se ukládá na `~/.read4speed/courses.json` (na Windows pod
 - **Testy a lekce**: kurz může obsahovat testy/lekce (plán).
 - **Jazyky**: rozhraní začíná česky, později anglicky.
 
+## Sestavení a vydání
+
+- `scripts/build.sh` podporuje režimy `setup`, `local` a `gh`.
+- `./scripts/build.sh local all` sestaví a zabalí `win64` (`.zip`),
+  `linux-amd64` a `rpi64` (`.tar.gz`) do `dist/`.
+- `.github/workflows/release.yml` sestaví stejné tři cíle v GitHub Actions;
+  při tagu `v*` navíc vytvoří GitHub Release s balíčky.
+
 ## Odkazy
 
 - [Rychločtení](Rychlocteni.md)
