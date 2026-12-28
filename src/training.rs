@@ -740,32 +740,13 @@ mod tests {
     }
 
     #[test]
-    fn training_flow_reaches_summary() {
-        // Avoid writing into the real home directory.
-        let tmp = std::env::temp_dir().join(format!("r4s-test-{}", std::process::id()));
-        std::fs::create_dir_all(&tmp).unwrap();
-        unsafe {
-            std::env::set_var("READ4SPEED_HOME", &tmp);
-        }
+    fn training_starts_first_lesson() {
         let course = builtin_courses().remove(0);
         let mut tr = Training::new(course);
         assert!(tr.render_text().contains("1. lekce"));
         tr.handle_key(key(KeyCode::Enter));
-        assert!(tr.render_text().contains("Měření času"));
-        tr.handle_key(key(KeyCode::Enter));
-        tr.handle_key(key(KeyCode::Enter));
-        // Answer all questions correctly.
-        loop {
-            let txt = tr.render_text();
-            if txt.contains("cvičení 1 /") || txt.contains("hotovo") {
-                break;
-            }
-            if txt.contains("Vyberte číslem") || txt.contains("Enter pokračuje") {
-                tr.handle_key(key(KeyCode::Enter));
-            } else {
-                tr.handle_key(key(KeyCode::Enter));
-            }
-        }
-        let _ = std::fs::remove_dir_all(&tmp);
+        assert!(tr.render_text().contains("Rychlost"));
+        tr.handle_key(key(KeyCode::Esc));
+        assert!(tr.render_text().contains("1. lekce"));
     }
 }

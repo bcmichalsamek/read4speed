@@ -3,37 +3,63 @@
 ## Souhrn
 
 **read4speed** je Rust program s minimálním prostředím: standardní
-knihovna + `serde`/`serde_json` pro JSON databázi a `ratatui`/`crossterm`
-pro terminální rozhraní. Obsahuje funkční CLI a terminální TUI.
+knihovna + `serde`/`serde_json` pro JSON databázi, `ratatui`/`crossterm`
+pro terminální rozhraní a `zip`/`tar`/`flate2` pro čtení archivů. Obsahuje
+funkční CLI, terminální TUI a vestavěný kurz.
 
 ## Funkce (implementované)
 
-- `read4speed list` — vypíše nainstalované kurzy.
-- `read4speed install <owner/repo>` — naklonuje repozitář z GitHubu (nebo
-  z lokální cesty), najde v něm `courses.json`, načte kurzy a sloučí je
+- `read4speed list` — vypíše nainstalované kurzy, včetně vestavěného
+  kurzu **Kurs rychlého čtení**.
+- `read4speed install <source>` — nainstaluje kurz z GitHubu
+  (`owner/repo`), z URL, z lokálního archivu (zip, tar, tar.gz) nebo z
+  lokální cesty. Najde v zdroji `courses.json`, načte kurzy a sloučí je
   do lokální databáze (bez duplicit podle `id`).
+- `read4speed update [id-or-number]` — obnoví nainstalované kurzy ze
+  zdrojů uložených v poli `path` nebo `github`.
+- `read4speed uninstall <id-or-number>` — odstraní z nainstalovaného
+  kurzu (vestavěný kurz zůstává dostupný).
 - `read4speed run <id-or-number>` — spustí kurz podle ID nebo čísla.
+  V terminálu spustí interaktivní trénink, jinak vypíše přehled.
 - `read4speed` / `help` — zobrazí pomoc.
+- `--retro` — start režimu s původním vzhledem; v TUI se mění klávesou
+  F2.
 
-## Funkce TUI (implementováno)
+## Funkce TUI (implementované)
 
 Spustit bez argumentů v terminálu (`read4speed`; detekce
 `stdin.is_terminal()`):
 
 - Seznam kurzů (vybraný kurz zvýrazněn `>`).
-- `j` / `k` (nebo šipky) — posun výběru, `Enter` — detail kurzu
-  (`id`, `title`, `description`, `github`, `path`).
-- `r` v detailu — spuštění kurzu, `Esc` — zpět na seznam.
-- `i` — instalace kurzu přímo z TUI (textový vstup pro `owner/repo`
-  nebo lokální cestu).
-- `q` — ukončení.
+- `j` / `k` (nebo šipky) — posun výběru, `Enter` — detail kurzu.
+- V detailu: `r` — spustit trénink kurzu, `u` — obnovit kurz ze zdroje,
+  `d` — začít odinstalovat (potvrzení `y`), `Esc`/`Enter` — zpět na seznam.
+- `i` — instalace kurzů přímo z TUI (textový vstup pro zdroj).
+- Přehrání tréninku: seznam lekcí, čtení s měřením času, otázky,
+  cvičení, shrnutí a uložení do `~/.read4speed/progress.json`.
+- `F2` — přepnout mezi čistým a retro vzhledem.
 
 Použito: `ratatui::try_init()` / `restore()`, vykreslení přes `Paragraph`.
 
-## Funkce plánované pro TUI
+## Trénink (implementovaný)
 
-- Přejíždění mezi kurzy a jejich testy / lekcemi.
-- Více typů testů (časované, výběr, cvičení z repozitáře).
+Trénink kurzů s lekcemi a cvičeními funguje takto:
+
+1. Vybere se lekce z seznamu; lekce s postupem označen `[x]`.
+2. Čtení: text lekce se zobrazí a Enter zapne měření času; druhý
+   Enter zastaví čas a přejde na otázky. Rychlost čtení je počet
+   slov dělený časem.
+3. Otázky: vybírá se odpověď (číslem nebo `j`/`k`), po potvrzení se
+   zobrazí správná odpověď a vysvětlení. Skóre je procento správných
+   odpověďí.
+4. Cvičení: typy jsou `practice` (ukázka a pokračování Enterem),
+   `blocks` (slova jsou zobrazována po jednom v pevném rytmu) a
+   `count`/`choice` (otázka s odpovědí nebo možností).
+5. Shrnutí ukazuje rychlost, skóre, výsledek cvičení a stav postupu.
+   Zbývá se vycítit do `~/.read4speed/progress.json`.
+
+Postup ukládá pokusy, nejlepší rychlost a nejlepší skóre na úrovni
+kurzu i lekce.
 
 ## Datový model (courses.json)
 
@@ -44,41 +70,48 @@ Každý kurz je JSON objekt:
   "id": "example-course",
   "title": "Example Course",
   "description": "First exercise description",
+  "language": "cs",
   "github": "owner/repo",
   "installed": true,
-  "path": null
+  "path": null,
+  "lessons": []
 }
 ```
 
-Databáze se ukládá na `~/.read4speed/courses.json` (na Windows pod
-`USERPROFILE`).
+Pole `language`, `github`, `installed`, `path` a `lessons` mají výchozí
+hodnoty, takže starší soubory se stále načtou. Výběr zdroje pro
+aktualizaci pochází z polí `path` nebo `github`.
 
-## Instalace kurzů z repozitářů
+Každá lekce má `id`, `title`, `summary`, volitelný `reading` (s `text`
+a `questions`) a `exercises`. Otázka má `prompt`, `options`, `answer`
+(index správné možnosti) a volitelně `explanation`.
 
-- Kurz je reprezentován repozitářem (git repo) s `courses.json`.
-- Instalace: `git clone --depth 1 <url> <tmp>` → najít `courses.json`
-  rekurzivně → načíst do `Vec<Course>` → sloučit do lokální databáze
-  (bez duplicit podle `id`).
-- Lokální cesty jsou přijaty jako vstup (např. `./mycourse.git`).
+## Instalace kurzů z různých zdrojů
 
-## Další postup
+- Lokální cesta (soubor `courses.json` ve složce) se načte přímo.
+- Lokální soubor `courses.json`, `.zip`, `.tar` nebo `.tar.gz` se
+  přečte přímo nebo z archivu do dočasného adresáře.
+- URL se stáhne do dočasného souboru a zpracuje podle obsahu.
+- `owner/repo` se klonuje přes `git`; zdroj uloží cestu nebo URL v
+  poli `path`, takže pozdější aktualizace funguje i bez opětovného
+  zadávání zdroje.
 
-- **Ukládání**: JSON databáze (implementováno); plánuje se rozšíření o
-  další formáty a správa kurzů jako samostatných repozitářů.
-- **Stažení a instalace z webu**: instalace z GitHubu přes `git clone`
-  (implementováno); plánována podpora archivů (zip/tar) a HTTP download.
-- **Testy a lekce**: kurz může obsahovat testy/lekce (plán).
-- **Jazyky**: rozhraní začíná česky, později anglicky.
+## Retro vzhled
+
+Režim s původním vzhledem vykresluje obsah do obdélníku s poměrem 4:3
+a upřednostňuje československé televize barvy: tmavě modré pozadí,
+světlý text a červený rámec. Výchozí vzhled zůstává čistý.
 
 ## Sestavení a vydání
 
 - `scripts/build.sh` podporuje režimy `setup`, `local` a `gh`.
 - `./scripts/build.sh local all` sestaví a zabalí `win64` (`.zip`),
   `linux-amd64` a `rpi64` (`.tar.gz`) do `dist/`.
-- `.github/workflows/release.yml` sestaví stejné tři cíle v GitHub Actions;
-  při tagu `v*` navíc vytvoří GitHub Release s balíčky.
+- `.github/workflows/release.yml` sestaví stejné tři cíle v GitHub
+  Actions; při tagu `v*` navíc vytvoří GitHub Release s balíčky.
 
 ## Odkazy
 
 - [Rychločtení](Rychlocteni.md)
 - [Výuka](Vyuka.md)
+- [Jak vypadal původní seriál a materiály](howitlooked.md)
