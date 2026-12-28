@@ -23,7 +23,7 @@ git branch -m main
 ## Rust app commands
 - `cargo build` — build the binary
 - `cargo run -- list` — list installed courses
-- `cargo run -- install <owner/repo>` — install a course from GitHub (placeholder: adds course entry)
+- `cargo run -- install <owner/repo>` — install a course from GitHub by cloning the repo and parsing its `courses.json` (a local path is also accepted). Courses are deduped by `id` on merge.
 - `cargo run -- run <id-or-number>` — run a course
 
 ## Course data

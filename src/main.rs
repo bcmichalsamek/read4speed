@@ -1,5 +1,6 @@
 use std::env;
-use std::path::PathBuf;
+use std::io;
+use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 
@@ -43,6 +44,85 @@ fn save_courses(courses: &[Course]) {
         let _ = std::fs::create_dir_all(p);
     }
     let _ = std::fs::write(&data_path(), serde_json::to_string_pretty(courses).unwrap_or_default());
+}
+
+/// Recursively find a file by name under a directory.
+fn find_file_recursive(dir: &Path, name: &str) -> Option<PathBuf> {
+    if dir.is_file() {
+        if dir.file_name().map(|f| f == name).unwrap_or(false) {
+            return Some(dir.to_path_buf());
+        }
+        return None;
+    }
+    if let Ok(entries) = std::fs::read_dir(dir) {
+        for entry in entries.flatten() {
+            let path = entry.path();
+            if let Some(found) = find_file_recursive(&path, name) {
+                return Some(found);
+            }
+        }
+    }
+    None
+}
+
+/// Clone a repo (GitHub URL or local path) and return parsed courses from its courses.json.
+fn install_from_git(repo: &str) -> io::Result<Vec<Course>> {
+    // Determine URL: if it looks like a path, use as-is; otherwise assume owner/repo on GitHub.
+    let url = if repo.contains("://") || repo.starts_with('/') || repo.starts_with('.') {
+        repo.to_string()
+    } else {
+        format!("https://github.com/{repo}.git")
+    };
+
+    // Create a unique temp directory for the clone
+    let tmp = std::env::temp_dir().join(format!("read4speed-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&tmp);
+
+    // Clone
+    let status = std::process::Command::new("git")
+        .args(["clone", "--depth", "1", &url])
+        .arg(&tmp)
+        .status()
+        .map_err(|e| io::Error::new(io::ErrorKind::Other, e.to_string()))?;
+    if !status.success() {
+        let _ = std::fs::remove_dir_all(&tmp);
+        return Err(io::Error::new(io::ErrorKind::Other, format!("git clone failed for {repo}")));
+    }
+
+    // Find courses.json in the cloned repo
+    let courses_json_path = match find_file_recursive(&tmp, "courses.json") {
+        Some(p) => p,
+        None => {
+            let _ = std::fs::remove_dir_all(&tmp);
+            return Err(io::Error::new(io::ErrorKind::Other, format!("courses.json not found in {repo}")));
+        }
+    };
+
+    // Parse courses.json (expect a JSON array of Course objects)
+    let content = std::fs::read_to_string(&courses_json_path)
+        .map_err(|e| io::Error::new(io::ErrorKind::Other, e.to_string()))?;
+    let mut fetched: Vec<Course> = serde_json::from_str(&content)
+        .map_err(|e| io::Error::new(io::ErrorKind::Other, format!("failed to parse courses.json: {e}")))?;
+
+    // Mark courses as installed and set their source repo
+    for c in fetched.iter_mut() {
+        c.installed = true;
+        c.path = Some(repo.to_string());
+    }
+
+    // Merge into local data (dedup by id, keep first occurrence)
+    let mut courses = load_courses();
+    for c in fetched {
+        if !courses.iter().any(|x| x.id == c.id) {
+            courses.push(c);
+        }
+    }
+    save_courses(&courses);
+
+    // Cleanup
+    let _ = std::fs::remove_dir_all(&tmp);
+
+    Ok(courses)
 }
 
 /// Print help
@@ -90,22 +170,15 @@ fn main() {
             }
             let repo = &args[2];
             println!("Installing course from GitHub: {repo}");
-            // TODO: clone from GitHub, parse courses.json, merge, save
-            // For now: just add a placeholder course if not already present
-            let mut courses = load_courses();
-            let new_id = format!("gh_{}", repo.replace('/', "_"));
-            if !courses.iter().any(|c| c.id == new_id) {
-                courses.push(Course {
-                    id: new_id,
-                    title: repo.to_string(),
-                    description: format!("Course from GitHub: {repo}"),
-                    github: Some(repo.clone()),
-                    installed: true,
-                    path: None,
-                });
-                save_courses(&courses);
+            match install_from_git(repo) {
+                Ok(courses) => {
+                    println!("Installed {} course(s) from {repo}.", courses.len());
+                    println!("Course installed. Use 'list' to see it.");
+                }
+                Err(e) => {
+                    eprintln!("Install failed: {e}");
+                }
             }
-            println!("Course installed. Use 'list' to see it.");
         }
         "run" => {
             if args.len() < 3 {

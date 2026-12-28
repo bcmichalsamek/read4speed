@@ -19,7 +19,7 @@ A minimal Rust CLI application (`read4speed`) manages courses stored in a JSON f
 Commands:
 - `read4speed` — show help
 - `read4speed list` — list installed courses
-- `read4speed install <owner/repo>` — install a course from GitHub
+- `read4speed install <owner/repo>` — install a course from GitHub by cloning the repo and parsing its `courses.json` (a local path is also accepted)
 - `read4speed run <id-or-number>` — run a course
 
 ## Data format (courses.json)
