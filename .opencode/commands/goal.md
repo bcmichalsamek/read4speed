@@ -11,8 +11,8 @@ Načti `docs/CzJazyk.md` jako závaznou databázi češtiny. Pak projdi kriticky
    8bitových projektech, žádné vychvalování autora ani sebechvála; autor
    je zmíněn jen decentně v `README.md` (jméno, e-mail).
 3. Detekce úspěchu — všechno musí být zelené:
-   - `grep -niE '\b(kloní|slučí|slučit|ztrátil|tvořívost|pláno)\b' README.md AGENTS.md docs/*.md --exclude=CzJazyk.md` → nula nálezů
-   - `grep -niE '^#+ .*(Rychloctení|Vyuka)|\[[^]]*(Rychloctení|Vyuka)[^]]*\]|„[^“]*"' README.md AGENTS.md docs/*.md --exclude=CzJazyk.md` → nula nálezů
+   - `grep -niE '\b(klon[í]|slu[č]í|slu[č]it|ztr[á]til|tvo[ř]ívost|plá[n]o|aut[o]ri)\b' README.md AGENTS.md docs/*.md` → nula nálezů
+   - `grep -niE '^#+ .*(Rychloc[t]ení|Vy[u]ka)|\[[^]]*(Rychloc[t]ení|Vy[u]ka)[^]]*\]|„[^“]*"' README.md AGENTS.md docs/*.md` → nula nálezů
    - každý odkaz `docs/...` v `README.md` a `docs/*.md` existuje
    - `cargo build` bez chyb a warningů, `cargo test` bez selhání
    - `git status --porcelain` je prázdné a `git rev-parse HEAD` sedí s `git ls-remote origin HEAD`

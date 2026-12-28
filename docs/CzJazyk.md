@@ -4,27 +4,30 @@ Toto je závazná databáze pro české texty v repozitáři (`README.md`, `AGEN
 `docs/*.md`). Před psaním čehokoliv českého ji načti; při kontrole ji používej
 jako seznam zakázaných forem a pravidel.
 
+Zakázané tvary jsou zapsané v hranatých závorkách (regex), aby se v repozitáři
+nevyskytovaly ani jako příklady.
+
 ## Opravy slov a tvarů
 
-| Špatně | Správně | Poznámka |
+| Zakázaný tvar | Správně | Poznámka |
 | --- | --- | --- |
-| kloní | naklonuje | `naklonuje repozitář` |
-| slučí | sloučí | `sloučí kurzy do databáze` |
-| slučit | sloučit | infinitiv stejného slovesa |
-| ztrátil | ztratil | `aniž by ztratil smysl` |
-| tvořívost | tvořivost | |
-| pláno | plánuje se / plánováno | `plánována podpora`, `plánuje se rozšíření` |
-| Rychloctení | Rychločtení | v nadpisech i v popiscích odkazů |
-| Vyuka | Výuka | v nadpisech i v popiscích odkazů |
-| „text" | „text“ | české uvozovky mají obě čárky nahoře |
-| autori | autoři | |
+| `klon[í]` | naklonuje | `naklonuje repozitář` |
+| `slu[č]í` | sloučí | `sloučí kurzy do databáze` |
+| `slu[č]it` | sloučit | infinitiv stejného slovesa |
+| `ztr[á]til` | ztratil | `aniž by ztratil smysl` |
+| `tvo[ř]ívost` | tvořivost | |
+| `plá[n]o` | plánuje se / plánováno | `plánována podpora`, `plánuje se rozšíření` |
+| `Rychloc[t]ení` | Rychločtení | v nadpisech i v popiscích odkazů |
+| `Vy[u]ka` | Výuka | v nadpisech i v popiscích odkazů |
+| `aut[o]ri` | autoři | |
+| otevřená „ + rovná uvozovka | `„text“` | české uvozovky mají obě čárky nahoře |
 
 ## Styl a tón
 
-- Věcně, stručně, bez kázání, bez pouček typu „nedělej toto" a bez patosu.
-- Žádné vychvalování autora ani sebechvála v dokumentaci: žádné „35+ let",
-  „několikanásobný nárůst", „nejlepší věc, jakou se kdy naučil", „RAM vs.
-  procesor". Autor je zmíněn jen decentně v `README.md` (jméno, e-mail).
+- Věcně, stručně, bez kázání, bez pouček typu „nedělej toto“ a bez patosu.
+- Žádné vychvalování autora ani sebechvála v dokumentaci: žádné „35+ let“,
+  „několikanásobný nárůst“, „nejlepší věc, jakou se kdy naučil“, „RAM vs.
+  procesor“. Autor je zmíněn jen decentně v `README.md` (jméno, e-mail).
 - Žádné vymýšlené souvislosti se ZX Spectrum ani odkazy na cizí 8bitové
   projekty.
 - Anglické termíny ponechávej jen tam, kde jsou zavedené (`CLI`, `TUI`,
@@ -35,5 +38,5 @@ jako seznam zakázaných forem a pravidel.
 
 ## Pravidlo údržby
 
-Každá nová chyba nalezená při kontrole se přidá do tabulky výše, opraví se
-všude v repozitáři a znovu se ověří, že se už neobjevuje.
+Každá nová chyba nalezená při kontrole se přidá do tabulky výše (maskovaně),
+opraví se všude v repozitáři a znovu se ověří, že se už neobjevuje.
