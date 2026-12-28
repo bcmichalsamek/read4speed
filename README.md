@@ -1,6 +1,6 @@
 # read4speed
 
-Rust-based course manager for the speed reading training materials (1980s Czech TV serial, ZX Spectrum exercise programs).
+Rust-based course manager for the speed reading training materials (1980s Czech TV serial *Kurs rychločtení*).
 
 ## What it does
 
@@ -18,7 +18,6 @@ Course data is stored in `~/.read4speed/courses.json` (default JSON format).
 ## Docs (Czech)
 - [Rychloctení — seriál, kurz a metoda](docs/Rychlocteni.md)
 - [Vyuka — metody rychloctení](docs/Vyuka.md)
-- [Zx Spectrum — 8-bit cvičení seriálu](docs/ZxSpectrum.md)
 - [Aplikace — plánování Rust terminálního TUI](docs/Aplikace.md)
 
 ## Rust app commands

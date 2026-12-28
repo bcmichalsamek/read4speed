@@ -77,4 +77,3 @@ Databáze se ukládá na `~/.read4speed/courses.json` (na Windows pod
 
 - [Rychloctení](Rychlocteni.md)
 - [Vyuka](Vyuka.md)
-- [ZxSpectrum](ZxSpectrum.md)

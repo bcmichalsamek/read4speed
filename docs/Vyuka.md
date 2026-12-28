@@ -15,8 +15,7 @@ prvky metody jsou:
 - **„SIMD for MIND"** — obrat použitý v seriálu pro trénink duševních
   schopností.
 
-## Praktické programy
+## Praktický trénink
 
-Trénink probíhal kombinací textových cvičení a programů pro 8-bitní
-ZX Spectrum, které byly reálné funkční programy (viz
-[ZxSpectrum](ZxSpectrum.md)).
+Trénink probíhal kombinací textových cvičení, rychlovyhledávání a
+práce s pamětí.

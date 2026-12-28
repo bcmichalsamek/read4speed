@@ -2,39 +2,30 @@
 
 ## Televizní seriál v Československu (80. léta)
 
-Existuje reálný historický základ propojení televizního kurzu
-rychločtení a 8-bitového počítače:
-
 - **David Gruber** připravil v roce 1985 námět a scénář **desetidílného
   vzdělávacího seriálu „Kurs rychlého čtení"** pro Československou
   televizi, redakci Publicistiky, dokumentaristiky a vzdělávání,
   **Studio Ostrava** (vyrobeno 1986, vysíláno 1987); seriál také
   moderoval.
-- **Díly seriálu byly doprovázeny dálkovým přenosem softwaru k
-  rychločtení** — tehdejší televizní diváci mohli cvičící programy
-  nahrát do domácích 8-bitových počítačů (včetně ZX Spectrum).
-- Tentýž autor později sestavil i desetidílný seriál „Kurz rychlého
-  čtení" s moderátorkou Evou Jurinovou v TV Metropol (2011).
+- V 80. letech vycházely jeho kurzy rychločtení v *Mladém světě*,
+  *Československé televizi*, *Květech* a *Technickém týdeníku* i na
+  Slovensku.
+- Později sestavil i desetidílný seriál „Kurz rychlého čtení" s
+  moderátorkou Evou Jurinovou v TV Metropol (2011).
 
 Projekt **read4speed** na tento seriál navazuje a dokumentuje jej.
 
-## Od tachystoskopu k dálkovému přenosu: stručná historie
+## Od tachystoskopu k dnešku: stručná historie
 
-- **1920–1929 (USA):** psychologické pokusy s tachystoskopem ukázaly,
-  že trénovaný člověk rozpozná i velmi krátce zobrazený obraz;
-  Walter B. Pitkin vydal *The Art of Rapid Reading* (1929), kurzy
-  vznikaly na Harvardu a University of Texas v Austinu.
+- **1920–1929 (USA):** pokusy s tachystoskopem; Walter B. Pitkin vydal
+  *The Art of Rapid Reading* (1929), kurzy vznikaly na Harvardu a
+  University of Texas v Austinu.
 - **50.–60. léta:** Evelyn Woodová z University of Utah zpopularizovala
-  *Evelyn Wood Speed Reading Dynamics* (pomocné pohyby rukou; kurzy
-  navštěvovali i zaměstnanci Bílého domu).
+  *Evelyn Wood Speed Reading Dynamics*.
 - **1972:** český překlad Wolfganga Zielkeho *Čteme rychleji, čteme
   lépe* zavedl v češtině termín „rychlé čtení" / „rychločtení".
 - **1980:** Jozef Mistrík (Univerzita Komenského, Bratislava) vydal
   *Rýchle čítanie*.
-- **80. léta (ČSSR):** David Gruber vydávals kurzy v *Mladém světě*,
-  *Československé televizi*, *Květech*, *Technickém týdeníku* a na
-  Slovensku a natočil výše uvedený televizní seriál s přenosem
-  softwaru.
 - **2012:** v ČR vznikla online aplikace *Rozečti.se* (Nápad roku).
 - **2022:** vyšel kritický článek Jana Kohuta odkazující se na výzkum
   Keitha Raynera (omezení fovey, subvokalizace, hranice kolem
@@ -48,11 +39,4 @@ Projekt **read4speed** na tento seriál navazuje a dokumentuje jej.
 - **Racionální čtení** = širší soubor metod a strategií
   (rychlovyhledávání + rychločtení + rychlostudium).
 
-## Souvislé projekty na GitHub (průzkum)
-
-- `mrcook/retroio` — CLI pro čtení 8-bitních disků a pásek (ZX Spectrum, C64, Amstrad).
-- `mrpjevans/zxscanner2` — skript pro čtení ZX Spectrum klávesnice.
-- `Centurix/AFXReader`, `ha1tch/plus3`, `oldbit-com/Spectron.Files` —
-  čtení formátů ZX Spectrum.
-
-Viz [ZxSpectrum](ZxSpectrum.md), [Vyuka](Vyuka.md) a [Aplikace](Aplikace.md).
+Viz [Vyuka](Vyuka.md) a [Aplikace](Aplikace.md).

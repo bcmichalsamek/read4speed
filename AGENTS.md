@@ -1,7 +1,7 @@
 # AGENTS.md
 
 ## Repository purpose
-Rust-based course manager for speed reading training materials (1980s Czech TV serial, ZX Spectrum exercise programs). CLI + terminal TUI (`read4speed`); course data in JSON.
+Rust-based course manager for speed reading training materials (1980s Czech TV serial *Kurs rychločtení*). CLI + terminal TUI (`read4speed`); course data in JSON.
 
 ## Initialization
 ```bash
@@ -15,7 +15,7 @@ git branch -m main
 - Standard GitHub layout: `.github/workflows/` for CI
 - Root-level `AGENTS.md`, `README.md`, `Cargo.toml`, `Cargo.lock`
 - Rust source in `src/main.rs`
-- Thematic Czech docs in `docs/`: `Rychlocteni.md`, `Vyuka.md`, `ZxSpectrum.md`, `Aplikace.md`
+- Thematic Czech docs in `docs/`: `Rychlocteni.md`, `Vyuka.md`, `Aplikace.md`
 
 ## Rust app commands
 - `cargo build` — build the binary
