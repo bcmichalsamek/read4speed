@@ -36,3 +36,10 @@ If you need to confirm the repository's purpose or author, check:
 - `AGENTS.md` first line
 - Git config user name/email
 - Any `README*` files for mission statements
+
+## AI development context
+- This repo is worked on using **opencode 2 (almost vanilla)** — minimal customizations, standard OpenCode behavior.
+- Models used: **free opencode / openrouter models**, specifically avoiding well-known dominant models; currently not using DeepSeek as the default.
+- Cloud: work is primarily local/cloud-light; no large orchestra of agents or complex orchestration.
+- Workflow: uses `/goal` for task definition — no other orchestration frameworks or custom agent pipelines.
+- Testing: leverages free/open router model testing capabilities within the opencode framework.
