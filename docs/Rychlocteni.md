@@ -31,7 +31,7 @@ Projekt **read4speed** na tento seriál navazuje a dokumentuje jej.
   Keitha Raynera (omezení fovey, subvokalizace, hranice kolem
   400–500 slov/min u běžného čtení).
 
-## Termíny
+## Pojmy
 
 - **Rychločtení** = metoda vnímání textu očima a jeho myšlenkového
   zpracování, při které se zvyšuje rychlost zároveň s lepším

@@ -11,7 +11,7 @@ pro terminální rozhraní. Obsahuje funkční CLI a terminální TUI.
 - `read4speed list` — vypíše nainstalované kurzy.
 - `read4speed install <owner/repo>` — naklonuje repozitář z GitHubu (nebo
   z lokální cesty), najde v něm `courses.json`, načte kurzy a sloučí je
-  do lokální databáze (dedup podle `id`).
+  do lokální databáze (bez duplicit podle `id`).
 - `read4speed run <id-or-number>` — spustí kurz podle ID nebo čísla.
 - `read4speed` / `help` — zobrazí pomoc.
 
@@ -58,14 +58,14 @@ Databáze se ukládá na `~/.read4speed/courses.json` (na Windows pod
 - Kurz je reprezentován repozitářem (git repo) s `courses.json`.
 - Instalace: `git clone --depth 1 <url> <tmp>` → najít `courses.json`
   rekurzivně → načíst do `Vec<Course>` → sloučit do lokální databáze
-  (dedup podle `id`).
+  (bez duplicit podle `id`).
 - Lokální cesty jsou přijaty jako vstup (např. `./mycourse.git`).
 
-## Roadmap a plánované funkce
+## Další postup
 
-- **Storage**: JSON databáze (implementováno); plánuje se rozšíření o
+- **Ukládání**: JSON databáze (implementováno); plánuje se rozšíření o
   další formáty a správa kurzů jako samostatných repozitářů.
-- **Web download / install**: instalace z GitHubu přes `git clone`
+- **Stažení a instalace z webu**: instalace z GitHubu přes `git clone`
   (implementováno); plánována podpora archivů (zip/tar) a HTTP download.
 - **Testy a lekce**: kurz může obsahovat testy/lekce (plán).
 - **Jazyky**: rozhraní začíná česky, později anglicky.

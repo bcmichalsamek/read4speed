@@ -20,6 +20,10 @@ nevyskytovaly ani jako příklady.
 | `Rychloc[t]ení` | Rychločtení | v nadpisech i v popiscích odkazů |
 | `Vy[u]ka` | Výuka | v nadpisech i v popiscích odkazů |
 | `aut[o]ri` | autoři | |
+| `Term[i]ny` | Pojmy | při výčtu definic |
+| `ded[up]` | bez duplicit | |
+| `Stor[age]` | Ukládání | název sekce v českém textu |
+| `Roadm[ap]` | Další postup | název sekce v českém textu |
 | otevřená „ + rovná uvozovka | `„text“` | české uvozovky mají obě čárky nahoře |
 
 ## Styl a tón

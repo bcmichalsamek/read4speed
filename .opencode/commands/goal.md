@@ -1,5 +1,5 @@
 ---
-description: Audit Czech text against docs/CzJazyk.md, fix everything, verify success
+description: Audit češtiny podle docs/CzJazyk.md, oprava a ověření nuly chyb
 ---
 
 Načti `docs/CzJazyk.md` jako závaznou databázi češtiny. Pak projdi kriticky
@@ -11,7 +11,7 @@ Načti `docs/CzJazyk.md` jako závaznou databázi češtiny. Pak projdi kriticky
    8bitových projektech, žádné vychvalování autora ani sebechvála; autor
    je zmíněn jen decentně v `README.md` (jméno, e-mail).
 3. Detekce úspěchu — všechno musí být zelené:
-   - `grep -niE '\b(klon[í]|slu[č]í|slu[č]it|ztr[á]til|tvo[ř]ívost|plá[n]o|aut[o]ri)\b' README.md AGENTS.md docs/*.md` → nula nálezů
+   - `grep -niE '\b(klon[í]|slu[č]í|slu[č]it|ztr[á]til|tvo[ř]ívost|plá[n]o|aut[o]ri|Term[i]ny|ded[up]|Stor[age]|Roadm[ap])\b' README.md AGENTS.md docs/*.md` → nula nálezů
    - `grep -niE '^#+ .*(Rychloc[t]ení|Vy[u]ka)|\[[^]]*(Rychloc[t]ení|Vy[u]ka)[^]]*\]|„[^“]*"' README.md AGENTS.md docs/*.md` → nula nálezů
    - každý odkaz `docs/...` v `README.md` a `docs/*.md` existuje
    - `cargo build` bez chyb a warningů, `cargo test` bez selhání
