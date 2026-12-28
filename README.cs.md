@@ -39,6 +39,16 @@ cargo build --release
 - `t` / `F2`: přepnout barvy/vzhled
 - `q`: konec
 
+## Formát kurzu
+
+Kurzy jsou JSON (pole nebo jeden objekt). Vestavěné kurzy používají soubory s příponou jazyka (`name.cs.json`). Postup se ukládá zvlášť.
+
+## Experimentální média
+
+- Obrázkové úlohy umí ASCII náhled (`chafa`/`jp2a`/`img2txt`, záloha: Python PIL).
+- K úlohám lze připojit terminálové záznamy (`.cast`, asciinema).
+- Ukázková média Star Trek jsou v `media/star-trek-vedomosti/` (viz atribuce).
+
 ## Dokumentace
 
 - [Jak vypadal původní seriál a materiály (howitlooked)](docs/howitlooked.md)

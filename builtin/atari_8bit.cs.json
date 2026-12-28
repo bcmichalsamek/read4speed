@@ -12,80 +12,534 @@
         "id": "a8-1-hardware",
         "title": "1. Osmibitové Atari",
         "summary": "Základní orientace v rodině Atari 8-bit.",
-        "reading": {"text":"Rodina osmibitových počítačů Atari začala modely Atari 400 a Atari 800 v roce 1979. Stroje používaly procesor 6502 a vlastní obvody pro grafiku a zvuk. Díky tomu uměly barevnou grafiku i zvuky, které byly na svou dobu velmi výrazné. Programy se načítaly z kazet, disků i cartridge. Hry tvořily velkou část nabídky softwaru.","questions":[
-          {"prompt":"Kdy se objevily modely Atari 400 a 800?","options":["1979","1989","1969","1995"],"answer":0,"explanation":"Atari 400/800 vyšly v roce 1979."},
-          {"prompt":"Jaký procesor používaly osmibitové Atari?","options":["6502","8086","Z80","ARM"],"answer":0,"explanation":"Používaly procesor 6502."},
-          {"prompt":"Odkud se programy načítaly?","options":["Pouze z internetu","Z kazet, disků i cartridge","Pouze z papíru","Jen z CD"],"answer":1,"explanation":"Software běžel z kazet, disků i cartridge."}
-        ]},
-        "exercises":[
-          {"title":"Rok","instructions":"Napište rok uvedení Atari 400/800.","body":"","kind":"count","answer":"1979","explanation":"Správný rok je 1979."}
+        "reading": {
+          "text": "Rodina osmibitových počítačů Atari začala modely Atari 400 a Atari 800 v roce 1979. Stroje používaly procesor 6502 a vlastní obvody pro grafiku a zvuk. Díky tomu uměly barevnou grafiku i zvuky, které byly na svou dobu velmi výrazné. Programy se načítaly z kazet, disků i cartridge. Hry tvořily velkou část nabídky softwaru.",
+          "questions": [
+            {
+              "prompt": "Kdy se objevily modely Atari 400 a 800?",
+              "options": [
+                "1979",
+                "1989",
+                "1969",
+                "1995"
+              ],
+              "answer": 0,
+              "explanation": "Atari 400/800 vyšly v roce 1979."
+            },
+            {
+              "prompt": "Jaký procesor používaly osmibitové Atari?",
+              "options": [
+                "6502",
+                "8086",
+                "Z80",
+                "ARM"
+              ],
+              "answer": 0,
+              "explanation": "Používaly procesor 6502."
+            },
+            {
+              "prompt": "Odkud se programy načítaly?",
+              "options": [
+                "Pouze z internetu",
+                "Z kazet, disků i cartridge",
+                "Pouze z papíru",
+                "Jen z CD"
+              ],
+              "answer": 1,
+              "explanation": "Software běžel z kazet, disků i cartridge."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Rok",
+            "instructions": "Napište rok uvedení Atari 400/800.",
+            "body": "",
+            "kind": "count",
+            "answer": "1979",
+            "explanation": "Správný rok je 1979."
+          }
         ]
       },
       {
         "id": "a8-2-zvuk-grafika",
         "title": "2. Zvuk a grafika",
         "summary": "Čipy, které daly hrám jejich charakter.",
-        "reading": {"text":"Osmibitové Atari měly specializované obvody. ANTIC se staral o práci s obrazem, GTIA pomáhal s barvami a sprity, POKEY obstarával zvuk i vstup z klávesnice. Výsledkem byly hry s plynulejším pohybem a výrazným zvukem. Pro hráče to znamenalo lepší zážitek než u strojů, které vše nechávaly na hlavním procesoru.","questions":[
-          {"prompt":"Který obvod je spojován hlavně se zvukem?","options":["POKEY","ANTIC","GTIA","ROM"],"answer":0,"explanation":"POKEY zajišťoval zvuk i vstup."},
-          {"prompt":"Co přinesly specializované obvody hráčům?","options":["Plynulejší pohyb a výrazný zvuk","Méně barev","Žádné hry","Pouze textový režim"],"answer":0,"explanation":"Specializované obvody zlepšily pohyb a zvuk."},
-          {"prompt":"Který obvod je zmiňován u obrazu?","options":["ANTIC","POKEY","PSU","SSD"],"answer":0,"explanation":"ANTIC se staral o práci s obrazem."}
-        ]},
-        "exercises":[
-          {"title":"Název čipu","instructions":"Vyberte zvukový obvod.","body":"","kind":"choice","options":["POKEY","SID","AY-3-8910","OPL2"],"correct":0,"explanation":"U Atari 8-bit jde o POKEY."}
+        "reading": {
+          "text": "Osmibitové Atari měly specializované obvody. ANTIC se staral o práci s obrazem, GTIA pomáhal s barvami a sprity, POKEY obstarával zvuk i vstup z klávesnice. Výsledkem byly hry s plynulejším pohybem a výrazným zvukem. Pro hráče to znamenalo lepší zážitek než u strojů, které vše nechávaly na hlavním procesoru.",
+          "questions": [
+            {
+              "prompt": "Který obvod je spojován hlavně se zvukem?",
+              "options": [
+                "POKEY",
+                "ANTIC",
+                "GTIA",
+                "ROM"
+              ],
+              "answer": 0,
+              "explanation": "POKEY zajišťoval zvuk i vstup."
+            },
+            {
+              "prompt": "Co přinesly specializované obvody hráčům?",
+              "options": [
+                "Plynulejší pohyb a výrazný zvuk",
+                "Méně barev",
+                "Žádné hry",
+                "Pouze textový režim"
+              ],
+              "answer": 0,
+              "explanation": "Specializované obvody zlepšily pohyb a zvuk."
+            },
+            {
+              "prompt": "Který obvod je zmiňován u obrazu?",
+              "options": [
+                "ANTIC",
+                "POKEY",
+                "PSU",
+                "SSD"
+              ],
+              "answer": 0,
+              "explanation": "ANTIC se staral o práci s obrazem."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Název čipu",
+            "instructions": "Vyberte zvukový obvod.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "POKEY",
+              "SID",
+              "AY-3-8910",
+              "OPL2"
+            ],
+            "correct": 0,
+            "explanation": "U Atari 8-bit jde o POKEY."
+          }
         ]
       },
       {
         "id": "a8-3-legenda",
         "title": "3. Legendy",
         "summary": "Známé hry a proč se hrály.",
-        "reading": {"text":"Mezi známé hry na Atari 8-bit patří Star Raiders, kde hráč pilotuje loď ve vesmíru. River Raid prověřuje reflexy při letu nad řekou. Boulder Dash staví na sbírání diamantů a hlídání padajících kamenů. Montezuma's Revenge je plošinovka s průzkumem místností a pastí. Každá z těchto her klade důraz na jinou dovednost: orientaci, reakci nebo plánování.","questions":[
-          {"prompt":"Co je hlavní náplní Star Raiders?","options":["Pilotování lodi ve vesmíru","Vaření","Závody aut v městě","Skládání puzzlí bez času"],"answer":0,"explanation":"Star Raiders je vesmírná akce."},
-          {"prompt":"Na čem staví Boulder Dash?","options":["Na sbírání diamantů a padajících kamenech","Na fotbale","Na řízení letadla","Na šachu"],"answer":0,"explanation":"Boulder Dash je o diamantech a kamenech."},
-          {"prompt":"Jaký typ hry je Montezuma's Revenge?","options":["Plošinovka","Textový editor","Simulátor vlaku","Tabulkový procesor"],"answer":0,"explanation":"Jde o plošinovku s průzkumem místností."}
-        ]},
-        "exercises":[
-          {"title":"Počet her","instructions":"Spočítejte, kolik her je v seznamu.","body":"Star Raiders\nRiver Raid\nBoulder Dash\nMontezuma's Revenge","kind":"count","answer":"4","explanation":"Seznam obsahuje 4 hry."},
-          {"title":"Bloky","instructions":"Sledujte názvy.","body":"Star Raiders\nRiver Raid\nBoulder Dash\nMontezuma's Revenge","kind":"blocks"}
+        "reading": {
+          "text": "Mezi známé hry na Atari 8-bit patří Star Raiders, kde hráč pilotuje loď ve vesmíru. River Raid prověřuje reflexy při letu nad řekou. Boulder Dash staví na sbírání diamantů a hlídání padajících kamenů. Montezuma's Revenge je plošinovka s průzkumem místností a pastí. Každá z těchto her klade důraz na jinou dovednost: orientaci, reakci nebo plánování.",
+          "questions": [
+            {
+              "prompt": "Co je hlavní náplní Star Raiders?",
+              "options": [
+                "Pilotování lodi ve vesmíru",
+                "Vaření",
+                "Závody aut v městě",
+                "Skládání puzzlí bez času"
+              ],
+              "answer": 0,
+              "explanation": "Star Raiders je vesmírná akce."
+            },
+            {
+              "prompt": "Na čem staví Boulder Dash?",
+              "options": [
+                "Na sbírání diamantů a padajících kamenech",
+                "Na fotbale",
+                "Na řízení letadla",
+                "Na šachu"
+              ],
+              "answer": 0,
+              "explanation": "Boulder Dash je o diamantech a kamenech."
+            },
+            {
+              "prompt": "Jaký typ hry je Montezuma's Revenge?",
+              "options": [
+                "Plošinovka",
+                "Textový editor",
+                "Simulátor vlaku",
+                "Tabulkový procesor"
+              ],
+              "answer": 0,
+              "explanation": "Jde o plošinovku s průzkumem místností."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Počet her",
+            "instructions": "Spočítejte, kolik her je v seznamu.",
+            "body": "Star Raiders\nRiver Raid\nBoulder Dash\nMontezuma's Revenge",
+            "kind": "count",
+            "answer": "4",
+            "explanation": "Seznam obsahuje 4 hry."
+          },
+          {
+            "title": "Bloky",
+            "instructions": "Sledujte názvy.",
+            "body": "Star Raiders\nRiver Raid\nBoulder Dash\nMontezuma's Revenge",
+            "kind": "blocks"
+          }
         ]
       },
       {
         "id": "a8-4-zanry",
         "title": "4. Žánry",
         "summary": "Akce, logika, simulace a sport.",
-        "reading": {"text":"Na osmibitových Atari se objevovaly různé žánry. Akční hry prověřovaly reflexy. Logické hry vyžadovaly plánování. Simulace nabízely řízení letadla nebo strategii. Sportovní tituly přenášely soutěž na obrazovku. Díky kazetám a disketám se hry snadno šířily mezi hráči a časopisy o nich psaly recenze i návody.","questions":[
-          {"prompt":"Co prověřovaly akční hry?","options":["Reflexy","Pouze pravopis","Slepé psaní","Vaření"],"answer":0,"explanation":"Akční hry prověřovaly reflexy."},
-          {"prompt":"Co vyžadovaly logické hry?","options":["Plánování","Náhodné mačkání kláves","Vypnutý monitor","Ticho"],"answer":0,"explanation":"Logické hry vyžadovaly plánování."},
-          {"prompt":"Jak se hry šířily mezi hráči?","options":["Kazety a diskety","Pouze cloud","Jen SMS","Telepatií"],"answer":0,"explanation":"Text zmiňuje kazety a diskety."}
-        ]},
-        "exercises":[
-          {"title":"Žánr","instructions":"Vyberte, co nejvíc sedí na Boulder Dash.","body":"","kind":"choice","options":["Logická/akční hra","Tabulkový editor","Hudební přehrávač","Textový procesor"],"correct":0,"explanation":"Boulder Dash kombinuje akci a plánování."}
+        "reading": {
+          "text": "Na osmibitových Atari se objevovaly různé žánry. Akční hry prověřovaly reflexy. Logické hry vyžadovaly plánování. Simulace nabízely řízení letadla nebo strategii. Sportovní tituly přenášely soutěž na obrazovku. Díky kazetám a disketám se hry snadno šířily mezi hráči a časopisy o nich psaly recenze i návody.",
+          "questions": [
+            {
+              "prompt": "Co prověřovaly akční hry?",
+              "options": [
+                "Reflexy",
+                "Pouze pravopis",
+                "Slepé psaní",
+                "Vaření"
+              ],
+              "answer": 0,
+              "explanation": "Akční hry prověřovaly reflexy."
+            },
+            {
+              "prompt": "Co vyžadovaly logické hry?",
+              "options": [
+                "Plánování",
+                "Náhodné mačkání kláves",
+                "Vypnutý monitor",
+                "Ticho"
+              ],
+              "answer": 0,
+              "explanation": "Logické hry vyžadovaly plánování."
+            },
+            {
+              "prompt": "Jak se hry šířily mezi hráči?",
+              "options": [
+                "Kazety a diskety",
+                "Pouze cloud",
+                "Jen SMS",
+                "Telepatií"
+              ],
+              "answer": 0,
+              "explanation": "Text zmiňuje kazety a diskety."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Žánr",
+            "instructions": "Vyberte, co nejvíc sedí na Boulder Dash.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Logická/akční hra",
+              "Tabulkový editor",
+              "Hudební přehrávač",
+              "Textový procesor"
+            ],
+            "correct": 0,
+            "explanation": "Boulder Dash kombinuje akci a plánování."
+          }
         ]
       },
       {
         "id": "a8-5-hrani",
         "title": "5. Jak se hrálo",
         "summary": "Ovládání, skóre a trpělivost.",
-        "reading": {"text":"Hráč často ovládal hru joystickem a několika klávesami. Důležité bylo skóre, počet životů a čas. Mnoho her nemělo ukládání, takže se začínalo znovu. To nutilo hráče učit se vzory nepřátel, načasování a mapu úrovní. Úspěch nepřicházel hned, ale po opakování. Právě opakování dělalo z obtížné hry zvládnutelnou výzvu.","questions":[
-          {"prompt":"Čím se hry často ovládaly?","options":["Joystickem a klávesami","Pouze myší","Hlasem bez tlačítek","Řízením očí"],"answer":0,"explanation":"Text uvádí joystick a klávesy."},
-          {"prompt":"Co hráče nutilo začínat znovu?","options":["Mnoho her nemělo ukládání","Příliš mnoho uložených pozic","Automatické vítězství","Tiskárna"],"answer":0,"explanation":"Bez ukládání se začínalo znovu."},
-          {"prompt":"Co vedlo k úspěchu?","options":["Opakování a učení vzorů","Náhoda bez snahy","Vypnutí hry","Mazání kláves"],"answer":0,"explanation":"Úspěch přicházel po opakování."}
-        ]},
-        "exercises":[
-          {"title":"Počet životů","instructions":"Spočítejte, kolik symbolů ♥ je v řadě.","body":"♥ ♥ ♥ ♥ ♥","kind":"count","answer":"5","explanation":"Řada obsahuje 5 symbolů."}
+        "reading": {
+          "text": "Hráč často ovládal hru joystickem a několika klávesami. Důležité bylo skóre, počet životů a čas. Mnoho her nemělo ukládání, takže se začínalo znovu. To nutilo hráče učit se vzory nepřátel, načasování a mapu úrovní. Úspěch nepřicházel hned, ale po opakování. Právě opakování dělalo z obtížné hry zvládnutelnou výzvu.",
+          "questions": [
+            {
+              "prompt": "Čím se hry často ovládaly?",
+              "options": [
+                "Joystickem a klávesami",
+                "Pouze myší",
+                "Hlasem bez tlačítek",
+                "Řízením očí"
+              ],
+              "answer": 0,
+              "explanation": "Text uvádí joystick a klávesy."
+            },
+            {
+              "prompt": "Co hráče nutilo začínat znovu?",
+              "options": [
+                "Mnoho her nemělo ukládání",
+                "Příliš mnoho uložených pozic",
+                "Automatické vítězství",
+                "Tiskárna"
+              ],
+              "answer": 0,
+              "explanation": "Bez ukládání se začínalo znovu."
+            },
+            {
+              "prompt": "Co vedlo k úspěchu?",
+              "options": [
+                "Opakování a učení vzorů",
+                "Náhoda bez snahy",
+                "Vypnutí hry",
+                "Mazání kláves"
+              ],
+              "answer": 0,
+              "explanation": "Úspěch přicházel po opakování."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Počet životů",
+            "instructions": "Spočítejte, kolik symbolů ♥ je v řadě.",
+            "body": "♥ ♥ ♥ ♥ ♥",
+            "kind": "count",
+            "answer": "5",
+            "explanation": "Řada obsahuje 5 symbolů."
+          }
         ]
       },
       {
         "id": "a8-6-finale",
         "title": "6. Finále Atari",
         "summary": "Mix znalostí o osmibitových Atari hrách.",
-        "reading": {"text":"Osmibitové Atari zanechaly stopu v historii domácích her. Spojily přístupný hardware, výrazný zvuk a hry, které se daly rychle pochopit, ale těžko zvládnout. Kdo si pamatuje názvy, žánry i základní techniku, má dobrou mapu celé éry. A kdo ne, může to brát jako pozvánku k objevování starých titulů.","questions":[
-          {"prompt":"Co podle textu spojily osmibitové Atari?","options":["Přístupný hardware, výrazný zvuk a hry","Pouze kancelářský software","Pouze tisk dokumentů","Jen internetové bankovnictví"],"answer":0,"explanation":"Text uvádí hardware, zvuk a hry."},
-          {"prompt":"Jaké byly hry podle textu?","options":["Rychle pochopitelné, ale těžko zvládnutelné","Nepochopitelné a bez cíle","Jen o psaní textu","Bez pravidel"],"answer":0,"explanation":"Text je popisuje jako snadné na pochopení, ale náročné na zvládnutí."},
-          {"prompt":"Co je cílem tohoto kurzu?","options":["Ověřit základní znalosti o Atari 8-bit hrách","Naučit se vařit","Sestavit auto","Pěstovat zeleninu"],"answer":0,"explanation":"Jde o znalostní kurz o Atari 8-bit hrách."}
-        ]},
-        "exercises":[
-          {"title":"Finální volba","instructions":"Vyberte procesor používaný v Atari 8-bit.","body":"","kind":"choice","options":["6502","Intel 8088","Pentium","68000"],"correct":0,"explanation":"Atari 8-bit používalo 6502."},
-          {"title":"Finální bloky","instructions":"Sledujte bloky.","body":"joystick\nkazeta\ndiamant\nskóre\nhigh score","kind":"blocks"}
+        "reading": {
+          "text": "Osmibitové Atari zanechaly stopu v historii domácích her. Spojily přístupný hardware, výrazný zvuk a hry, které se daly rychle pochopit, ale těžko zvládnout. Kdo si pamatuje názvy, žánry i základní techniku, má dobrou mapu celé éry. A kdo ne, může to brát jako pozvánku k objevování starých titulů.",
+          "questions": [
+            {
+              "prompt": "Co podle textu spojily osmibitové Atari?",
+              "options": [
+                "Přístupný hardware, výrazný zvuk a hry",
+                "Pouze kancelářský software",
+                "Pouze tisk dokumentů",
+                "Jen internetové bankovnictví"
+              ],
+              "answer": 0,
+              "explanation": "Text uvádí hardware, zvuk a hry."
+            },
+            {
+              "prompt": "Jaké byly hry podle textu?",
+              "options": [
+                "Rychle pochopitelné, ale těžko zvládnutelné",
+                "Nepochopitelné a bez cíle",
+                "Jen o psaní textu",
+                "Bez pravidel"
+              ],
+              "answer": 0,
+              "explanation": "Text je popisuje jako snadné na pochopení, ale náročné na zvládnutí."
+            },
+            {
+              "prompt": "Co je cílem tohoto kurzu?",
+              "options": [
+                "Ověřit základní znalosti o Atari 8-bit hrách",
+                "Naučit se vařit",
+                "Sestavit auto",
+                "Pěstovat zeleninu"
+              ],
+              "answer": 0,
+              "explanation": "Jde o znalostní kurz o Atari 8-bit hrách."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Finální volba",
+            "instructions": "Vyberte procesor používaný v Atari 8-bit.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "6502",
+              "Intel 8088",
+              "Pentium",
+              "68000"
+            ],
+            "correct": 0,
+            "explanation": "Atari 8-bit používalo 6502."
+          },
+          {
+            "title": "Finální bloky",
+            "instructions": "Sledujte bloky.",
+            "body": "joystick\nkazeta\ndiamant\nskóre\nhigh score",
+            "kind": "blocks"
+          }
+        ]
+      },
+      {
+        "id": "a8-7-extra1",
+        "title": "7. Doplňkový kvíz 1",
+        "summary": "Další otázky k Atari 8-bit.",
+        "reading": {
+          "text": "Hry na Atari často odměňovaly učení vzorů. Hráči si pamatovali trasy nepřátel, načasování a bezpečná místa. Vysoké skóre nebyla jen náhoda, ale výsledek tréninku.",
+          "questions": [
+            {
+              "prompt": "Co pomáhalo k vysokému skóre?",
+              "options": [
+                "Učení vzorů a trénink",
+                "Náhodné odpojení",
+                "Vypnutá obrazovka",
+                "Ignorování pravidel"
+              ],
+              "answer": 0,
+              "explanation": "Pomáhaly vzory a trénink."
+            },
+            {
+              "prompt": "Co si hráči pamatovali?",
+              "options": [
+                "Trasy nepřátel a načasování",
+                "Daňové formuláře",
+                "Recepty",
+                "Počasí"
+              ],
+              "answer": 0,
+              "explanation": "Důležité byly trasy a načasování."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Volba",
+            "instructions": "Vyberte.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Trénink zlepšuje výkon",
+              "Skóre je jen náhoda",
+              "Učení není možné",
+              "Pravidla neexistují"
+            ],
+            "correct": 0,
+            "explanation": "Trénink zlepšuje výkon."
+          }
+        ]
+      },
+      {
+        "id": "a8-7b-extra2",
+        "title": "8. Doplňkový kvíz 2",
+        "summary": "Hardware a média.",
+        "reading": {
+          "text": "Cartridge se spouštěly rychle. Kazety byly běžné, ale pomalejší. Diskety dávaly více místa pro větší hry i ukládání. Joystick byl standardní ovladač pro akční hry.",
+          "questions": [
+            {
+              "prompt": "Které médium startovalo rychle?",
+              "options": [
+                "Cartridge",
+                "Jen kazeta",
+                "Papírová karta",
+                "Vinyl"
+              ],
+              "answer": 0,
+              "explanation": "Cartridge startovaly rychle."
+            },
+            {
+              "prompt": "Co byl standardní ovladač pro akční hry?",
+              "options": [
+                "Joystick",
+                "Tiskárna",
+                "Skener",
+                "Jen modem"
+              ],
+              "answer": 0,
+              "explanation": "Standard byl joystick."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Počet",
+            "instructions": "Kolik typů médií je v seznamu: cartridge, kazeta, disketa?",
+            "body": "cartridge\nkazeta\ndisketa",
+            "kind": "count",
+            "answer": "3",
+            "explanation": "Jsou uvedeny 3 typy."
+          }
+        ]
+      },
+      {
+        "id": "a8-7c-extra3",
+        "title": "9. Doplňkový kvíz 3",
+        "summary": "Paměť herního návrhu.",
+        "reading": {
+          "text": "Dobré 8bitové hry měly jasný cíl: přežít, nasbírat, dojít do cíle nebo porazit skóre. Jednoduchá pravidla usnadnila začátek, ale obtížnost zajistila výzvu.",
+          "questions": [
+            {
+              "prompt": "Co usnadnilo začátek hry?",
+              "options": [
+                "Jednoduchá pravidla",
+                "Pouze skryté návody",
+                "Žádné ovládání",
+                "Náhodné obrazovky"
+              ],
+              "answer": 0,
+              "explanation": "Pomohla jednoduchá pravidla."
+            },
+            {
+              "prompt": "Co dělalo hru těžkou na zvládnutí?",
+              "options": [
+                "Obtížnost",
+                "Žádná výzva",
+                "Automatická výhra",
+                "Vždy neomezené životy"
+              ],
+              "answer": 0,
+              "explanation": "Výzvu tvořila obtížnost."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Paměťová volba",
+            "instructions": "Vyberte běžný cíl hry.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Nasbírat nebo dojít do cíle",
+              "Smazat soubory",
+              "Přeložit jádro",
+              "Poslat fax"
+            ],
+            "correct": 0,
+            "explanation": "Sbírání nebo dosažení cíle byly běžné."
+          }
+        ]
+      },
+      {
+        "id": "a8-7d-extra4",
+        "title": "10. Celkové skóre",
+        "summary": "Závěrečný mix Atari.",
+        "reading": {
+          "text": "Tento krok spojuje paměť a znalosti. Celkové skóre napříč lekcemi ukáže, kde jste silní: hardware, žánry nebo konkrétní hry.",
+          "questions": [
+            {
+              "prompt": "Co ukáže celkové skóre?",
+              "options": [
+                "Silné a slabé oblasti",
+                "Teplotu CPU",
+                "Heslo k Wi-Fi",
+                "Značku disku"
+              ],
+              "answer": 0,
+              "explanation": "Ukáže silné a slabé oblasti."
+            },
+            {
+              "prompt": "Které oblasti mohou být silné?",
+              "options": [
+                "Hardware, žánry nebo hry",
+                "Jen počasí",
+                "Jen barvy",
+                "Jen hesla"
+              ],
+              "answer": 0,
+              "explanation": "Text jmenuje tyto oblasti."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Finále",
+            "instructions": "Vyberte.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Pokračovat v tréninku",
+              "Už nikdy nehrát",
+              "Smazat skóre",
+              "Ignorovat výsledky"
+            ],
+            "correct": 0,
+            "explanation": "Pokračujte v tréninku."
+          }
         ]
       }
     ]

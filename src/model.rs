@@ -69,6 +69,16 @@ pub enum ExerciseKind {
     Blocks,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
+pub struct MediaItem {
+    #[serde(default)]
+    pub kind: String, // image, cast
+    #[serde(default)]
+    pub path: String,
+    #[serde(default)]
+    pub caption: String,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct Exercise {
     pub title: String,
@@ -88,6 +98,9 @@ pub struct Exercise {
     pub correct: Option<usize>,
     #[serde(default)]
     pub explanation: Option<String>,
+    /// Optional media items (images/casts) shown before answering.
+    #[serde(default)]
+    pub media: Vec<MediaItem>,
 }
 
 /// Persistent training progress in `~/.read4speed/progress.json`.
@@ -244,6 +257,7 @@ mod tests {
                     answer: Some("3".into()),
                     correct: None,
                     explanation: None,
+                    media: vec![],
                 }],
             }],
         };

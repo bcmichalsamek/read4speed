@@ -355,6 +355,192 @@
             "kind": "blocks"
           }
         ]
+      },
+      {
+        "id": "a8-7-extra1",
+        "title": "7. Dodatkowy quiz 1",
+        "summary": "Więcej pytań o Atari 8-bit.",
+        "reading": {
+          "text": "Atari games often rewarded pattern learning. Players remembered enemy routes, timing, and safe spots. A high score was not only luck but practice.",
+          "questions": [
+            {
+              "prompt": "What helped players get high scores?",
+              "options": [
+                "Pattern learning and practice",
+                "Random unplugging",
+                "Turning off screen",
+                "Ignoring rules"
+              ],
+              "answer": 0,
+              "explanation": "Patterns and practice mattered."
+            },
+            {
+              "prompt": "What did players remember?",
+              "options": [
+                "Enemy routes and timing",
+                "Tax forms",
+                "Cooking recipes",
+                "Weather"
+              ],
+              "answer": 0,
+              "explanation": "Routes and timing were important."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Choice",
+            "instructions": "Choose.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Practice improves score",
+              "Score is only random",
+              "No learning is possible",
+              "Rules do not exist"
+            ],
+            "correct": 0,
+            "explanation": "Practice improves performance."
+          }
+        ]
+      },
+      {
+        "id": "a8-7b-extra2",
+        "title": "8. Dodatkowy quiz 2",
+        "summary": "Pytania o sprzęt i nośniki.",
+        "reading": {
+          "text": "Cartridges started quickly. Cassettes were common but slower. Disk drives gave more space for bigger games and saves. Joysticks were the standard controller for action titles.",
+          "questions": [
+            {
+              "prompt": "Which medium started quickly?",
+              "options": [
+                "Cartridge",
+                "Cassette tape only",
+                "Paper card",
+                "Vinyl"
+              ],
+              "answer": 0,
+              "explanation": "Cartridges started quickly."
+            },
+            {
+              "prompt": "What was a standard controller for action games?",
+              "options": [
+                "Joystick",
+                "Printer",
+                "Scanner",
+                "Modem only"
+              ],
+              "answer": 0,
+              "explanation": "Joystick was standard."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Count",
+            "instructions": "How many media types are named: cartridge, cassette, disk?",
+            "body": "cartridge\ncassette\ndisk",
+            "kind": "count",
+            "answer": "3",
+            "explanation": "Three media types are listed."
+          }
+        ]
+      },
+      {
+        "id": "a8-7c-extra3",
+        "title": "9. Dodatkowy quiz 3",
+        "summary": "Pamięć projektowania gier.",
+        "reading": {
+          "text": "Good 8-bit games had clear goals: survive, collect, reach the exit, or beat the score. Simple rules made games easy to start, while difficulty made them hard to master.",
+          "questions": [
+            {
+              "prompt": "What made games easy to start?",
+              "options": [
+                "Simple rules",
+                "Hidden manuals only",
+                "No controls",
+                "Random screens"
+              ],
+              "answer": 0,
+              "explanation": "Simple rules helped."
+            },
+            {
+              "prompt": "What made games hard to master?",
+              "options": [
+                "Difficulty",
+                "No challenge",
+                "Auto-win",
+                "Unlimited lives always"
+              ],
+              "answer": 0,
+              "explanation": "Difficulty made mastery harder."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Memory choice",
+            "instructions": "Choose a common game goal.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Collect or reach the exit",
+              "Delete files",
+              "Compile kernel",
+              "Send fax"
+            ],
+            "correct": 0,
+            "explanation": "Collecting/reaching exit were common goals."
+          }
+        ]
+      },
+      {
+        "id": "a8-7d-extra4",
+        "title": "10. Wynik ogólny",
+        "summary": "Końcowy mix Atari.",
+        "reading": {
+          "text": "This final step combines memory and knowledge. Your overall score across lessons shows where you are strong: hardware, genres, or specific games.",
+          "questions": [
+            {
+              "prompt": "What does overall score show?",
+              "options": [
+                "Strong and weak areas",
+                "CPU temperature",
+                "Wi-Fi password",
+                "Disk brand"
+              ],
+              "answer": 0,
+              "explanation": "It shows strong and weak areas."
+            },
+            {
+              "prompt": "Which areas can be strong?",
+              "options": [
+                "Hardware, genres, or games",
+                "Only weather",
+                "Only colors",
+                "Only passwords"
+              ],
+              "answer": 0,
+              "explanation": "The text names these areas."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Final",
+            "instructions": "Choose.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Keep training",
+              "Never play again",
+              "Erase score",
+              "Ignore all results"
+            ],
+            "correct": 0,
+            "explanation": "Keep training."
+          }
+        ]
       }
     ]
   }

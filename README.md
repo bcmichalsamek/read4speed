@@ -39,6 +39,12 @@ cargo build --release
 - `t` / `F2`: theme/colors switch
 - `q`: quit
 
+## Experimental media
+
+- Image exercises can include ASCII preview (`chafa`/`jp2a`/`img2txt`, fallback: Python PIL).  
+- Terminal cast files (`.cast`, asciinema) can be attached to exercises.  
+- Sample Star Trek media is in `media/star-trek-vedomosti/` (see attribution).
+
 ## Course format
 
 Courses are JSON (array or single object). Built-in courses use language-suffixed files (`name.cs.json`). Progress is stored separately.

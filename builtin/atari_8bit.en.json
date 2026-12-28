@@ -8,50 +8,540 @@
     "installed": true,
     "path": "builtin",
     "lessons": [
-      {"id":"a8-1-hardware","title":"1. Atari 8-bit family","summary":"Basic orientation in the Atari 8-bit family.","reading":{"text":"The Atari 8-bit computer family started with the Atari 400 and Atari 800 in 1979. The machines used a 6502 processor and custom chips for graphics and sound. This gave them colorful graphics and sound that was impressive for the time. Programs were loaded from cassettes, disks, and cartridges. Games made up a large part of the software library.","questions":[
-        {"prompt":"When did Atari 400 and 800 appear?","options":["1979","1989","1969","1995"],"answer":0,"explanation":"Atari 400/800 were released in 1979."},
-        {"prompt":"What processor did Atari 8-bit computers use?","options":["6502","8086","Z80","ARM"],"answer":0,"explanation":"They used the 6502 processor."},
-        {"prompt":"Where were programs loaded from?","options":["Only from internet","From cassettes, disks and cartridges","Only from paper","Only from CD"],"answer":1,"explanation":"Software ran from cassettes, disks and cartridges."}
-      ]},"exercises":[
-        {"title":"Year","instructions":"Type the release year of Atari 400/800.","body":"","kind":"count","answer":"1979","explanation":"The correct year is 1979."}
-      ]},
-      {"id":"a8-2-zvuk-grafika","title":"2. Sound and graphics","summary":"Chips that gave games their character.","reading":{"text":"Atari 8-bit computers had specialized chips. ANTIC handled display processing, GTIA helped with colors and sprites, and POKEY provided sound and keyboard input. The result was games with smoother movement and distinctive sound. For players this meant a better experience than machines that left everything to the main processor.","questions":[
-        {"prompt":"Which chip is mainly associated with sound?","options":["POKEY","ANTIC","GTIA","ROM"],"answer":0,"explanation":"POKEY provided sound and input."},
-        {"prompt":"What did specialized chips bring to players?","options":["Smoother movement and distinctive sound","Fewer colors","No games","Only text mode"],"answer":0,"explanation":"Specialized chips improved movement and sound."},
-        {"prompt":"Which chip is mentioned for display work?","options":["ANTIC","POKEY","PSU","SSD"],"answer":0,"explanation":"ANTIC handled display processing."}
-      ]},"exercises":[
-        {"title":"Chip name","instructions":"Choose the sound chip.","body":"","kind":"choice","options":["POKEY","SID","AY-3-8910","OPL2"],"correct":0,"explanation":"Atari 8-bit uses POKEY."}
-      ]},
-      {"id":"a8-3-legenda","title":"3. Legends","summary":"Famous games and why people played them.","reading":{"text":"Famous games on Atari 8-bit include Star Raiders, where the player pilots a spaceship. River Raid tests reflexes while flying over a river. Boulder Dash is about collecting diamonds and watching falling rocks. Montezuma's Revenge is a platformer with room exploration and traps. Each game emphasizes a different skill: orientation, reaction, or planning.","questions":[
-        {"prompt":"What is the main gameplay of Star Raiders?","options":["Piloting a spaceship","Cooking","City car racing","Timeless puzzles"],"answer":0,"explanation":"Star Raiders is a space action game."},
-        {"prompt":"What is Boulder Dash based on?","options":["Collecting diamonds and falling rocks","Football","Flying planes","Chess"],"answer":0,"explanation":"Boulder Dash is about diamonds and rocks."},
-        {"prompt":"What kind of game is Montezuma's Revenge?","options":["Platformer","Text editor","Train simulator","Spreadsheet"],"answer":0,"explanation":"It is a platformer with room exploration."}
-      ]},"exercises":[
-        {"title":"Game count","instructions":"Count how many games are in the list.","body":"Star Raiders\nRiver Raid\nBoulder Dash\nMontezuma's Revenge","kind":"count","answer":"4","explanation":"The list contains 4 games."},
-        {"title":"Blocks","instructions":"Watch the names.","body":"Star Raiders\nRiver Raid\nBoulder Dash\nMontezuma's Revenge","kind":"blocks"}
-      ]},
-      {"id":"a8-4-zanry","title":"4. Genres","summary":"Action, logic, simulation and sports.","reading":{"text":"Atari 8-bit computers had many genres. Action games tested reflexes. Logic games required planning. Simulations offered flying or strategy. Sports titles brought competition to the screen. Thanks to cassettes and disks, games spread easily among players and magazines published reviews and tips.","questions":[
-        {"prompt":"What did action games test?","options":["Reflexes","Only spelling","Touch typing","Cooking"],"answer":0,"explanation":"Action games tested reflexes."},
-        {"prompt":"What did logic games require?","options":["Planning","Random key presses","Turned off monitor","Silence"],"answer":0,"explanation":"Logic games required planning."},
-        {"prompt":"How did games spread among players?","options":["Cassettes and disks","Only cloud","Only SMS","Telepathy"],"answer":0,"explanation":"The text mentions cassettes and disks."}
-      ]},"exercises":[
-        {"title":"Genre","instructions":"Choose what fits Boulder Dash best.","body":"","kind":"choice","options":["Logic/action game","Spreadsheet editor","Music player","Word processor"],"correct":0,"explanation":"Boulder Dash combines action and planning."}
-      ]},
-      {"id":"a8-5-hrani","title":"5. How people played","summary":"Controls, score and patience.","reading":{"text":"Players often controlled games with a joystick and a few keys. Score, lives, and time mattered. Many games had no save feature, so you started again. This forced players to learn enemy patterns, timing, and level maps. Success did not come immediately, but after repetition. Repetition turned a difficult game into a manageable challenge.","questions":[
-        {"prompt":"How were games often controlled?","options":["Joystick and keys","Only mouse","Voice without buttons","Eye tracking"],"answer":0,"explanation":"The text mentions joystick and keys."},
-        {"prompt":"What forced players to start over?","options":["Many games had no save","Too many save slots","Automatic victory","Printer"],"answer":0,"explanation":"Without saves you started again."},
-        {"prompt":"What led to success?","options":["Repetition and learning patterns","Random luck without effort","Turning game off","Deleting keys"],"answer":0,"explanation":"Success came after repetition."}
-      ]},"exercises":[
-        {"title":"Lives count","instructions":"Count how many ♥ symbols are in the row.","body":"♥ ♥ ♥ ♥ ♥","kind":"count","answer":"5","explanation":"The row contains 5 symbols."}
-      ]},
-      {"id":"a8-6-finale","title":"6. Atari finale","summary":"A mix of Atari 8-bit game knowledge.","reading":{"text":"Atari 8-bit computers left a mark in home gaming history. They combined accessible hardware, distinctive sound, and games that were easy to understand but hard to master. Anyone who remembers names, genres, and basic technology has a good map of that era. And anyone who does not can take it as an invitation to explore old titles.","questions":[
-        {"prompt":"What did Atari 8-bit combine according to the text?","options":["Accessible hardware, distinctive sound and games","Only office software","Only document printing","Only internet banking"],"answer":0,"explanation":"The text mentions hardware, sound and games."},
-        {"prompt":"What were the games like according to the text?","options":["Easy to understand but hard to master","Incomprehensible and aimless","Only about typing","Without rules"],"answer":0,"explanation":"The text describes them as easy to understand but hard to master."},
-        {"prompt":"What is the goal of this course?","options":["Check basic knowledge of Atari 8-bit games","Learn to cook","Build a car","Grow vegetables"],"answer":0,"explanation":"It is a knowledge course about Atari 8-bit games."}
-      ]},"exercises":[
-        {"title":"Final choice","instructions":"Choose the processor used in Atari 8-bit.","body":"","kind":"choice","options":["6502","Intel 8088","Pentium","68000"],"correct":0,"explanation":"Atari 8-bit used 6502."},
-        {"title":"Final blocks","instructions":"Watch the blocks.","body":"joystick\ncassette\ndiamond\nscore\nhigh score","kind":"blocks"}
-      ]}
+      {
+        "id": "a8-1-hardware",
+        "title": "1. Atari 8-bit family",
+        "summary": "Basic orientation in the Atari 8-bit family.",
+        "reading": {
+          "text": "The Atari 8-bit computer family started with the Atari 400 and Atari 800 in 1979. The machines used a 6502 processor and custom chips for graphics and sound. This gave them colorful graphics and sound that was impressive for the time. Programs were loaded from cassettes, disks, and cartridges. Games made up a large part of the software library.",
+          "questions": [
+            {
+              "prompt": "When did Atari 400 and 800 appear?",
+              "options": [
+                "1979",
+                "1989",
+                "1969",
+                "1995"
+              ],
+              "answer": 0,
+              "explanation": "Atari 400/800 were released in 1979."
+            },
+            {
+              "prompt": "What processor did Atari 8-bit computers use?",
+              "options": [
+                "6502",
+                "8086",
+                "Z80",
+                "ARM"
+              ],
+              "answer": 0,
+              "explanation": "They used the 6502 processor."
+            },
+            {
+              "prompt": "Where were programs loaded from?",
+              "options": [
+                "Only from internet",
+                "From cassettes, disks and cartridges",
+                "Only from paper",
+                "Only from CD"
+              ],
+              "answer": 1,
+              "explanation": "Software ran from cassettes, disks and cartridges."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Year",
+            "instructions": "Type the release year of Atari 400/800.",
+            "body": "",
+            "kind": "count",
+            "answer": "1979",
+            "explanation": "The correct year is 1979."
+          }
+        ]
+      },
+      {
+        "id": "a8-2-zvuk-grafika",
+        "title": "2. Sound and graphics",
+        "summary": "Chips that gave games their character.",
+        "reading": {
+          "text": "Atari 8-bit computers had specialized chips. ANTIC handled display processing, GTIA helped with colors and sprites, and POKEY provided sound and keyboard input. The result was games with smoother movement and distinctive sound. For players this meant a better experience than machines that left everything to the main processor.",
+          "questions": [
+            {
+              "prompt": "Which chip is mainly associated with sound?",
+              "options": [
+                "POKEY",
+                "ANTIC",
+                "GTIA",
+                "ROM"
+              ],
+              "answer": 0,
+              "explanation": "POKEY provided sound and input."
+            },
+            {
+              "prompt": "What did specialized chips bring to players?",
+              "options": [
+                "Smoother movement and distinctive sound",
+                "Fewer colors",
+                "No games",
+                "Only text mode"
+              ],
+              "answer": 0,
+              "explanation": "Specialized chips improved movement and sound."
+            },
+            {
+              "prompt": "Which chip is mentioned for display work?",
+              "options": [
+                "ANTIC",
+                "POKEY",
+                "PSU",
+                "SSD"
+              ],
+              "answer": 0,
+              "explanation": "ANTIC handled display processing."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Chip name",
+            "instructions": "Choose the sound chip.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "POKEY",
+              "SID",
+              "AY-3-8910",
+              "OPL2"
+            ],
+            "correct": 0,
+            "explanation": "Atari 8-bit uses POKEY."
+          }
+        ]
+      },
+      {
+        "id": "a8-3-legenda",
+        "title": "3. Legends",
+        "summary": "Famous games and why people played them.",
+        "reading": {
+          "text": "Famous games on Atari 8-bit include Star Raiders, where the player pilots a spaceship. River Raid tests reflexes while flying over a river. Boulder Dash is about collecting diamonds and watching falling rocks. Montezuma's Revenge is a platformer with room exploration and traps. Each game emphasizes a different skill: orientation, reaction, or planning.",
+          "questions": [
+            {
+              "prompt": "What is the main gameplay of Star Raiders?",
+              "options": [
+                "Piloting a spaceship",
+                "Cooking",
+                "City car racing",
+                "Timeless puzzles"
+              ],
+              "answer": 0,
+              "explanation": "Star Raiders is a space action game."
+            },
+            {
+              "prompt": "What is Boulder Dash based on?",
+              "options": [
+                "Collecting diamonds and falling rocks",
+                "Football",
+                "Flying planes",
+                "Chess"
+              ],
+              "answer": 0,
+              "explanation": "Boulder Dash is about diamonds and rocks."
+            },
+            {
+              "prompt": "What kind of game is Montezuma's Revenge?",
+              "options": [
+                "Platformer",
+                "Text editor",
+                "Train simulator",
+                "Spreadsheet"
+              ],
+              "answer": 0,
+              "explanation": "It is a platformer with room exploration."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Game count",
+            "instructions": "Count how many games are in the list.",
+            "body": "Star Raiders\nRiver Raid\nBoulder Dash\nMontezuma's Revenge",
+            "kind": "count",
+            "answer": "4",
+            "explanation": "The list contains 4 games."
+          },
+          {
+            "title": "Blocks",
+            "instructions": "Watch the names.",
+            "body": "Star Raiders\nRiver Raid\nBoulder Dash\nMontezuma's Revenge",
+            "kind": "blocks"
+          }
+        ]
+      },
+      {
+        "id": "a8-4-zanry",
+        "title": "4. Genres",
+        "summary": "Action, logic, simulation and sports.",
+        "reading": {
+          "text": "Atari 8-bit computers had many genres. Action games tested reflexes. Logic games required planning. Simulations offered flying or strategy. Sports titles brought competition to the screen. Thanks to cassettes and disks, games spread easily among players and magazines published reviews and tips.",
+          "questions": [
+            {
+              "prompt": "What did action games test?",
+              "options": [
+                "Reflexes",
+                "Only spelling",
+                "Touch typing",
+                "Cooking"
+              ],
+              "answer": 0,
+              "explanation": "Action games tested reflexes."
+            },
+            {
+              "prompt": "What did logic games require?",
+              "options": [
+                "Planning",
+                "Random key presses",
+                "Turned off monitor",
+                "Silence"
+              ],
+              "answer": 0,
+              "explanation": "Logic games required planning."
+            },
+            {
+              "prompt": "How did games spread among players?",
+              "options": [
+                "Cassettes and disks",
+                "Only cloud",
+                "Only SMS",
+                "Telepathy"
+              ],
+              "answer": 0,
+              "explanation": "The text mentions cassettes and disks."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Genre",
+            "instructions": "Choose what fits Boulder Dash best.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Logic/action game",
+              "Spreadsheet editor",
+              "Music player",
+              "Word processor"
+            ],
+            "correct": 0,
+            "explanation": "Boulder Dash combines action and planning."
+          }
+        ]
+      },
+      {
+        "id": "a8-5-hrani",
+        "title": "5. How people played",
+        "summary": "Controls, score and patience.",
+        "reading": {
+          "text": "Players often controlled games with a joystick and a few keys. Score, lives, and time mattered. Many games had no save feature, so you started again. This forced players to learn enemy patterns, timing, and level maps. Success did not come immediately, but after repetition. Repetition turned a difficult game into a manageable challenge.",
+          "questions": [
+            {
+              "prompt": "How were games often controlled?",
+              "options": [
+                "Joystick and keys",
+                "Only mouse",
+                "Voice without buttons",
+                "Eye tracking"
+              ],
+              "answer": 0,
+              "explanation": "The text mentions joystick and keys."
+            },
+            {
+              "prompt": "What forced players to start over?",
+              "options": [
+                "Many games had no save",
+                "Too many save slots",
+                "Automatic victory",
+                "Printer"
+              ],
+              "answer": 0,
+              "explanation": "Without saves you started again."
+            },
+            {
+              "prompt": "What led to success?",
+              "options": [
+                "Repetition and learning patterns",
+                "Random luck without effort",
+                "Turning game off",
+                "Deleting keys"
+              ],
+              "answer": 0,
+              "explanation": "Success came after repetition."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Lives count",
+            "instructions": "Count how many ♥ symbols are in the row.",
+            "body": "♥ ♥ ♥ ♥ ♥",
+            "kind": "count",
+            "answer": "5",
+            "explanation": "The row contains 5 symbols."
+          }
+        ]
+      },
+      {
+        "id": "a8-6-finale",
+        "title": "6. Atari finale",
+        "summary": "A mix of Atari 8-bit game knowledge.",
+        "reading": {
+          "text": "Atari 8-bit computers left a mark in home gaming history. They combined accessible hardware, distinctive sound, and games that were easy to understand but hard to master. Anyone who remembers names, genres, and basic technology has a good map of that era. And anyone who does not can take it as an invitation to explore old titles.",
+          "questions": [
+            {
+              "prompt": "What did Atari 8-bit combine according to the text?",
+              "options": [
+                "Accessible hardware, distinctive sound and games",
+                "Only office software",
+                "Only document printing",
+                "Only internet banking"
+              ],
+              "answer": 0,
+              "explanation": "The text mentions hardware, sound and games."
+            },
+            {
+              "prompt": "What were the games like according to the text?",
+              "options": [
+                "Easy to understand but hard to master",
+                "Incomprehensible and aimless",
+                "Only about typing",
+                "Without rules"
+              ],
+              "answer": 0,
+              "explanation": "The text describes them as easy to understand but hard to master."
+            },
+            {
+              "prompt": "What is the goal of this course?",
+              "options": [
+                "Check basic knowledge of Atari 8-bit games",
+                "Learn to cook",
+                "Build a car",
+                "Grow vegetables"
+              ],
+              "answer": 0,
+              "explanation": "It is a knowledge course about Atari 8-bit games."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Final choice",
+            "instructions": "Choose the processor used in Atari 8-bit.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "6502",
+              "Intel 8088",
+              "Pentium",
+              "68000"
+            ],
+            "correct": 0,
+            "explanation": "Atari 8-bit used 6502."
+          },
+          {
+            "title": "Final blocks",
+            "instructions": "Watch the blocks.",
+            "body": "joystick\ncassette\ndiamond\nscore\nhigh score",
+            "kind": "blocks"
+          }
+        ]
+      },
+      {
+        "id": "a8-7-extra1",
+        "title": "7. Extra quiz 1",
+        "summary": "More Atari 8-bit questions.",
+        "reading": {
+          "text": "Atari games often rewarded pattern learning. Players remembered enemy routes, timing, and safe spots. A high score was not only luck but practice.",
+          "questions": [
+            {
+              "prompt": "What helped players get high scores?",
+              "options": [
+                "Pattern learning and practice",
+                "Random unplugging",
+                "Turning off screen",
+                "Ignoring rules"
+              ],
+              "answer": 0,
+              "explanation": "Patterns and practice mattered."
+            },
+            {
+              "prompt": "What did players remember?",
+              "options": [
+                "Enemy routes and timing",
+                "Tax forms",
+                "Cooking recipes",
+                "Weather"
+              ],
+              "answer": 0,
+              "explanation": "Routes and timing were important."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Choice",
+            "instructions": "Choose.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Practice improves score",
+              "Score is only random",
+              "No learning is possible",
+              "Rules do not exist"
+            ],
+            "correct": 0,
+            "explanation": "Practice improves performance."
+          }
+        ]
+      },
+      {
+        "id": "a8-7b-extra2",
+        "title": "8. Extra quiz 2",
+        "summary": "Hardware and media questions.",
+        "reading": {
+          "text": "Cartridges started quickly. Cassettes were common but slower. Disk drives gave more space for bigger games and saves. Joysticks were the standard controller for action titles.",
+          "questions": [
+            {
+              "prompt": "Which medium started quickly?",
+              "options": [
+                "Cartridge",
+                "Cassette tape only",
+                "Paper card",
+                "Vinyl"
+              ],
+              "answer": 0,
+              "explanation": "Cartridges started quickly."
+            },
+            {
+              "prompt": "What was a standard controller for action games?",
+              "options": [
+                "Joystick",
+                "Printer",
+                "Scanner",
+                "Modem only"
+              ],
+              "answer": 0,
+              "explanation": "Joystick was standard."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Count",
+            "instructions": "How many media types are named: cartridge, cassette, disk?",
+            "body": "cartridge\ncassette\ndisk",
+            "kind": "count",
+            "answer": "3",
+            "explanation": "Three media types are listed."
+          }
+        ]
+      },
+      {
+        "id": "a8-7c-extra3",
+        "title": "9. Extra quiz 3",
+        "summary": "Game design memory.",
+        "reading": {
+          "text": "Good 8-bit games had clear goals: survive, collect, reach the exit, or beat the score. Simple rules made games easy to start, while difficulty made them hard to master.",
+          "questions": [
+            {
+              "prompt": "What made games easy to start?",
+              "options": [
+                "Simple rules",
+                "Hidden manuals only",
+                "No controls",
+                "Random screens"
+              ],
+              "answer": 0,
+              "explanation": "Simple rules helped."
+            },
+            {
+              "prompt": "What made games hard to master?",
+              "options": [
+                "Difficulty",
+                "No challenge",
+                "Auto-win",
+                "Unlimited lives always"
+              ],
+              "answer": 0,
+              "explanation": "Difficulty made mastery harder."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Memory choice",
+            "instructions": "Choose a common game goal.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Collect or reach the exit",
+              "Delete files",
+              "Compile kernel",
+              "Send fax"
+            ],
+            "correct": 0,
+            "explanation": "Collecting/reaching exit were common goals."
+          }
+        ]
+      },
+      {
+        "id": "a8-7d-extra4",
+        "title": "10. Overall score",
+        "summary": "Final Atari mix.",
+        "reading": {
+          "text": "This final step combines memory and knowledge. Your overall score across lessons shows where you are strong: hardware, genres, or specific games.",
+          "questions": [
+            {
+              "prompt": "What does overall score show?",
+              "options": [
+                "Strong and weak areas",
+                "CPU temperature",
+                "Wi-Fi password",
+                "Disk brand"
+              ],
+              "answer": 0,
+              "explanation": "It shows strong and weak areas."
+            },
+            {
+              "prompt": "Which areas can be strong?",
+              "options": [
+                "Hardware, genres, or games",
+                "Only weather",
+                "Only colors",
+                "Only passwords"
+              ],
+              "answer": 0,
+              "explanation": "The text names these areas."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Final",
+            "instructions": "Choose.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Keep training",
+              "Never play again",
+              "Erase score",
+              "Ignore all results"
+            ],
+            "correct": 0,
+            "explanation": "Keep training."
+          }
+        ]
+      }
     ]
   }
 ]

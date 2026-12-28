@@ -559,6 +559,8 @@ impl Training {
         let Some(ex) = lesson.exercises.get(self.ex_idx) else { return "Done.\n".to_string(); };
         let mut s = format!("{} — {} {} / {}\n{}\n\n", lesson.title, ui.exercise(), self.ex_idx + 1, lesson.exercises.len(), ex.title);
         if !ex.instructions.is_empty() { s.push_str(&ex.instructions); s.push_str("\n\n"); }
+        let media = render_media(ex);
+        if !media.is_empty() { s.push_str(&media); s.push_str("\n"); }
         match ex.kind {
             ExerciseKind::Practice => {
                 s.push_str(&ex.body);
@@ -654,6 +656,45 @@ fn block_lines(ex: &Exercise) -> Vec<String> {
 
 fn word_count(text: &str) -> usize {
     text.split_whitespace().count()
+}
+
+fn render_media(ex: &Exercise) -> String {
+    if ex.media.is_empty() { return String::new(); }
+    let mut out = String::new();
+    for m in &ex.media {
+        if !m.caption.is_empty() { out.push_str(&format!("[{}]\n", m.caption)); }
+        let path = std::path::Path::new(&m.path);
+        if m.kind == "image" && path.exists() {
+            if let Some(txt) = render_image_ascii(&m.path) { out.push_str(&txt); }
+            else { out.push_str(&format!("(image: {})\n", m.path)); }
+        } else if m.kind == "cast" && path.exists() {
+            out.push_str(&format!("[terminal cast] {}\n$ asciinema play {}\n", m.caption, m.path));
+        } else {
+            out.push_str(&format!("(media: {})\n", m.path));
+        }
+        out.push('\n');
+    }
+    out
+}
+
+fn render_image_ascii(path: &str) -> Option<String> {
+    let candidates: [(&str, Vec<&str>); 3] = [
+        ("chafa", vec!["--format=symbols", "--size=56x18", path]),
+        ("jp2a", vec!["--width=56", path]),
+        ("img2txt", vec!["-W", "56", path]),
+    ];
+    for (cmd, args) in candidates {
+        if let Ok(o) = std::process::Command::new(cmd).args(&args).output() {
+            if o.status.success() {
+                let txt = String::from_utf8_lossy(&o.stdout).to_string();
+                if !txt.trim().is_empty() { return Some(txt); }
+            }
+        }
+    }
+    let script = "from PIL import Image; import sys\nimg=Image.open(sys.argv[1]).convert('L')\nimg.thumbnail((56,22))\nw,h=img.size\nchars=' .:-=+*#%@'\nfor y in range(h):\n  line=''\n  for x in range(w):\n    p=img.getpixel((x,y))\n    line+=chars[min(int(p/256*len(chars)),len(chars)-1)]\n  print(line)";
+    std::process::Command::new("python3").args(["-c", script, path]).output().ok()
+        .and_then(|o| if o.status.success() { String::from_utf8(o.stdout).ok() } else { None })
+        .filter(|s| !s.trim().is_empty())
 }
 
 fn bar(value: f64, max: f64, width: usize) -> String {

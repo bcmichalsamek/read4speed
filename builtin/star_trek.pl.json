@@ -367,6 +367,308 @@
             "kind": "blocks"
           }
         ]
+      },
+      {
+        "id": "st-7-visual1",
+        "title": "7. Seria wizualna 1",
+        "summary": "Obejrzyj obrazy i odpowiedz z pamięci.",
+        "reading": {
+          "text": "In this lesson you will see a short visual series. The goal is not fast reading but remembering details. After viewing the images, answer without going back.",
+          "questions": [
+            {
+              "prompt": "How many images were in the series?",
+              "options": [
+                "3",
+                "2",
+                "1",
+                "4"
+              ],
+              "answer": 1,
+              "explanation": "There were 2 images."
+            },
+            {
+              "prompt": "What was the main topic of the images?",
+              "options": [
+                "Star Trek actors",
+                "Planets",
+                "Ships",
+                "Animal costumes"
+              ],
+              "answer": 0,
+              "explanation": "They were portraits of Star Trek actors."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Image series",
+            "instructions": "View the images (experimental ASCII preview). Then press Enter.",
+            "body": "",
+            "kind": "practice",
+            "media": [
+              {
+                "kind": "image",
+                "path": "media/star-trek-vedomosti/nimoy.jpg",
+                "caption": "Image 1 / Series 1"
+              },
+              {
+                "kind": "image",
+                "path": "media/star-trek-vedomosti/shatner.jpg",
+                "caption": "Image 2 / Series 1"
+              }
+            ]
+          },
+          {
+            "title": "Memory",
+            "instructions": "Choose what is true.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Visual series trains detail memory",
+              "Images do not need attention",
+              "It is a sound test",
+              "It is math"
+            ],
+            "correct": 0,
+            "explanation": "The goal is remembering details."
+          }
+        ]
+      },
+      {
+        "id": "st-8-visual2",
+        "title": "8. Seria wizualna 2",
+        "summary": "Druga seria obrazów i pytania pamięciowe.",
+        "reading": {
+          "text": "Second visual series. Focus on what you see: person, expression, background. Questions follow.",
+          "questions": [
+            {
+              "prompt": "What does a visual series train?",
+              "options": [
+                "Memory and attention",
+                "Running speed",
+                "Cooking",
+                "Key count"
+              ],
+              "answer": 0,
+              "explanation": "It trains memory and attention."
+            },
+            {
+              "prompt": "What is good to do after seeing an image?",
+              "options": [
+                "Recall details",
+                "Close eyes immediately",
+                "Forget the task",
+                "Nothing"
+              ],
+              "answer": 0,
+              "explanation": "Recalling details helps."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Image series 2",
+            "instructions": "View the image and remember it.",
+            "body": "",
+            "kind": "practice",
+            "media": [
+              {
+                "kind": "image",
+                "path": "media/star-trek-vedomosti/takei.jpg",
+                "caption": "Image 3 / Series 2"
+              }
+            ]
+          },
+          {
+            "title": "Count",
+            "instructions": "How many images were in this series?",
+            "body": "",
+            "kind": "count",
+            "answer": "1",
+            "explanation": "There was 1 image."
+          }
+        ]
+      },
+      {
+        "id": "st-8b-visual3",
+        "title": "8b. Seria wizualna 3",
+        "summary": "Trzecia seria: obraz + nagranie terminala, potem pytania.",
+        "reading": {
+          "text": "Trzecia seria łączy obraz i krótkie nagranie terminala (asciinema cast). Celem jest szybko uchwycić informację i zapamiętać ją.",
+          "questions": [
+            {
+              "prompt": "Co oprócz obrazu zawierała seria?",
+              "options": [
+                "Nagranie terminala",
+                "Nuty",
+                "Mapę miasta",
+                "Przepis"
+              ],
+              "answer": 0,
+              "explanation": "Seria zawierała też nagranie terminala."
+            },
+            {
+              "prompt": "Jaki jest cel serii wizualnej?",
+              "options": [
+                "Zapamiętać szczegóły",
+                "Zapomnieć szczegóły",
+                "Tylko czekać",
+                "Nic nie mierzyć"
+              ],
+              "answer": 0,
+              "explanation": "Celem jest zapamiętanie szczegółów."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Seria 3 (obraz + cast)",
+            "instructions": "Obejrzyj obraz i próbkę nagrania. Potem odpowiedz.",
+            "body": "",
+            "kind": "practice",
+            "media": [
+              {
+                "kind": "image",
+                "path": "media/star-trek-vedomosti/koenig.jpg",
+                "caption": "Obraz 4 / Seria 3"
+              },
+              {
+                "kind": "cast",
+                "path": "media/star-trek-vedomosti/demo.cast",
+                "caption": "Nagranie terminala (demo)"
+              }
+            ]
+          },
+          {
+            "title": "Pamięć: seria 3",
+            "instructions": "Ile elementów mediów było w tej serii (obraz + cast)?",
+            "body": "",
+            "kind": "count",
+            "answer": "2",
+            "explanation": "Były 2 elementy: obraz i nagranie terminala."
+          },
+          {
+            "title": "Co widziałeś?",
+            "instructions": "Wybierz.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Portret i nagranie terminala",
+              "Tylko dźwięk",
+              "Tylko tekst bez obrazu",
+              "Tabelę liczb"
+            ],
+            "correct": 0,
+            "explanation": "To był portret i nagranie terminala."
+          }
+        ]
+      },
+      {
+        "id": "st-9-extra",
+        "title": "9. Dodatkowe pytania",
+        "summary": "Więcej pytań dla wyniku ogólnego.",
+        "reading": {
+          "text": "Star Trek often asks how to act in unknown situations. Captains must choose between rules, crew safety, and new civilizations. That is why it is more than sci-fi effects.",
+          "questions": [
+            {
+              "prompt": "What is a common Star Trek theme?",
+              "options": [
+                "Decisions in unknown situations",
+                "Only cooking",
+                "Weather forecast",
+                "Sports tables"
+              ],
+              "answer": 0,
+              "explanation": "A common theme is decisions in unknown situations."
+            },
+            {
+              "prompt": "Who must choose between rules and safety?",
+              "options": [
+                "The captain",
+                "Only the cook",
+                "Nobody",
+                "The viewer"
+              ],
+              "answer": 0,
+              "explanation": "The captain makes difficult decisions."
+            },
+            {
+              "prompt": "Is Star Trek only about effects according to text?",
+              "options": [
+                "No",
+                "Yes",
+                "Only music",
+                "Only comedy"
+              ],
+              "answer": 0,
+              "explanation": "The text says it is also about decisions and situations."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Choice",
+            "instructions": "Choose.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Overall score helps track improvement",
+              "Score should never be tracked",
+              "Answers are useless",
+              "Training harms"
+            ],
+            "correct": 0,
+            "explanation": "Overall score helps track progress."
+          }
+        ]
+      },
+      {
+        "id": "st-10-score",
+        "title": "10. Wynik ogólny",
+        "summary": "Pytania końcowe i podsumowanie.",
+        "reading": {
+          "text": "This finale summarizes the course. It matters not only to know the answer, but also to recall it quickly and accurately. The overall score from lessons shows strong areas and where to train more.",
+          "questions": [
+            {
+              "prompt": "What does overall score show?",
+              "options": [
+                "Strong and weak areas",
+                "Monitor color",
+                "File count",
+                "Temperature"
+              ],
+              "answer": 0,
+              "explanation": "Score shows where to train more."
+            },
+            {
+              "prompt": "What matters besides knowing the answer?",
+              "options": [
+                "Quick and accurate recall",
+                "Loud reading",
+                "Random guessing",
+                "Deleting answers"
+              ],
+              "answer": 0,
+              "explanation": "Quick and accurate recall matters."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Finale",
+            "instructions": "Final choice.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Continue training",
+              "Stop forever",
+              "Delete results",
+              "Do not count score"
+            ],
+            "correct": 0,
+            "explanation": "Continuing training helps."
+          }
+        ]
       }
     ]
   }

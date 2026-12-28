@@ -8,51 +8,668 @@
     "installed": true,
     "path": "builtin",
     "lessons": [
-      {"id":"st-1-tos","title":"1. The Original Series","summary":"Basic facts about the original Star Trek series.","reading":{"text":"The original Star Trek series (The Original Series) began airing in 1966. The stories follow the crew of the starship USS Enterprise under Captain James T. Kirk. The first officer is half-Vulcan Spock, and the ship's doctor is Leonard McCoy. The series was created by Gene Roddenberry. Although it originally had only three seasons, it became the foundation of a large franchise.","questions":[
-        {"prompt":"When did the original Star Trek start airing?","options":["1966","1976","1986","1956"],"answer":0,"explanation":"The original series premiered in 1966."},
-        {"prompt":"Who commands USS Enterprise in the original series?","options":["Jean-Luc Picard","James T. Kirk","Benjamin Sisko","Kathryn Janeway"],"answer":1,"explanation":"The commander is Captain James T. Kirk."},
-        {"prompt":"Who created Star Trek?","options":["George Lucas","Gene Roddenberry","Isaac Asimov","Steven Spielberg"],"answer":1,"explanation":"The creator is Gene Roddenberry."}
-      ]},"exercises":[
-        {"title":"Ship number","instructions":"Choose the correct Enterprise designation from the original series.","body":"","kind":"choice","options":["NCC-1701","NX-01","NCC-74656","NCC-1701-D"],"correct":0,"explanation":"The original Enterprise is NCC-1701."},
-        {"title":"Crew","instructions":"Read the names as blocks, then press Enter.","body":"Kirk\nSpock\nMcCoy\nUhura\nSulu\nChekov","kind":"practice"}
-      ]},
-      {"id":"st-2-tng","title":"2. The Next Generation","summary":"The Enterprise-D crew and the Picard era.","reading":{"text":"Star Trek: The Next Generation is set about one hundred years after the original series. Captain Jean-Luc Picard commands USS Enterprise-D. Well-known characters include the android Data, counselor Deanna Troi, chief engineer Geordi La Forge, and first officer William Riker. Klingon Worf serves as security officer. The series expanded the Star Trek world with new civilizations and moral dilemmas.","questions":[
-        {"prompt":"What is the captain of Enterprise-D called?","options":["James Kirk","Jean-Luc Picard","Christopher Pike","Jonathan Archer"],"answer":1,"explanation":"The captain is Jean-Luc Picard."},
-        {"prompt":"Who is the android in the crew?","options":["Spock","Data","Worf","Odo"],"answer":1,"explanation":"The android is named Data."},
-        {"prompt":"What is Worf's role on Enterprise-D?","options":["Doctor","Pilot","Security officer","Cook"],"answer":2,"explanation":"Worf is the security officer."}
-      ]},"exercises":[
-        {"title":"Character count","instructions":"Count how many names are in the list.","body":"Picard\nRiker\nData\nTroi\nLa Forge\nWorf\nCrusher","kind":"count","answer":"7","explanation":"The list contains 7 names."}
-      ]},
-      {"id":"st-3-pojmy","title":"3. Concepts and technology","summary":"Transporter, warp, tractor beam and more.","reading":{"text":"In Star Trek, ships travel using warp drive, which allows faster-than-light travel. The transporter moves people or objects as energy to another place. A tractor beam can hold an object in space. A tricorder is a handheld device for measurement and analysis. A replicator creates food and objects by pattern. These concepts became a signature of the whole franchise.","questions":[
-        {"prompt":"What is the transporter used for?","options":["Cooking","Moving people or objects","Repairing the ship","Time control"],"answer":1,"explanation":"The transporter moves people or objects."},
-        {"prompt":"What does warp drive allow?","options":["Diving underwater","Faster-than-light travel","Invisibility","Mind reading"],"answer":1,"explanation":"Warp allows faster-than-light travel."},
-        {"prompt":"What is a tricorder?","options":["A weapon","A handheld measuring and analysis device","A musical instrument","A ship type"],"answer":1,"explanation":"A tricorder is used for measurement and analysis."}
-      ]},"exercises":[
-        {"title":"Technology","instructions":"Choose the device that creates food.","body":"","kind":"choice","options":["Replicator","Phaser","Transporter","Deflector"],"correct":0,"explanation":"A replicator creates food and objects."},
-        {"title":"Concepts","instructions":"Watch the blocks.","body":"warp\ntransporter\ntricorder\nreplicator","kind":"blocks"}
-      ]},
-      {"id":"st-4-rasy","title":"4. Species and world","summary":"Vulcans, Klingons, Ferengi and the Federation.","reading":{"text":"The United Federation of Planets is a community of many worlds. Vulcans are known for logic and self-control. Klingons have a warrior culture and value honor. Ferengi are traders guided by rules of profit. The Borg is a collective that assimilates other species. Different cultures create conflicts and alliances that move stories forward.","questions":[
-        {"prompt":"What are Vulcans known for?","options":["Trade","Logic and self-control","Seafaring","Singing"],"answer":1,"explanation":"Vulcans value logic and self-control."},
-        {"prompt":"What is typical for Ferengi?","options":["Trade and profit","Farming grain","Silent meditation","Building pyramids"],"answer":0,"explanation":"Ferengi are known for trade and profit rules."},
-        {"prompt":"What does the Borg do?","options":["Grows flowers","Assimilates other species","Writes chronicles","Builds bridges"],"answer":1,"explanation":"The Borg assimilates other species into the collective."}
-      ]},"exercises":[
-        {"title":"Who is who","instructions":"Choose the species known for warrior honor.","body":"","kind":"choice","options":["Vulcans","Klingons","Ferengi","Betazoids"],"correct":1,"explanation":"Klingons are associated with warrior culture and honor."}
-      ]},
-      {"id":"st-5-dalsi-serie","title":"5. More series","summary":"DS9, Voyager, Enterprise and the newer era.","reading":{"text":"After The Next Generation came more series. Deep Space Nine is set on a station near a wormhole. Voyager follows a ship stranded far from home in the Delta Quadrant. Enterprise returns to the beginnings of human interstellar travel. Newer series continued with known characters and themes and added new captains and crews. The common motif remains exploration, cooperation, and questions about how to act in unknown situations.","questions":[
-        {"prompt":"Where is Deep Space Nine set?","options":["On Earth","On a station near a wormhole","On Mars","In an underwater base"],"answer":1,"explanation":"DS9 is set on a station near a wormhole."},
-        {"prompt":"What is the basic situation of Voyager?","options":["The ship is far from home","The ship never moves","The crew lives on Earth","The story is in the Middle Ages"],"answer":0,"explanation":"Voyager is far from home in the Delta Quadrant."},
-        {"prompt":"What does Enterprise return to?","options":["The far future","The beginnings of human interstellar travel","Life under the sea","The age of dinosaurs"],"answer":1,"explanation":"Enterprise returns to early human interstellar travel."}
-      ]},"exercises":[
-        {"title":"Series count","instructions":"Count how many series names are in the list.","body":"TOS\nTNG\nDS9\nVoyager\nEnterprise","kind":"count","answer":"5","explanation":"The list contains 5 names."}
-      ]},
-      {"id":"st-6-finale","title":"6. Knowledge finale","summary":"A mix of questions across the Star Trek world.","reading":{"text":"Star Trek combines adventure with questions of responsibility. Crews face culture clashes, technical failures, and personal dilemmas. The captain plays an important role, but so does the team: doctor, scientist, pilot, and engineer. Because of this, one story can be about friendship, another about war, and another about science. This combination made Star Trek a long-lasting recognizable world.","questions":[
-        {"prompt":"What is a common feature of Star Trek according to the text?","options":["Only car races","Adventure and questions of responsibility","Only cooking","Only sports results"],"answer":1,"explanation":"The text combines adventure with questions of responsibility."},
-        {"prompt":"Who plays an important role besides the captain?","options":["Only the captain","The whole team","Only the computer","Nobody"],"answer":1,"explanation":"The text emphasizes the team."},
-        {"prompt":"What is the goal of this quiz?","options":["Check basic knowledge of the Star Trek world","Learn to swim","Fix an engine","Calculate taxes"],"answer":0,"explanation":"It is a short Star Trek knowledge quiz."}
-      ]},"exercises":[
-        {"title":"Final choice","instructions":"Choose Captain Kirk's ship.","body":"","kind":"choice","options":["USS Enterprise NCC-1701","USS Voyager","USS Defiant","USS Discovery"],"correct":0,"explanation":"Kirk commands Enterprise NCC-1701."},
-        {"title":"Final blocks","instructions":"Watch the blocks.","body":"Enterprise\nwarp\nFederation\ncrew\nexploration","kind":"blocks"}
-      ]}
+      {
+        "id": "st-1-tos",
+        "title": "1. The Original Series",
+        "summary": "Basic facts about the original Star Trek series.",
+        "reading": {
+          "text": "The original Star Trek series (The Original Series) began airing in 1966. The stories follow the crew of the starship USS Enterprise under Captain James T. Kirk. The first officer is half-Vulcan Spock, and the ship's doctor is Leonard McCoy. The series was created by Gene Roddenberry. Although it originally had only three seasons, it became the foundation of a large franchise.",
+          "questions": [
+            {
+              "prompt": "When did the original Star Trek start airing?",
+              "options": [
+                "1966",
+                "1976",
+                "1986",
+                "1956"
+              ],
+              "answer": 0,
+              "explanation": "The original series premiered in 1966."
+            },
+            {
+              "prompt": "Who commands USS Enterprise in the original series?",
+              "options": [
+                "Jean-Luc Picard",
+                "James T. Kirk",
+                "Benjamin Sisko",
+                "Kathryn Janeway"
+              ],
+              "answer": 1,
+              "explanation": "The commander is Captain James T. Kirk."
+            },
+            {
+              "prompt": "Who created Star Trek?",
+              "options": [
+                "George Lucas",
+                "Gene Roddenberry",
+                "Isaac Asimov",
+                "Steven Spielberg"
+              ],
+              "answer": 1,
+              "explanation": "The creator is Gene Roddenberry."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Ship number",
+            "instructions": "Choose the correct Enterprise designation from the original series.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "NCC-1701",
+              "NX-01",
+              "NCC-74656",
+              "NCC-1701-D"
+            ],
+            "correct": 0,
+            "explanation": "The original Enterprise is NCC-1701."
+          },
+          {
+            "title": "Crew",
+            "instructions": "Read the names as blocks, then press Enter.",
+            "body": "Kirk\nSpock\nMcCoy\nUhura\nSulu\nChekov",
+            "kind": "practice"
+          }
+        ]
+      },
+      {
+        "id": "st-2-tng",
+        "title": "2. The Next Generation",
+        "summary": "The Enterprise-D crew and the Picard era.",
+        "reading": {
+          "text": "Star Trek: The Next Generation is set about one hundred years after the original series. Captain Jean-Luc Picard commands USS Enterprise-D. Well-known characters include the android Data, counselor Deanna Troi, chief engineer Geordi La Forge, and first officer William Riker. Klingon Worf serves as security officer. The series expanded the Star Trek world with new civilizations and moral dilemmas.",
+          "questions": [
+            {
+              "prompt": "What is the captain of Enterprise-D called?",
+              "options": [
+                "James Kirk",
+                "Jean-Luc Picard",
+                "Christopher Pike",
+                "Jonathan Archer"
+              ],
+              "answer": 1,
+              "explanation": "The captain is Jean-Luc Picard."
+            },
+            {
+              "prompt": "Who is the android in the crew?",
+              "options": [
+                "Spock",
+                "Data",
+                "Worf",
+                "Odo"
+              ],
+              "answer": 1,
+              "explanation": "The android is named Data."
+            },
+            {
+              "prompt": "What is Worf's role on Enterprise-D?",
+              "options": [
+                "Doctor",
+                "Pilot",
+                "Security officer",
+                "Cook"
+              ],
+              "answer": 2,
+              "explanation": "Worf is the security officer."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Character count",
+            "instructions": "Count how many names are in the list.",
+            "body": "Picard\nRiker\nData\nTroi\nLa Forge\nWorf\nCrusher",
+            "kind": "count",
+            "answer": "7",
+            "explanation": "The list contains 7 names."
+          }
+        ]
+      },
+      {
+        "id": "st-3-pojmy",
+        "title": "3. Concepts and technology",
+        "summary": "Transporter, warp, tractor beam and more.",
+        "reading": {
+          "text": "In Star Trek, ships travel using warp drive, which allows faster-than-light travel. The transporter moves people or objects as energy to another place. A tractor beam can hold an object in space. A tricorder is a handheld device for measurement and analysis. A replicator creates food and objects by pattern. These concepts became a signature of the whole franchise.",
+          "questions": [
+            {
+              "prompt": "What is the transporter used for?",
+              "options": [
+                "Cooking",
+                "Moving people or objects",
+                "Repairing the ship",
+                "Time control"
+              ],
+              "answer": 1,
+              "explanation": "The transporter moves people or objects."
+            },
+            {
+              "prompt": "What does warp drive allow?",
+              "options": [
+                "Diving underwater",
+                "Faster-than-light travel",
+                "Invisibility",
+                "Mind reading"
+              ],
+              "answer": 1,
+              "explanation": "Warp allows faster-than-light travel."
+            },
+            {
+              "prompt": "What is a tricorder?",
+              "options": [
+                "A weapon",
+                "A handheld measuring and analysis device",
+                "A musical instrument",
+                "A ship type"
+              ],
+              "answer": 1,
+              "explanation": "A tricorder is used for measurement and analysis."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Technology",
+            "instructions": "Choose the device that creates food.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Replicator",
+              "Phaser",
+              "Transporter",
+              "Deflector"
+            ],
+            "correct": 0,
+            "explanation": "A replicator creates food and objects."
+          },
+          {
+            "title": "Concepts",
+            "instructions": "Watch the blocks.",
+            "body": "warp\ntransporter\ntricorder\nreplicator",
+            "kind": "blocks"
+          }
+        ]
+      },
+      {
+        "id": "st-4-rasy",
+        "title": "4. Species and world",
+        "summary": "Vulcans, Klingons, Ferengi and the Federation.",
+        "reading": {
+          "text": "The United Federation of Planets is a community of many worlds. Vulcans are known for logic and self-control. Klingons have a warrior culture and value honor. Ferengi are traders guided by rules of profit. The Borg is a collective that assimilates other species. Different cultures create conflicts and alliances that move stories forward.",
+          "questions": [
+            {
+              "prompt": "What are Vulcans known for?",
+              "options": [
+                "Trade",
+                "Logic and self-control",
+                "Seafaring",
+                "Singing"
+              ],
+              "answer": 1,
+              "explanation": "Vulcans value logic and self-control."
+            },
+            {
+              "prompt": "What is typical for Ferengi?",
+              "options": [
+                "Trade and profit",
+                "Farming grain",
+                "Silent meditation",
+                "Building pyramids"
+              ],
+              "answer": 0,
+              "explanation": "Ferengi are known for trade and profit rules."
+            },
+            {
+              "prompt": "What does the Borg do?",
+              "options": [
+                "Grows flowers",
+                "Assimilates other species",
+                "Writes chronicles",
+                "Builds bridges"
+              ],
+              "answer": 1,
+              "explanation": "The Borg assimilates other species into the collective."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Who is who",
+            "instructions": "Choose the species known for warrior honor.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Vulcans",
+              "Klingons",
+              "Ferengi",
+              "Betazoids"
+            ],
+            "correct": 1,
+            "explanation": "Klingons are associated with warrior culture and honor."
+          }
+        ]
+      },
+      {
+        "id": "st-5-dalsi-serie",
+        "title": "5. More series",
+        "summary": "DS9, Voyager, Enterprise and the newer era.",
+        "reading": {
+          "text": "After The Next Generation came more series. Deep Space Nine is set on a station near a wormhole. Voyager follows a ship stranded far from home in the Delta Quadrant. Enterprise returns to the beginnings of human interstellar travel. Newer series continued with known characters and themes and added new captains and crews. The common motif remains exploration, cooperation, and questions about how to act in unknown situations.",
+          "questions": [
+            {
+              "prompt": "Where is Deep Space Nine set?",
+              "options": [
+                "On Earth",
+                "On a station near a wormhole",
+                "On Mars",
+                "In an underwater base"
+              ],
+              "answer": 1,
+              "explanation": "DS9 is set on a station near a wormhole."
+            },
+            {
+              "prompt": "What is the basic situation of Voyager?",
+              "options": [
+                "The ship is far from home",
+                "The ship never moves",
+                "The crew lives on Earth",
+                "The story is in the Middle Ages"
+              ],
+              "answer": 0,
+              "explanation": "Voyager is far from home in the Delta Quadrant."
+            },
+            {
+              "prompt": "What does Enterprise return to?",
+              "options": [
+                "The far future",
+                "The beginnings of human interstellar travel",
+                "Life under the sea",
+                "The age of dinosaurs"
+              ],
+              "answer": 1,
+              "explanation": "Enterprise returns to early human interstellar travel."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Series count",
+            "instructions": "Count how many series names are in the list.",
+            "body": "TOS\nTNG\nDS9\nVoyager\nEnterprise",
+            "kind": "count",
+            "answer": "5",
+            "explanation": "The list contains 5 names."
+          }
+        ]
+      },
+      {
+        "id": "st-6-finale",
+        "title": "6. Knowledge finale",
+        "summary": "A mix of questions across the Star Trek world.",
+        "reading": {
+          "text": "Star Trek combines adventure with questions of responsibility. Crews face culture clashes, technical failures, and personal dilemmas. The captain plays an important role, but so does the team: doctor, scientist, pilot, and engineer. Because of this, one story can be about friendship, another about war, and another about science. This combination made Star Trek a long-lasting recognizable world.",
+          "questions": [
+            {
+              "prompt": "What is a common feature of Star Trek according to the text?",
+              "options": [
+                "Only car races",
+                "Adventure and questions of responsibility",
+                "Only cooking",
+                "Only sports results"
+              ],
+              "answer": 1,
+              "explanation": "The text combines adventure with questions of responsibility."
+            },
+            {
+              "prompt": "Who plays an important role besides the captain?",
+              "options": [
+                "Only the captain",
+                "The whole team",
+                "Only the computer",
+                "Nobody"
+              ],
+              "answer": 1,
+              "explanation": "The text emphasizes the team."
+            },
+            {
+              "prompt": "What is the goal of this quiz?",
+              "options": [
+                "Check basic knowledge of the Star Trek world",
+                "Learn to swim",
+                "Fix an engine",
+                "Calculate taxes"
+              ],
+              "answer": 0,
+              "explanation": "It is a short Star Trek knowledge quiz."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Final choice",
+            "instructions": "Choose Captain Kirk's ship.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "USS Enterprise NCC-1701",
+              "USS Voyager",
+              "USS Defiant",
+              "USS Discovery"
+            ],
+            "correct": 0,
+            "explanation": "Kirk commands Enterprise NCC-1701."
+          },
+          {
+            "title": "Final blocks",
+            "instructions": "Watch the blocks.",
+            "body": "Enterprise\nwarp\nFederation\ncrew\nexploration",
+            "kind": "blocks"
+          }
+        ]
+      },
+      {
+        "id": "st-7-visual1",
+        "title": "7. Visual series 1",
+        "summary": "Look at images and answer from memory.",
+        "reading": {
+          "text": "In this lesson you will see a short visual series. The goal is not fast reading but remembering details. After viewing the images, answer without going back.",
+          "questions": [
+            {
+              "prompt": "How many images were in the series?",
+              "options": [
+                "3",
+                "2",
+                "1",
+                "4"
+              ],
+              "answer": 1,
+              "explanation": "There were 2 images."
+            },
+            {
+              "prompt": "What was the main topic of the images?",
+              "options": [
+                "Star Trek actors",
+                "Planets",
+                "Ships",
+                "Animal costumes"
+              ],
+              "answer": 0,
+              "explanation": "They were portraits of Star Trek actors."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Image series",
+            "instructions": "View the images (experimental ASCII preview). Then press Enter.",
+            "body": "",
+            "kind": "practice",
+            "media": [
+              {
+                "kind": "image",
+                "path": "media/star-trek-vedomosti/nimoy.jpg",
+                "caption": "Image 1 / Series 1"
+              },
+              {
+                "kind": "image",
+                "path": "media/star-trek-vedomosti/shatner.jpg",
+                "caption": "Image 2 / Series 1"
+              }
+            ]
+          },
+          {
+            "title": "Memory",
+            "instructions": "Choose what is true.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Visual series trains detail memory",
+              "Images do not need attention",
+              "It is a sound test",
+              "It is math"
+            ],
+            "correct": 0,
+            "explanation": "The goal is remembering details."
+          }
+        ]
+      },
+      {
+        "id": "st-8-visual2",
+        "title": "8. Visual series 2",
+        "summary": "Second image series and memory questions.",
+        "reading": {
+          "text": "Second visual series. Focus on what you see: person, expression, background. Questions follow.",
+          "questions": [
+            {
+              "prompt": "What does a visual series train?",
+              "options": [
+                "Memory and attention",
+                "Running speed",
+                "Cooking",
+                "Key count"
+              ],
+              "answer": 0,
+              "explanation": "It trains memory and attention."
+            },
+            {
+              "prompt": "What is good to do after seeing an image?",
+              "options": [
+                "Recall details",
+                "Close eyes immediately",
+                "Forget the task",
+                "Nothing"
+              ],
+              "answer": 0,
+              "explanation": "Recalling details helps."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Image series 2",
+            "instructions": "View the image and remember it.",
+            "body": "",
+            "kind": "practice",
+            "media": [
+              {
+                "kind": "image",
+                "path": "media/star-trek-vedomosti/takei.jpg",
+                "caption": "Image 3 / Series 2"
+              }
+            ]
+          },
+          {
+            "title": "Count",
+            "instructions": "How many images were in this series?",
+            "body": "",
+            "kind": "count",
+            "answer": "1",
+            "explanation": "There was 1 image."
+          }
+        ]
+      },
+      {
+        "id": "st-8b-visual3",
+        "title": "8b. Visual series 3",
+        "summary": "Third series: image + terminal cast, then questions.",
+        "reading": {
+          "text": "The third series combines an image and a short terminal recording (asciinema cast). The goal is to capture information quickly and remember it.",
+          "questions": [
+            {
+              "prompt": "What did the series contain besides an image?",
+              "options": [
+                "A terminal recording",
+                "Sheet music",
+                "A city map",
+                "A recipe"
+              ],
+              "answer": 0,
+              "explanation": "It also contained a terminal recording."
+            },
+            {
+              "prompt": "What is the goal of the visual series?",
+              "options": [
+                "Remember details",
+                "Forget details",
+                "Just wait",
+                "Measure nothing"
+              ],
+              "answer": 0,
+              "explanation": "The goal is to remember details."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Series 3 (image + cast)",
+            "instructions": "View the image and the cast sample. Then answer.",
+            "body": "",
+            "kind": "practice",
+            "media": [
+              {
+                "kind": "image",
+                "path": "media/star-trek-vedomosti/koenig.jpg",
+                "caption": "Image 4 / Series 3"
+              },
+              {
+                "kind": "cast",
+                "path": "media/star-trek-vedomosti/demo.cast",
+                "caption": "Terminal cast (demo)"
+              }
+            ]
+          },
+          {
+            "title": "Memory: series 3",
+            "instructions": "How many media items were in this series (image + cast)?",
+            "body": "",
+            "kind": "count",
+            "answer": "2",
+            "explanation": "There were 2 items: image and terminal cast."
+          },
+          {
+            "title": "What did you see?",
+            "instructions": "Choose.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "A portrait and a terminal recording",
+              "Only sound",
+              "Only text without image",
+              "A number table"
+            ],
+            "correct": 0,
+            "explanation": "It was a portrait and a terminal recording."
+          }
+        ]
+      },
+      {
+        "id": "st-9-extra",
+        "title": "9. Extra questions",
+        "summary": "More Star Trek questions for overall score.",
+        "reading": {
+          "text": "Star Trek often asks how to act in unknown situations. Captains must choose between rules, crew safety, and new civilizations. That is why it is more than sci-fi effects.",
+          "questions": [
+            {
+              "prompt": "What is a common Star Trek theme?",
+              "options": [
+                "Decisions in unknown situations",
+                "Only cooking",
+                "Weather forecast",
+                "Sports tables"
+              ],
+              "answer": 0,
+              "explanation": "A common theme is decisions in unknown situations."
+            },
+            {
+              "prompt": "Who must choose between rules and safety?",
+              "options": [
+                "The captain",
+                "Only the cook",
+                "Nobody",
+                "The viewer"
+              ],
+              "answer": 0,
+              "explanation": "The captain makes difficult decisions."
+            },
+            {
+              "prompt": "Is Star Trek only about effects according to text?",
+              "options": [
+                "No",
+                "Yes",
+                "Only music",
+                "Only comedy"
+              ],
+              "answer": 0,
+              "explanation": "The text says it is also about decisions and situations."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Choice",
+            "instructions": "Choose.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Overall score helps track improvement",
+              "Score should never be tracked",
+              "Answers are useless",
+              "Training harms"
+            ],
+            "correct": 0,
+            "explanation": "Overall score helps track progress."
+          }
+        ]
+      },
+      {
+        "id": "st-10-score",
+        "title": "10. Overall score",
+        "summary": "Final questions and summary.",
+        "reading": {
+          "text": "This finale summarizes the course. It matters not only to know the answer, but also to recall it quickly and accurately. The overall score from lessons shows strong areas and where to train more.",
+          "questions": [
+            {
+              "prompt": "What does overall score show?",
+              "options": [
+                "Strong and weak areas",
+                "Monitor color",
+                "File count",
+                "Temperature"
+              ],
+              "answer": 0,
+              "explanation": "Score shows where to train more."
+            },
+            {
+              "prompt": "What matters besides knowing the answer?",
+              "options": [
+                "Quick and accurate recall",
+                "Loud reading",
+                "Random guessing",
+                "Deleting answers"
+              ],
+              "answer": 0,
+              "explanation": "Quick and accurate recall matters."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Finale",
+            "instructions": "Final choice.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Continue training",
+              "Stop forever",
+              "Delete results",
+              "Do not count score"
+            ],
+            "correct": 0,
+            "explanation": "Continuing training helps."
+          }
+        ]
+      }
     ]
   }
 ]
