@@ -76,6 +76,5 @@ Databáze se ukládá na `~/.read4speed/courses.json` (na Windows pod
 ## Odkazy
 
 - [Rychloctení](Rychlocteni.md)
-- [Autori](Autori.md)
 - [Vyuka](Vyuka.md)
 - [ZxSpectrum](ZxSpectrum.md)

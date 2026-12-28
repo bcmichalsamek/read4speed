@@ -3,10 +3,6 @@
 ## Repository purpose
 Rust-based course manager for speed reading training materials (1980s Czech TV serial, ZX Spectrum exercise programs). CLI + terminal TUI (`read4speed`); course data in JSON.
 
-## Author
-- **Name:** Bc. Michal Samek
-- **Email:** bc.michal.samek@gmail.com
-
 ## Initialization
 ```bash
 git init
@@ -19,7 +15,7 @@ git branch -m main
 - Standard GitHub layout: `.github/workflows/` for CI
 - Root-level `AGENTS.md`, `README.md`, `Cargo.toml`, `Cargo.lock`
 - Rust source in `src/main.rs`
-- Thematic Czech docs in `docs/`: `Rychlocteni.md`, `Autori.md`, `Vyuka.md`, `ZxSpectrum.md`, `Aplikace.md`
+- Thematic Czech docs in `docs/`: `Rychlocteni.md`, `Vyuka.md`, `ZxSpectrum.md`, `Aplikace.md`
 
 ## Rust app commands
 - `cargo build` — build the binary
@@ -31,11 +27,6 @@ git branch -m main
 ## Course data
 - Stored at `~/.read4speed/courses.json` (default JSON format)
 - Each course: `{ id, title, description, github, installed, path }`
-
-## Key context
-- Author completed the Czech TV rychločtení course successfully as a child, fascinated by computers; 35+ years of daily use, during which hardly anything was not visibly accelerated by rychločtení.
-- Reading speed and comprehension of read information depend on memory (RAM) performance as much as almost anything that actually does work; the processor isn't what you wait for.
-- Author attribution stays intact.
 
 ## AI development context
 - opencode 2 (almost vanilla), free opencode/openrouter models; avoiding well-known dominant models, currently not DeepSeek as default.

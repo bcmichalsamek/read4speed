@@ -16,9 +16,7 @@ rychločtení a 8-bitového počítače:
 - Tentýž autor později sestavil i desetidílný seriál „Kurz rychlého
   čtení" s moderátorkou Evou Jurinovou v TV Metropol (2011).
 
-Projekt **read4speed** navázání na tento seriál dokumentuje a
-rekonstruuje: autor Bc. Michal Samek ho absolvoval jako dítě a
-programy z něj dodnes používá (viz [Autori](Autori.md)).
+Projekt **read4speed** na tento seriál navazuje a dokumentuje jej.
 
 ## Od tachystoskopu k dálkovému přenosu: stručná historie
 
@@ -40,9 +38,7 @@ programy z něj dodnes používá (viz [Autori](Autori.md)).
 - **2012:** v ČR vznikla online aplikace *Rozečti.se* (Nápad roku).
 - **2022:** vyšel kritický článek Jana Kohuta odkazující se na výzkum
   Keitha Raynera (omezení fovey, subvokalizace, hranice kolem
-  400–500 slov/min u běžného čtení). Jde o veřejnou odbornou debatu;
-  osobní zkušenost autora s 35+ lety denní praxe je pro tento projekt
-  východiskem.
+  400–500 slov/min u běžného čtení).
 
 ## Termíny
 

@@ -17,7 +17,6 @@ Course data is stored in `~/.read4speed/courses.json` (default JSON format).
 
 ## Docs (Czech)
 - [Rychloctení — seriál, kurz a metoda](docs/Rychlocteni.md)
-- [Autori — Bc. Michal Samek](docs/Autori.md)
 - [Vyuka — metody rychloctení](docs/Vyuka.md)
 - [Zx Spectrum — 8-bit cvičení seriálu](docs/ZxSpectrum.md)
 - [Aplikace — plánování Rust terminálního TUI](docs/Aplikace.md)
@@ -40,7 +39,3 @@ Each course is a JSON object:
   "path": null
 }
 ```
-
-## Important notes
-- Do not remove or alter the author attribution (Bc. Michal Samek).
-- Do not change the fundamental premise about speed reading effectiveness.
