@@ -22,7 +22,7 @@ Course data is stored in `~/.read4speed/courses.json` (default JSON format). The
 - [Jak vypadal původní seriál a materiály (howitlooked)](docs/howitlooked.md)
 - [Rychločtení — seriál, kurz a metoda](docs/Rychlocteni.md)
 - [Výuka — metody rychločtení](docs/Vyuka.md)
-- [Aplikace — plánování Rust terminálního TUI](docs/Aplikace.md)
+- [Aplikace — plánování Rust terminálového TUI](docs/Aplikace.md)
 
 ## Rust app commands
 - `cargo build` — build the binary

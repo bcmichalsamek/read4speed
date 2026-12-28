@@ -27,6 +27,7 @@ nevyskytovaly ani jako příklady.
 | `ded[up]` | bez duplicit | |
 | `Stor[age]` | Ukládání | název sekce v českém textu |
 | `Roadm[ap]` | Další postup | název sekce v českém textu |
+| `termináln[í]ho` | terminálového | `terminálového TUI` |
 | otevřená „ + rovná uvozovka | `„text“` | české uvozovky mají obě čárky nahoře |
 
 ## Styl a tón

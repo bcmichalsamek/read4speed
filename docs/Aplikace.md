@@ -1,4 +1,4 @@
-# Aplikace — plánování Rust terminálního TUI
+# Aplikace — plánování Rust terminálového TUI
 
 ## Souhrn
 
