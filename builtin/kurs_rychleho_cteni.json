@@ -1,0 +1,947 @@
+[
+  {
+    "id": "kurs-rychleho-cteni",
+    "title": "Kurs rychlého čtení",
+    "description": "Deset lekcí podle struktury původního televizního kurzu: časované čtení, otázky na porozumění a cvičení pro oči i paměť.",
+    "language": "cs",
+    "github": null,
+    "installed": true,
+    "path": "builtin",
+    "lessons": [
+      {
+        "id": "lekce-1",
+        "title": "1. lekce — První měření",
+        "summary": "Zjistíte výchozí rychlost čtení a porozumění. Naučíte se měřit slova za minutu a vnímat rozdíl mezi rychlostí a pochopením textu.",
+        "reading": {
+          "text": "Každé ráno v půl sedmé se na nádraží scházejí lidé, kteří míří do práce. Někdo čte noviny, jiný si prohlíží jízdní řád. Většina z nich čte pomalu, slovo za slovem, a přesto si po přečtení odstavce pamatuje jen málo. Není to proto, že by jim chyběla inteligence. Chybí jim návyk vnímat text jako celek.\n\nRychlost čtení se měří počtem slov za minutu. Když text obsahuje dvě stě padesát slov a přečtete ho za jednu minutu, čtete rychlostí dvě stě padesát slov za minutu. Samotné číslo ale nic neznamená. Důležité je, kolik z textu skutečně pochopíte. Čtenář, který přeletí stránku za deset sekund a nedokáže odpovědět na jednoduchou otázku, nečte rychle. Jen listuje.\n\nDobrý trénink začíná klidným prostředím a jedním souvislým textem. Nejprve si změřte čas, potom odpovězte na otázky bez nahlížení do textu. Teprve porovnání obou údajů ukáže, kde stojíte. Cílem není lámat rekordy, ale postupně zvyšovat rychlost při zachování porozumění alespoň kolem sedmdesáti procent.",
+          "questions": [
+            {
+              "prompt": "Kdy se podle textu scházejí lidé na nádraží?",
+              "options": [
+                "V půl sedmé ráno",
+                "V sedm večer",
+                "V poledne",
+                "V půl osmé ráno"
+              ],
+              "answer": 0,
+              "explanation": "Text uvádí půl sedmé ráno."
+            },
+            {
+              "prompt": "Čím se měří rychlost čtení?",
+              "options": [
+                "Počtem stran za hodinu",
+                "Počtem slov za minutu",
+                "Počtem odstavců",
+                "Počtem písmen za sekundu"
+              ],
+              "answer": 1,
+              "explanation": "Rychlost čtení se udává ve slovech za minutu."
+            },
+            {
+              "prompt": "Co je podle textu důležitější než samotné číslo rychlosti?",
+              "options": [
+                "Barva papíru",
+                "Počet kapitol",
+                "Porozumění textu",
+                "Délka věty"
+              ],
+              "answer": 2,
+              "explanation": "Rozhodující je, kolik z textu čtenář pochopí."
+            },
+            {
+              "prompt": "Co dělá čtenář, který stránku jen přeletí a neumí odpovědět?",
+              "options": [
+                "Čte velmi rychle",
+                "Jen listuje",
+                "Učí se nazpaměť",
+                "Píše si poznámky"
+              ],
+              "answer": 1,
+              "explanation": "Text ho označuje za toho, kdo jen listuje."
+            },
+            {
+              "prompt": "Jaké porozumění má být cílem podle závěru textu?",
+              "options": [
+                "Alespoň kolem sedmdesáti procent",
+                "Přesně padesát procent",
+                "Sto procent vždy",
+                "Nejméně dvacet procent"
+              ],
+              "answer": 0,
+              "explanation": "Text uvádí alespoň kolem sedmdesáti procent."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Sudá čísla",
+            "instructions": "Spočítejte, kolik sudých čísel je v řadě. Odpověď napište číslicí.",
+            "body": "12 7 24 31 48 53 60 71 84 95 18 27 36 45 112 99",
+            "kind": "count",
+            "answer": "8",
+            "explanation": "Sudá čísla jsou 12, 24, 48, 60, 84, 18, 36 a 112."
+          },
+          {
+            "title": "Slovní bloky",
+            "instructions": "Přečtěte každé spojení najednou jako jeden celek. Poté stiskněte Enter.",
+            "body": "na nádraží\nranní vlak\ntichá ulice\nstará kniha\njasné ráno\nposlední zastávka",
+            "kind": "practice"
+          },
+          {
+            "title": "Bloky slov",
+            "instructions": "Slova se budou střídat v pevném rytmu. Sledujte je bez pohybu hlavy a poté stiskněte Enter.",
+            "body": "rychlost\nporozumění\nčasování\nsoustředění\npozornost\nzvyk",
+            "kind": "blocks"
+          }
+        ]
+      },
+      {
+        "id": "lekce-2",
+        "title": "2. lekce — Oči a jejich cesta",
+        "summary": "Pochopíte, jak se oči pohybují po řádku, co je fixace a proč pomáhá širší zorné pole.",
+        "reading": {
+          "text": "Při čtení se oči nepohybují plynule. Poskakují po krátkých úsecích a mezi skoky se na okamžik zastaví. Těmto zastavením se říká fixace. Během jedné fixace oko zachytí několik znaků kolem místa, kam míří. Čím širší je toto zorné pole, tím více slov dokáže čtenář vnímat najednou.\n\nZačínající čtenář dělá krátké skoky a mnoho fixací na každém řádku. Zkušený čtenář naopak přeskočí větší část řádku a zastaví se jen několikrát. Kromě toho se méně vrací zpět k již přečtenému. Vracení, odborně regrese, zabírá čas a často vzniká jen nejistotou, ne skutečnou potřebou.\n\nZorné pole lze trénovat. Pomáhá čtení textu rozděleného na sloupce, sledování čísel v tabulce nebo rychlé rozpoznávání slovních dvojic. Při cvičení držte hlavu klidně a veďte oči jen nezbytně nutně. Není třeba číst každé písmeno zvlášť. Mozek dokáže slovo doplnit z tvaru a kontextu, pokud mu k tomu dáte příležitost.\n\nDůležité je také světlo a vzdálenost. Text nemá být příliš blízko ani příliš daleko. Oči by měly mít možnost volně přehlédnout celý řádek bez otáčení hlavy.",
+          "questions": [
+            {
+              "prompt": "Jak se nazývá krátké zastavení oka při čtení?",
+              "options": [
+                "Regrese",
+                "Fixace",
+                "Sloupec",
+                "Akomodace"
+              ],
+              "answer": 1,
+              "explanation": "Krátké zastavení oka je fixace."
+            },
+            {
+              "prompt": "Co znamená regrese při čtení?",
+              "options": [
+                "Zrychlení čtení",
+                "Vracení zpět k přečtenému",
+                "Čtení nahlas",
+                "Pohyb hlavy"
+              ],
+              "answer": 1,
+              "explanation": "Regrese je návrat k již přečtenému textu."
+            },
+            {
+              "prompt": "Co dokáže zkušený čtenář během jedné fixace?",
+              "options": [
+                "Zachytit více slov najednou",
+                "Přečíst celou knihu",
+                "Vždy jen jedno písmeno",
+                "Nic"
+              ],
+              "answer": 0,
+              "explanation": "Širší zorné pole mu umožní vnímat více slov najednou."
+            },
+            {
+              "prompt": "Které cvičení podle textu pomáhá trénovat zorné pole?",
+              "options": [
+                "Psaní diktátu",
+                "Sledování čísel v tabulce",
+                "Poslech hudby",
+                "Kreslení mapy"
+              ],
+              "answer": 1,
+              "explanation": "Text uvádí mimo jiné sledování čísel v tabulce."
+            },
+            {
+              "prompt": "Co se podle textu doporučuje s polohou textu?",
+              "options": [
+                "Držet text velmi blízko očí",
+                "Číst jen potmě",
+                "Zvolit přiměřenou vzdálenost a světlo",
+                "Otáčet hlavu u každého slova"
+              ],
+              "answer": 2,
+              "explanation": "Text má být přiměřeně daleko a dobře osvětlený."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Písmeno R",
+            "instructions": "Spočítejte, kolikrát se v řadě písmen vyskytuje velké R.",
+            "body": "DFGB RWQK TRX RTE KPR WQ R",
+            "kind": "count",
+            "answer": "5",
+            "explanation": "R je v RWQK, TRX, RTE, KPR a na konci řady."
+          },
+          {
+            "title": "Shluky písmen",
+            "instructions": "Přečtěte každý shluk jedním pohledem a hned pokračujte dalším. Poté stiskněte Enter.",
+            "body": "dfgb\nrwqk\nxwqz\nkptv\nmnbvc\nztrhk",
+            "kind": "practice"
+          },
+          {
+            "title": "Rychlá volba",
+            "instructions": "Vyberte, co je cílem rozšířeného zorného pole.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Vnímat více slov během jedné fixace",
+              "Číst každé písmeno zvlášť",
+              "Vracet se po každé větě",
+              "Pohybovat hlavou po řádku"
+            ],
+            "correct": 0,
+            "explanation": "Širší zorné pole umožňuje zachytit více slov během jedné fixace."
+          }
+        ]
+      },
+      {
+        "id": "lekce-3",
+        "title": "3. lekce — Tichý hlas v hlavě",
+        "summary": "Proč vnitřní řeč zpomaluje čtení a jak pracovat s regresí i soustředěním.",
+        "reading": {
+          "text": "Mnoho lidí při čtení slyší tichý hlas, který slova vyslovuje. Říká se mu vnitřní řeč. Při pomalém čtení pomáhá, protože čtenář si slova spojuje se zvukem. Při snaze o rychlé čtení se však stává brzdou. Oko je schopné zachytit slovo dříve, než ho vnitřní hlas dokáže vyslovit.\n\nExistuje několik způsobů, jak vnitřní řeč omezit. Pomáhá sledování textu prstem nebo ukazovátkem, které udává rytmus. Dále se osvědčuje počítání v duchu nebo jemné vyťukávání rytmu, které zaměstná hlasivky. Nejde o to přestat text vnímat, ale zabránit tomu, aby se každé slovo muselo nejprve přeříkat.\n\nDalším zlozvykem je regrese. Čtenář se vrací o slovo nebo o větu zpět, protože si není jistý. Někdy je návrat užitečný, například u složitého odborného textu. Často ale vzniká jen ze zvyku a zbytečně zpomaluje. Zkuste si při dalším čtení položit prst na místo, kde právě jste, a vědomě se nevracet, dokud nedojdete na konec odstavce.\n\nSoustředění ovlivňuje i únava. Krátká přestávka po dvaceti minutách bývá užitečnější než další hodina čtení se zamlženou pozorností. Když se myšlenky zatoulají, vraťte se k poslední větě a pokračujte dál bez výčitek.",
+          "questions": [
+            {
+              "prompt": "Proč je vnitřní řeč při rychlém čtení brzdou?",
+              "options": [
+                "Oko zachytí slovo dříve, než ho hlas vysloví",
+                "Způsobuje bolest hlavy",
+                "Zabraňuje otáčení stránek",
+                "Text je pak nečitelný"
+              ],
+              "answer": 0,
+              "explanation": "Vyslovování slov je pomalejší než jejich zrakové vnímání."
+            },
+            {
+              "prompt": "Která pomůcka podle textu udává čtení rytmus?",
+              "options": [
+                "Hudba v pozadí",
+                "Sledování textu prstem nebo ukazovátkem",
+                "Psaní poznámek",
+                "Čtení nahlas"
+              ],
+              "answer": 1,
+              "explanation": "Prst nebo ukazovátko pomáhá udržovat rytmus čtení."
+            },
+            {
+              "prompt": "Kdy může být regrese užitečná?",
+              "options": [
+                "Vždy při čtení novin",
+                "Nikdy",
+                "U složitého odborného textu",
+                "Jen u poezie"
+              ],
+              "answer": 2,
+              "explanation": "Návrat zpět má smysl například u obtížného odborného textu."
+            },
+            {
+              "prompt": "Co text doporučuje po dvaceti minutách čtení?",
+              "options": [
+                "Krátkou přestávku",
+                "Delší čtení bez pauzy",
+                "Přestat úplně",
+                "Pít silnou kávu"
+              ],
+              "answer": 0,
+              "explanation": "Krátká přestávka pomáhá udržet pozornost."
+            },
+            {
+              "prompt": "Co udělat, když se myšlenky zatoulají?",
+              "options": [
+                "Začít knihu od začátku",
+                "Vrátit se k poslední větě a pokračovat",
+                "Přestat číst na celý den",
+                "Přečíst text znovu nahlas"
+              ],
+              "answer": 1,
+              "explanation": "Text doporučuje vrátit se k poslední větě bez výčitek."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Písmeno K",
+            "instructions": "Spočítejte, kolik velkých písmen K je v řadě.",
+            "body": "KDK TLK MKN PKR KST VKZ HK",
+            "kind": "count",
+            "answer": "8",
+            "explanation": "K je v KDK dvakrát a dále v TLK, MKN, PKR, KST, VKZ a HK."
+          },
+          {
+            "title": "Slova bez vnitřního hlasu",
+            "instructions": "Přečtěte slova zrakem bez vyslovování. Poté stiskněte Enter.",
+            "body": "les\nmost\nvítr\nkniha\nmodrá\nkvetou\nříčka\nzítra",
+            "kind": "practice"
+          },
+          {
+            "title": "Volba k regresi",
+            "instructions": "Vyberte tvrzení, které odpovídá textu.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Regrese je vždy škodlivá",
+              "Regrese vzniká jen u začátečníků",
+              "Regrese může být užitečná i zbytečná",
+              "Regrese zrychluje čtení"
+            ],
+            "correct": 2,
+            "explanation": "Návrat zpět může pomoci u složitého textu, jindy jen zdržuje."
+          }
+        ]
+      },
+      {
+        "id": "lekce-4",
+        "title": "4. lekce — Čtení po blocích",
+        "summary": "Slova jako smyslové celky, dělení řádku na části a plynulý pohyb oka po textu.",
+        "reading": {
+          "text": "Když se učíme číst, skládáme slova z písmen. Později už vnímáme celá slova. Zkušený čtenář jde ještě dál a vnímá takzvané smyslové bloky. Jsou to dvě, tři nebo i více slov, která k sobě patří a která oko zachytí najednou. Například spojení „ranní vlak“ nebo „u řeky“ tvoří jeden celek.\n\nČtení po blocích zrychluje proto, že se oko nemusí zastavovat u každého slova. Čtenář přeskočí spojovací slova a zaměří se na slova nesoucí význam. Pomáhá přitom zkušenost s jazykem a znalost tématu. Kdo ví, o čem text pojednává, snáze předpoví, co bude následovat.\n\nCvičit se dá například tak, že si text rozdělíte svislými čarami na skupiny po třech až pěti slovech. Oko pak vede z jedné skupiny na druhou. Ze začátku to vypadá nepřirozeně, po několika dnech se však rytmus zautomatizuje. Důležité je udržet porozumění. Když klesne příliš, zmenšete bloky nebo zpomalte.\n\nBloky nejsou pevně dané. Krátké věty se čtou snadno, dlouhé souvětí vyžaduje kratší kroky. Dobrý čtenář tempo přizpůsobuje textu, ne naopak.",
+          "questions": [
+            {
+              "prompt": "Co je smyslový blok?",
+              "options": [
+                "Skupina slov, která k sobě patří",
+                "Odstavec knihy",
+                "Druh písma",
+                "Záložka do knihy"
+              ],
+              "answer": 0,
+              "explanation": "Smyslový blok je několik slov tvořících významový celek."
+            },
+            {
+              "prompt": "Proč čtení po blocích zrychluje?",
+              "options": [
+                "Oko se nezastavuje u každého slova",
+                "Slova mizí",
+                "Čtenář přeskakuje celé stránky",
+                "Text je kratší"
+              ],
+              "answer": 0,
+              "explanation": "Méně fixací znamená rychlejší postup."
+            },
+            {
+              "prompt": "Co pomáhá předvídat další text?",
+              "options": [
+                "Znalost tématu",
+                "Větší písmo",
+                "Delší odstavec",
+                "Čtení nahlas"
+              ],
+              "answer": 0,
+              "explanation": "Znalost tématu a jazyková zkušenost usnadňují předvídání."
+            },
+            {
+              "prompt": "Co dělat, když při blocích příliš klesne porozumění?",
+              "options": [
+                "Zvětšit rychlost",
+                "Zmenšit bloky nebo zpomalit",
+                "Přestat číst",
+                "Přeskočit odstavec"
+              ],
+              "answer": 1,
+              "explanation": "Text doporučuje menší bloky nebo pomalejší tempo."
+            },
+            {
+              "prompt": "Jak má čtenář volit velikost bloků?",
+              "options": [
+                "Vždy po pěti slovech",
+                "Podle délky a složitosti textu",
+                "Podle barvy stránky",
+                "Náhodně"
+              ],
+              "answer": 1,
+              "explanation": "Velikost bloků se přizpůsobuje textu."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Bloky po textech",
+            "instructions": "Vnímejte každý řádek jako jeden smyslový celek. Poté stiskněte Enter.",
+            "body": "u řeky\nranní vlak\npřed domem\nstará knihovna\nželezný most\nzelený les",
+            "kind": "practice"
+          },
+          {
+            "title": "Čísla větší než 50",
+            "instructions": "Spočítejte, kolik čísel v řadě je větších než 50.",
+            "body": "14 72 38 55 91 49 63 27 80 51 44 68",
+            "kind": "count",
+            "answer": "7",
+            "explanation": "Větší než 50 jsou 72, 55, 91, 63, 80, 51 a 68."
+          },
+          {
+            "title": "Bloky v rytmu",
+            "instructions": "Krátké bloky se objeví jeden po druhém. Sledujte je bez pohnutí hlavy.",
+            "body": "u řeky\npřed domem\nranní vlak\nzelený les\ndlouhá cesta\nnová kniha",
+            "kind": "blocks"
+          }
+        ]
+      },
+      {
+        "id": "lekce-5",
+        "title": "5. lekce — Klíčová slova a orientace",
+        "summary": "Jak rychle najít hlavní myšlenku: nadpisy, první věty odstavců a klíčová slova.",
+        "reading": {
+          "text": "Než začnete číst odborný text, podívejte se na jeho stavbu. Nadpis, podnadpisy, první a poslední věty odstavců a zvýrazněná slova prozradí mnoho ještě před vlastním čtením. Tomuto rychlému průzkumu se říká orientace. Zabere půl minuty a ušetří mnoho minut zbytečného čtení.\n\nKlíčová slova nesou hlavní obsah sdělení. Bývají to podstatná jména, slovesa a číselné údaje. Slova jako „tedy“, „však“, „naopak“ nebo „protože“ naopak ukazují vztahy mezi myšlenkami. Když se naučíte všímat si jich, snáze udržíte logiku textu.\n\nPři rychlém čtení není nutné přečíst každou větu stejně pečlivě. První věta odstavce obvykle nese hlavní myšlenku, zbytek ji vysvětluje nebo dokládá příklady. U známého tématu stačí příklady přeskočit. U nového nebo obtížného tématu je naopak lepší zpomalit.\n\nOrientace se hodí i při hledání konkrétní informace. Nejprve prolistujte obsah a rejstřík, potom vyhledejte oddíl podle nadpisu. Teprve na vybraném místě čtěte pozorně. Tento postup se nazývá výběrové čtení a v praxi šetří nejvíce času.",
+          "questions": [
+            {
+              "prompt": "Co prozradí stavba textu ještě před čtením?",
+              "options": [
+                "Nadpisy a první věty odstavců",
+                "Jméno tiskaře",
+                "Cena knihy",
+                "Počet stránek"
+              ],
+              "answer": 0,
+              "explanation": "Orientaci usnadňují nadpisy, první věty a zvýrazněná slova."
+            },
+            {
+              "prompt": "Jak se nazývá rychlý průzkum textu před čtením?",
+              "options": [
+                "Regrese",
+                "Orientace",
+                "Fixace",
+                "Blok"
+              ],
+              "answer": 1,
+              "explanation": "Text tento postup nazývá orientace."
+            },
+            {
+              "prompt": "Která slova ukazují vztahy mezi myšlenkami?",
+              "options": [
+                "Podstatná jména",
+                "Číselné údaje",
+                "Spojky jako však a protože",
+                "Vlastní jména"
+              ],
+              "answer": 2,
+              "explanation": "Vztahy mezi myšlenkami naznačují spojovací výrazy."
+            },
+            {
+              "prompt": "Kde obvykle bývá hlavní myšlenka odstavce?",
+              "options": [
+                "V posledním slově",
+                "V první větě",
+                "V poznámce pod čarou",
+                "V nadpisu knihy"
+              ],
+              "answer": 1,
+              "explanation": "Hlavní myšlenku obvykle nese první věta odstavce."
+            },
+            {
+              "prompt": "Jak se nazývá čtení zaměřené na vyhledání konkrétní informace?",
+              "options": [
+                "Výběrové čtení",
+                "Předčítání",
+                "Regrese",
+                "Opisování"
+              ],
+              "answer": 0,
+              "explanation": "Text ho označuje jako výběrové čtení."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Liché číslo",
+            "instructions": "Spočítejte, kolik lichých čísel je v řadě.",
+            "body": "3 8 15 22 31 40 47 56 63 70 79 88",
+            "kind": "count",
+            "answer": "6",
+            "explanation": "Lichá jsou 3, 15, 31, 47, 63 a 79."
+          },
+          {
+            "title": "Klíčová slova",
+            "instructions": "Vyberte, které slovo je v této lekci klíčovým pojmem pro orientaci v textu.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Ilustrace",
+              "Nadpis",
+              "Vazba",
+              "Okraj"
+            ],
+            "correct": 1,
+            "explanation": "Nadpisy pomáhají čtenáři zorientovat se v textu."
+          },
+          {
+            "title": "První věty",
+            "instructions": "Přečtěte si první slova jako celek a pokračujte. Poté stiskněte Enter.",
+            "body": "Text má stavbu.\nNadpis prozradí téma.\nKlíčová slova nesou obsah.\nPříklad vysvětluje tvrzení.",
+            "kind": "practice"
+          }
+        ]
+      },
+      {
+        "id": "lekce-6",
+        "title": "6. lekce — Zraková paměť",
+        "summary": "Cvičení pro krátkodobou paměť, tabulky čísel a sloupce textu.",
+        "reading": {
+          "text": "Zraková paměť rozhoduje o tom, jak velký kus textu udržíme v mysli najednou. Když čteme pomalu, pamatujeme si často jen poslední slovo. Když se učíme vnímat bloky, můžeme si zapamatovat celou větu. Trénink je přitom jednoduchý: na chvíli se podívat na řadu čísel nebo slov a poté je zkusit zopakovat.\n\nDobrým cvičením jsou tabulky. Čtenář dostane mřížku s čísly a hledá v ní určenou hodnotu nebo počítá, kolik čísel splňuje podmínku. Oči se přitom učí pohybovat ve sloupcích i řadách a nevracet se. Podobně fungují sloupce novinového textu, které jsou pro oko přirozeně užší než řádek přes celou stránku.\n\nPaměť úzce souvisí s pozorností. Unavený člověk si zapamatuje méně než odpočatý, i když čte stejně rychle. Proto je dobré cvičit krátce, ale pravidelně. Deset minut denně přinese více než dvouhodinové úsilí jednou za týden.\n\nSílu paměti lze ověřit jednoduše: přečtěte odstavec, odložte text a napište tři hlavní myšlenky. Pokud si vzpomenete, pravděpodobně jste četli s porozuměním. Pokud ne, zpomalte a věnujte pozornost stavbě odstavce.",
+          "questions": [
+            {
+              "prompt": "Co rozhoduje o tom, jak velký kus textu udržíme v mysli?",
+              "options": [
+                "Zraková paměť",
+                "Barva papíru",
+                "Délka knihy",
+                "Rychlost psaní"
+              ],
+              "answer": 0,
+              "explanation": "Text hovoří o zrakové paměti."
+            },
+            {
+              "prompt": "K čemu slouží tabulky s čísly?",
+              "options": [
+                "K učení abecedy",
+                "K tréninku pohybu očí a hledání hodnot",
+                "K měření teploty",
+                "K výuce počítání na prstech"
+              ],
+              "answer": 1,
+              "explanation": "Tabulky učí oči pohybovat se a hledat hodnoty."
+            },
+            {
+              "prompt": "Proč jsou novinové sloupce pro oko příjemné?",
+              "options": [
+                "Jsou širší než stránka",
+                "Jsou užší",
+                "Nemají písmena",
+                "Jsou vždy barevné"
+              ],
+              "answer": 1,
+              "explanation": "Užší sloupce vyžadují kratší pohyb oka po řádku."
+            },
+            {
+              "prompt": "Co platí o pravidelnosti cvičení?",
+              "options": [
+                "Stačí jednou za měsíc",
+                "Dlouhé cvičení je vždy lepší",
+                "Krátká pravidelná cvičení přinášejí více",
+                "Cvičení nemá smysl"
+              ],
+              "answer": 2,
+              "explanation": "Deset minut denně je prospěšnější než občasné dlouhé cvičení."
+            },
+            {
+              "prompt": "Jak ověřit, že jste četli s porozuměním?",
+              "options": [
+                "Spočítat stránky",
+                "Odložit text a napsat tři hlavní myšlenky",
+                "Přečíst text znovu nahlas",
+                "Změřit teplotu místnosti"
+              ],
+              "answer": 1,
+              "explanation": "Text navrhuje vybavit si tři hlavní myšlenky bez nahlížení."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Písmeno M",
+            "instructions": "Spočítejte, kolik velkých písmen M je v řadě.",
+            "body": "MNT KLM VMR MPL ZSM QM WKM",
+            "kind": "count",
+            "answer": "7",
+            "explanation": "M je v MNT, KLM, VMR, MPL, ZSM, QM a WKM."
+          },
+          {
+            "title": "Čísla v mřížce",
+            "instructions": "Najděte v textu všechna sudá čísla a spočítejte je.",
+            "body": "21 34 55 68 73 86 91 102 117 120 133 146",
+            "kind": "count",
+            "answer": "6",
+            "explanation": "Sudá jsou 34, 68, 86, 102, 120 a 146."
+          },
+          {
+            "title": "Sloupce",
+            "instructions": "Přečtěte každé slovo zvlášť a udržte rytmus. Poté stiskněte Enter.",
+            "body": "tabulka\npaměť\npozornost\ncvičení\nodstavec\nmyšlenka",
+            "kind": "practice"
+          },
+          {
+            "title": "Paměťové bloky",
+            "instructions": "Sledujte bloky, které se střídají v pevném intervalu. Poté stiskněte Enter.",
+            "body": "34 68\n86 102\n120 146\n21 55\n73 117",
+            "kind": "blocks"
+          }
+        ]
+      },
+      {
+        "id": "lekce-7",
+        "title": "7. lekce — Rychlé čtení v éře počítačů",
+        "summary": "Informační přetížení, výběr podstatného a práce s elektronickým textem.",
+        "reading": {
+          "text": "Doba, ve které žijeme, nabízí více textu než kdy dříve. Zprávy, elektronická pošta, články a dokumenty přicházejí z mnoha stran. Kdo by chtěl přečíst všechno, nestačil by. Rychlé čtení proto není jen dovednost pro studenty, ale stále častěji i nástroj pro každodenní práci s informacemi.\n\nNa obrazovce se čte jinak než na papíře. Delší řádky, menší písmo a neklidné okolí unavují oči rychleji. Pomáhá zvětšit text, omezit šířku sloupce a mezi delšími úseky udělat krátkou pauzu. Důležité je také vypnout oznámení, která odvádějí pozornost.\n\nNejdůležitější dovedností je výběr. Než se pustíte do dlouhého dokumentu, přečtěte si nadpis, úvod a závěr. Rozhodněte, zda informaci vůbec potřebujete. Mnoho textů stačí projít takzvaným výběrovým čtením a zastavit se jen u odstavců, které nesou novou myšlenku.\n\nPočítač může čtení i podpořit. Program může měřit čas, zobrazovat text po blocích a ukládat výsledky. Technika ale nenahradí pozornost. Bez ní zůstane i nejrychlejší čtenář jen návštěvníkem stránky, který si nic neodnese.",
+          "questions": [
+            {
+              "prompt": "Proč se podle textu nestačí naučit číst rychle jen ve škole?",
+              "options": [
+                "Textů přibývá a je třeba je vybírat",
+                "Školy už neexistují",
+                "Papír je drahý",
+                "Knihy vymizely"
+              ],
+              "answer": 0,
+              "explanation": "Množství textu roste, a proto je potřeba umět vybírat."
+            },
+            {
+              "prompt": "Co pomáhá při čtení na obrazovce?",
+              "options": [
+                "Menší písmo a delší řádky",
+                "Zvětšit text a omezit šířku sloupce",
+                "Zapnout co nejvíce oznámení",
+                "Číst ve tmě"
+              ],
+              "answer": 1,
+              "explanation": "Větší text a užší sloupec šetří oči."
+            },
+            {
+              "prompt": "Jak začít s dlouhým dokumentem?",
+              "options": [
+                "Přečíst ho celý od konce",
+                "Přečíst nadpis, úvod a závěr",
+                "Vytisknout všechny stránky",
+                "Přeskočit nadpis"
+              ],
+              "answer": 1,
+              "explanation": "Rychlý přehled získáte z nadpisu, úvodu a závěru."
+            },
+            {
+              "prompt": "Co může podle textu udělat program pro rychlé čtení?",
+              "options": [
+                "Nahradit pozornost",
+                "Měřit čas a zobrazovat bloky textu",
+                "Napsat knihu",
+                "Vypnout počítač"
+              ],
+              "answer": 1,
+              "explanation": "Program může měřit čas, zobrazovat bloky a ukládat výsledky."
+            },
+            {
+              "prompt": "Co zůstává nejdůležitější i s nejlepší technikou?",
+              "options": [
+                "Rychlost klávesnice",
+                "Pozornost",
+                "Velikost obrazovky",
+                "Cena programu"
+              ],
+              "answer": 1,
+              "explanation": "Závěr textu zdůrazňuje pozornost."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Počet čísel nad 100",
+            "instructions": "Spočítejte, kolik čísel v řadě je větších než 100.",
+            "body": "45 120 89 150 230 75 101 99 180 64",
+            "kind": "count",
+            "answer": "5",
+            "explanation": "Nad 100 jsou 120, 150, 230, 101 a 180."
+          },
+          {
+            "title": "Výběrové čtení",
+            "instructions": "Vyberte, co udělat nejprve u dlouhého dokumentu.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Přečíst nadpis, úvod a závěr",
+              "Začít od posledního písmene",
+              "Vytisknout dokument",
+              "Smazat ho"
+            ],
+            "correct": 0,
+            "explanation": "Rychlý průzkum šetří čas."
+          },
+          {
+            "title": "Obrazovkové bloky",
+            "instructions": "Bloky se střídají v pevném rytmu. Sledujte je a poté stiskněte Enter.",
+            "body": "zvětšit text\nomezit sloupec\nvypnout oznámení\nkrátká pauza\nnadpis a úvod\nvybrat podstatné",
+            "kind": "blocks"
+          }
+        ]
+      },
+      {
+        "id": "lekce-8",
+        "title": "8. lekce — Psychologické výhrady",
+        "summary": "Pochybnosti, netrpělivost a únava při tréninku. Jak si udržet pravidelný postup.",
+        "reading": {
+          "text": "Proti rychlému čtení se často ozývají námitky. Někdo tvrdí, že při rychlém čtení nelze vychutnat text nebo že čtenář nutně přeskakuje důležité podrobnosti. Tyto výhrady mají smysl u poezie nebo u velmi složitého právního textu. U běžných zpráv, učebnic a dokumentace však mnohem více času ztratíme pomalým čtením než výběrem podstatného.\n\nDalší častou překážkou je netrpělivost. Začátečník chce vidět výsledky hned, a když se po týdnu rychlost nezmění, přestane cvičit. Přitom mozek potřebuje čas, aby si nový způsob čtení osvojil. Změnu obvykle poznáme až po několika týdnech pravidelného cvičení.\n\nVnitřní pochybnosti vznikají i při samotném rychlém čtení. Čtenář má pocit, že textu nerozumí, a tak se vrací zpět. Zkusí to znovu pomalu a návyk se upevní. Pomáhá vědomě zpomalit místo vracení a po krátkém úseku si ověřit, co si pamatuje. Pokud porozumění stačí, může pokračovat dál.\n\nKe čtení patří i odpočinek. Krátká procházka nebo protažení po delší práci uvolní oči i mysl. Trénink nemá být trest, ale zvyk, který se dá vměstnat i do rušného dne.",
+          "questions": [
+            {
+              "prompt": "Kde mají výhrady proti rychlému čtení smysl?",
+              "options": [
+                "U poezie a složitého právního textu",
+                "U běžných zpráv",
+                "U učebnic",
+                "U dokumentace"
+              ],
+              "answer": 0,
+              "explanation": "Text uvádí poezii a složité právní texty."
+            },
+            {
+              "prompt": "Co je častou překážkou začátečníka?",
+              "options": [
+                "Příliš mnoho času",
+                "Netrpělivost",
+                "Nedostatek knih",
+                "Příliš snadný text"
+              ],
+              "answer": 1,
+              "explanation": "Začátečník chce výsledky hned."
+            },
+            {
+              "prompt": "Jak často se podle textu projeví změna?",
+              "options": [
+                "Do druhého dne",
+                "Po roce",
+                "Po několika týdnech pravidelného cvičení",
+                "Nikdy"
+              ],
+              "answer": 2,
+              "explanation": "Mozek potřebuje několik týdnů pravidelného cvičení."
+            },
+            {
+              "prompt": "Co má čtenář udělat místo vracení zpět, když si není jistý?",
+              "options": [
+                "Vědomě zpomalit a ověřit porozumění",
+                "Přestat úplně",
+                "Přečíst celý text znovu",
+                "Přesunout se na jinou knihu"
+              ],
+              "answer": 0,
+              "explanation": "Pomáhá zpomalit a po úseku zkontrolovat, co si pamatuje."
+            },
+            {
+              "prompt": "Co text doporučuje po delší práci?",
+              "options": [
+                "Kávu",
+                "Procházku nebo protažení",
+                "Další hodinu čtení bez pauzy",
+                "Spánek na celý den"
+              ],
+              "answer": 1,
+              "explanation": "Krátká procházka nebo protažení uvolní oči i mysl."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Písmeno P",
+            "instructions": "Spočítejte, kolik velkých písmen P je v řadě.",
+            "body": "PQR TKP LPM SNP PWR KPT ZP",
+            "kind": "count",
+            "answer": "7",
+            "explanation": "P je v PQR, TKP, LPM, SNP, PWR, KPT a ZP."
+          },
+          {
+            "title": "Kontrola porozumění",
+            "instructions": "Vyberte, co pomáhá proti zbytečnému vracení.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Vědomě zpomalit a ověřit, co si pamatuje",
+              "Vracet se po každé větě",
+              "Číst jen nahlas",
+              "Přestat číst"
+            ],
+            "correct": 0,
+            "explanation": "Krátká kontrola porozumění je užitečnější než návrat po každé větě."
+          },
+          {
+            "title": "Slova pro klid",
+            "instructions": "Přečtěte slova po celých skupinách a poté stiskněte Enter.",
+            "body": "klidné tempo\npravidelné cvičení\nkrátká pauza\nvědomá pozornost\nběžné zprávy\nnový zvyk",
+            "kind": "practice"
+          }
+        ]
+      },
+      {
+        "id": "lekce-9",
+        "title": "9. lekce — Různé texty, různé tempo",
+        "summary": "Beletrie, odborný text, noviny a tabulky. Kdy zrychlit a kdy zpomalit.",
+        "reading": {
+          "text": "Ne všechno se dá číst stejně rychle. Román vyžaduje vcítění do postav a vnímání stylu. Básničky se čtou pomalu, protože jejich rytmus a obraznost nesnesou spěch. Odpověď na tuto otázku proto není nikdy úplná bez otázky, co od textu chceme. Pro zážitek čteme jinak než pro informaci.\n\nOdborný článek má obvykle jasnou stavbu: úvod, metody, výsledky a závěr. Čtenář, který hledá konkrétní fakt, může nejprve projít závěr a tabulky a teprve potom se vrátit k metodě. Naopak při studiu nového oboru je vhodné číst pomaleji a dělat si poznámky. Rychlé čtení je nástroj, ne cíl.\n\nNoviny a časopisy kombinují zprávy různé důležitosti. Krátká zpráva často odpovídá na základní otázky: kdo, co, kdy, kde a proč. První odstavec bývá nejdůležitější. Delší reportáže a rozhovory si žádají více času, zvláště pokud nás zajímá názor nebo příběh.\n\nTabulky, jízdní řády a seznamy se nečtou jako věty. Hledáme v nich hodnotu nebo sloupec. Oko se pohybuje po řádcích, ale pozornost se soustředí jen na místo, které odpovídá našemu dotazu. Pro každý typ textu je tedy vhodné jiné tempo i jiný způsob čtení.",
+          "questions": [
+            {
+              "prompt": "Proč se básničky čtou pomalu?",
+              "options": [
+                "Kvůli rytmu a obraznosti",
+                "Protože jsou krátké",
+                "Protože jsou v cizím jazyce",
+                "Protože to nařizuje zákon"
+              ],
+              "answer": 0,
+              "explanation": "Text uvádí rytmus a obraznost."
+            },
+            {
+              "prompt": "Co typicky obsahuje odborný článek?",
+              "options": [
+                "Úvod, metody, výsledky a závěr",
+                "Pouze básně",
+                "Jen obrázky",
+                "Jídelníček"
+              ],
+              "answer": 0,
+              "explanation": "Text popisuje tuto obvyklou stavbu odborného článku."
+            },
+            {
+              "prompt": "Který odstavec zprávy bývá nejdůležitější?",
+              "options": [
+                "Poslední",
+                "První",
+                "Prostřední",
+                "Žádný"
+              ],
+              "answer": 1,
+              "explanation": "První odstavec obvykle nese nejdůležitější informace."
+            },
+            {
+              "prompt": "Jak číst tabulky a jízdní řády?",
+              "options": [
+                "Jako román od začátku do konce",
+                "Hledat hodnotu nebo sloupec podle dotazu",
+                "Číst každé číslo nahlas",
+                "Vůbec je nečíst"
+              ],
+              "answer": 1,
+              "explanation": "V tabulkách hledáme konkrétní hodnotu."
+            },
+            {
+              "prompt": "Co platí o rychlém čtení podle textu?",
+              "options": [
+                "Je to cíl sám o sobě",
+                "Je to nástroj, ne cíl",
+                "Hodí se jen na poezii",
+                "Nahrazuje studium"
+              ],
+              "answer": 1,
+              "explanation": "Závěr lekce zdůrazňuje, že rychlé čtení je nástroj."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Násobky tří",
+            "instructions": "Spočítejte, kolik čísel v řadě je dělitelných třemi beze zbytku.",
+            "body": "6 10 15 22 27 31 34 42 45 51 58 66",
+            "kind": "count",
+            "answer": "7",
+            "explanation": "Dělitelná třemi jsou 6, 15, 27, 42, 45, 51 a 66."
+          },
+          {
+            "title": "Typ textu",
+            "instructions": "Vyberte, co je vhodné u básničky.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Pomalé čtení kvůli rytmu a obraznosti",
+              "Letmé přečtení za pět sekund",
+              "Přeskočit všechny verše",
+              "Číst jen nadpis"
+            ],
+            "correct": 0,
+            "explanation": "Básnička vyžaduje pomalejší čtení."
+          },
+          {
+            "title": "Tabulka v rytmu",
+            "instructions": "Sledujte dvojice čísel, které se zobrazují postupně.",
+            "body": "6 15\n27 42\n45 51\n58 66\n10 22",
+            "kind": "blocks"
+          }
+        ]
+      },
+      {
+        "id": "lekce-10",
+        "title": "10. lekce — Rekapitulace a plán",
+        "summary": "Závěrečné shrnutí zásad a návrh, jak si rychlé čtení udržet.",
+        "reading": {
+          "text": "Deset lekcí uběhlo rychle. Připomeňme si hlavní zásady. Rychlost čtení se měří slovy za minutu, ale bez porozumění nemá cenu. Oči se učí méně zastavovat a vnímat širší zorné pole. Vnitřní řeč lze omezit sledováním textu a udržováním rytmu. Smyslové bloky umožňují číst více slov najednou. Orientace podle nadpisů a prvních vět šetří čas ještě před vlastním čtením.\n\nPři čtení na obrazovce zvětšete písmo, zužte sloupec a vypněte oznámení. U dlouhých dokumentů začněte úvodem a závěrem. U beletrie a poezie naopak zpomalte a nechte text působit. Rychlé čtení je nástroj, který se používá podle situace.\n\nAby se dovednost udržela, stačí deset až patnáct minut několikrát týdně. Vhodné je střídat časované čtení s otázkami, cvičení zorného pole a čtení pro potěšení. Každý týden si můžete zaznamenat, jak se změnila rychlost a porozumění. Postup nemusí být rovnoměrný; důležitá je pravidelnost.\n\nNakonec zkuste svůj výsledek z prvních dní porovnat s poslední lekcí. Právě v tomto srovnání se ukáže, co vám kurz přinesl. Pokračujte dál vlastním tempem a k náročnějším textům se vracejte, kdykoli budete chtít.",
+          "questions": [
+            {
+              "prompt": "Co nemá podle textu cenu bez porozumění?",
+              "options": [
+                "Rychlost čtení",
+                "Barva stránky",
+                "Délka knihy",
+                "Počet lekcí"
+              ],
+              "answer": 0,
+              "explanation": "Rychlost bez porozumění nemá cenu."
+            },
+            {
+              "prompt": "Co lze omezit sledováním textu a udržováním rytmu?",
+              "options": [
+                "Zorné pole",
+                "Vnitřní řeč",
+                "Písmo",
+                "Kapitoly"
+              ],
+              "answer": 1,
+              "explanation": "Text hovoří o omezení vnitřní řeči."
+            },
+            {
+              "prompt": "Jak má čtenář postupovat u beletrie a poezie?",
+              "options": [
+                "Zpomalit a nechat text působit",
+                "Přeskočit všechny popisy",
+                "Číst jen nadpisy",
+                "Číst co nejrychleji"
+              ],
+              "answer": 0,
+              "explanation": "U beletrie a poezie je vhodné zpomalit."
+            },
+            {
+              "prompt": "Jak dlouho a jak často stačí cvičit pro udržení dovednosti?",
+              "options": [
+                "Deset až patnáct minut několikrát týdně",
+                "Jednou za rok celý den",
+                "Každý den pět hodin",
+                "Vůbec nemusíte"
+              ],
+              "answer": 0,
+              "explanation": "Text doporučuje deset až patnáct minut několikrát týdně."
+            },
+            {
+              "prompt": "Co se ukáže ve srovnání prvního a posledního měření?",
+              "options": [
+                "Co vám kurz přinesl",
+                "Kolik má kniha stran",
+                "Jak rychle píšete",
+                "Kolik je v místnosti světla"
+              ],
+              "answer": 0,
+              "explanation": "Srovnání výsledků ukáže přínos kurzu."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Závěrečný počet",
+            "instructions": "Spočítejte, kolik čísel v řadě je menších než 50.",
+            "body": "12 67 34 89 45 21 78 39 56 43 92 15",
+            "kind": "count",
+            "answer": "7",
+            "explanation": "Menší než 50 jsou 12, 34, 45, 21, 39, 43 a 15."
+          },
+          {
+            "title": "Hlavní zásada",
+            "instructions": "Vyberte hlavní myšlenku celého kurzu.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Rychlost bez porozumění nemá cenu",
+              "Nejlepší je číst každé písmeno zvlášť",
+              "Knihy se nemají číst",
+              "Vždy je nutné číst nahlas"
+            ],
+            "correct": 0,
+            "explanation": "Porozumění je důležitější než samotná rychlost."
+          },
+          {
+            "title": "Závěrečné bloky",
+            "instructions": "Sledujte bloky, které se střídají v pevném rytmu.",
+            "body": "rychlost a porozumění\nširší zorné pole\nsmyslové bloky\norientace v textu\npravidelné cvičení\nvlastní tempo",
+            "kind": "blocks"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -2,13 +2,17 @@ use std::env;
 use std::io::IsTerminal;
 
 use crossterm::event::{self, Event, KeyCode, KeyEvent, KeyEventKind};
-use ratatui::widgets::Paragraph;
+use ratatui::layout::Rect;
+use ratatui::style::{Color, Style};
+use ratatui::widgets::{Block, Borders, Paragraph, Wrap};
 
 mod model;
 mod store;
+mod training;
 
 use model::Course;
 use store::{install_from_git, load_courses};
+use training::{TrainAction, Training};
 
 fn first_line(s: &str) -> String {
     s.lines().next().unwrap_or("").trim().to_string()
@@ -29,8 +33,12 @@ fn print_help() {
     eprintln!("Usage:");
     eprintln!("  read4speed                Show this help (or open TUI when stdin is a terminal)");
     eprintln!("  read4speed list           List installed courses");
-    eprintln!("  read4speed install REPO   Install course from GitHub (owner/repo) or local path");
+    eprintln!("  read4speed install SRC    Install from GitHub (owner/repo), URL, archive or local path");
+    eprintln!("  read4speed update [ID]    Refresh installed courses from their source");
+    eprintln!("  read4speed uninstall ID   Remove an installed course");
     eprintln!("  read4speed run ID         Run a course by ID or number");
+    eprintln!("Options:");
+    eprintln!("  --retro                   Start with the 4:3 retro frame (toggle with F2)");
 }
 
 // ---------------------------------------------------------------------------
@@ -49,16 +57,20 @@ struct AppState {
     screen: Screen,
     install_input: String,
     output: Option<String>,
+    training: Option<Training>,
+    retro: bool,
 }
 
 impl AppState {
-    fn new() -> Self {
+    fn new(retro: bool) -> Self {
         AppState {
             courses: load_courses(),
             selected: 0,
             screen: Screen::List,
             install_input: String::new(),
             output: None,
+            training: None,
+            retro,
         }
     }
 
@@ -71,6 +83,20 @@ fn handle_key(state: &mut AppState, key: KeyEvent) -> bool {
     // Only react to Press events (unified mode).
     if key.kind != KeyEventKind::Press {
         return true;
+    }
+    if key.code == KeyCode::F(2) {
+        state.retro = !state.retro;
+        return true;
+    }
+    if let Some(training) = state.training.as_mut() {
+        return match training.handle_key(key) {
+            TrainAction::Continue => true,
+            TrainAction::BackToCourse => {
+                state.training = None;
+                true
+            }
+            TrainAction::Quit => false,
+        };
     }
     match state.screen {
         Screen::List => match key.code {
@@ -93,6 +119,7 @@ fn handle_key(state: &mut AppState, key: KeyEvent) -> bool {
                 state.screen = Screen::InstallInput;
                 state.install_input.clear();
             }
+            KeyCode::Char('t') => state.retro = !state.retro,
             KeyCode::Char('q') => return false,
             _ => {}
         },
@@ -101,10 +128,11 @@ fn handle_key(state: &mut AppState, key: KeyEvent) -> bool {
                 state.screen = Screen::List;
             }
             KeyCode::Char('r') => {
-                if let Some(c) = state.selected_course() {
-                    state.output = Some(run_course(c));
+                if let Some(c) = state.selected_course().cloned() {
+                    state.training = Some(Training::new(c));
                 }
             }
+            KeyCode::Char('t') => state.retro = !state.retro,
             KeyCode::Char('q') => return false,
             _ => {}
         },
@@ -184,36 +212,100 @@ fn detail_text(state: &AppState) -> String {
 }
 
 fn render(state: &AppState, frame: &mut ratatui::Frame) {
-    let text = match &state.screen {
-        Screen::List => list_text(state),
-        Screen::Detail => detail_text(state),
-        Screen::InstallInput => {
-            format!("Install from repo (owner/repo or local path):\n{}\n\nKeys: type, Enter confirm, Esc cancel\n", state.install_input)
+    let text = if let Some(training) = &state.training {
+        training.render_text()
+    } else {
+        match &state.screen {
+            Screen::List => list_text(state),
+            Screen::Detail => detail_text(state),
+            Screen::InstallInput => {
+                format!(
+                    "Install from repo, URL or local archive:\n{}\n\nKeys: type, Enter confirm, Esc cancel\n",
+                    state.install_input
+                )
+            }
         }
     };
-    frame.render_widget(Paragraph::new(text), frame.area());
+    draw_text(frame, &text, state.retro);
 }
 
-fn run_tui() {
+fn draw_text(frame: &mut ratatui::Frame, text: &str, retro: bool) {
+    let area = frame.area();
+    if !retro {
+        let paragraph = Paragraph::new(text.to_string()).wrap(Wrap { trim: false });
+        frame.render_widget(paragraph, area);
+        return;
+    }
+    let height = area.height.min(area.width * 3 / 4).max(3).min(area.height);
+    let width = (height * 4 / 3).min(area.width).max(3);
+    let x = area.x + area.width.saturating_sub(width) / 2;
+    let y = area.y + area.height.saturating_sub(height) / 2;
+    let rect = Rect::new(x, y, width, height);
+    let bg = Color::Rgb(12, 24, 84);
+    let fg = Color::Rgb(240, 228, 170);
+    let block = Block::default()
+        .borders(Borders::ALL)
+        .border_style(Style::default().fg(Color::Rgb(240, 200, 90)).bg(bg))
+        .title(" ČST · read4speed ")
+        .style(Style::default().bg(bg).fg(fg));
+    let inner = block.inner(rect);
+    frame.render_widget(block, rect);
+    let paragraph = Paragraph::new(text.to_string())
+        .wrap(Wrap { trim: false })
+        .style(Style::default().bg(bg).fg(fg));
+    frame.render_widget(paragraph, inner);
+}
+
+fn run_tui(initial: Option<Course>, retro: bool) {
     let mut terminal = match ratatui::try_init() {
         Ok(t) => t,
         Err(_) => return,
     };
-    let mut state = AppState::new();
+    let mut state = AppState::new(retro);
+    if let Some(course) = initial {
+        if let Some(idx) = state.courses.iter().position(|c| c.id == course.id) {
+            state.selected = idx;
+        }
+        state.screen = Screen::Detail;
+        state.training = Some(Training::new(course));
+    }
 
     loop {
         if let Err(e) = terminal.draw(|f| render(&state, f)) {
             eprintln!("draw error: {e}");
             break;
         }
-        match event::read() {
-            Ok(Event::Key(key)) => {
-                if !handle_key(&mut state, key) {
-                    break;
-                }
+        let timeout = state
+            .training
+            .as_ref()
+            .and_then(|t| t.poll_timeout());
+        if let Some(timeout) = timeout {
+            match event::poll(timeout) {
+                Ok(true) => match event::read() {
+                    Ok(Event::Key(key)) => {
+                        if !handle_key(&mut state, key) {
+                            break;
+                        }
+                    }
+                    Ok(_) => {}
+                    Err(_) => break,
+                },
+                Ok(false) => {}
+                Err(_) => break,
             }
-            Ok(_) => {}
-            Err(_) => break,
+            if let Some(training) = state.training.as_mut() {
+                training.tick();
+            }
+        } else {
+            match event::read() {
+                Ok(Event::Key(key)) => {
+                    if !handle_key(&mut state, key) {
+                        break;
+                    }
+                }
+                Ok(_) => {}
+                Err(_) => break,
+            }
         }
     }
 
@@ -225,12 +317,14 @@ fn run_tui() {
 // ---------------------------------------------------------------------------
 
 fn main() {
-    let args: Vec<String> = env::args().collect();
+    let raw_args: Vec<String> = env::args().collect();
+    let retro = raw_args.iter().any(|a| a == "--retro");
+    let args: Vec<String> = raw_args.into_iter().filter(|a| a != "--retro").collect();
 
     if args.len() < 2 {
         // No command: open the TUI when stdin is a terminal, otherwise show help.
         if std::io::stdin().is_terminal() {
-            run_tui();
+            run_tui(None, retro);
         } else {
             print_help();
         }
@@ -290,7 +384,14 @@ fn main() {
             };
             match course {
                 Some(c) => {
-                    print!("{}", run_course(&c));
+                    if std::io::stdin().is_terminal() && std::io::stdout().is_terminal() {
+                        run_tui(Some(c), retro);
+                    } else {
+                        print!("{}", run_course(&c));
+                        for (i, lesson) in c.lessons.iter().enumerate() {
+                            println!("  {}. {}", i + 1, lesson.title);
+                        }
+                    }
                 }
                 None => {
                     eprintln!("Course not found. Use 'list' to see available courses.");
@@ -356,6 +457,8 @@ mod tests {
             screen: Screen::List,
             install_input: String::new(),
             output: None,
+            training: None,
+            retro: false,
         };
         assert!(matches!(state.screen, Screen::List));
         assert!(list_text(&state).contains("First course"));
@@ -369,7 +472,15 @@ mod tests {
         assert!(detail_text(&state).contains("Second course"));
 
         assert!(handle_key(&mut state, key(KeyCode::Char('r'))));
-        assert_eq!(state.output.as_deref(), Some("Running course: Second course\nDescription: Second description\n"));
+        assert!(state.training.is_some());
+        assert!(handle_key(&mut state, key(KeyCode::Esc)));
+        assert!(state.training.is_none());
+        assert!(matches!(state.screen, Screen::Detail));
+
+        assert!(handle_key(&mut state, key(KeyCode::F(2))));
+        assert!(state.retro);
+        assert!(handle_key(&mut state, key(KeyCode::F(2))));
+        assert!(!state.retro);
 
         assert!(handle_key(&mut state, key(KeyCode::Esc)));
         assert!(matches!(state.screen, Screen::List));
@@ -385,6 +496,8 @@ mod tests {
             screen: Screen::List,
             install_input: String::new(),
             output: None,
+            training: None,
+            retro: false,
         };
         assert!(handle_key(&mut state, key(KeyCode::Char('i'))));
         assert!(matches!(state.screen, Screen::InstallInput));

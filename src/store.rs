@@ -3,7 +3,42 @@ use std::io;
 use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use crate::model::{Course, validate_course};
+use crate::model::{Course, Progress, validate_course};
+
+pub const BUILTIN_COURSES_JSON: &str = include_str!("../builtin/kurs_rychleho_cteni.json");
+
+/// Courses shipped with the binary. They are always available even without
+/// `~/.read4speed/courses.json`.
+pub fn builtin_courses() -> Vec<Course> {
+    parse_courses(BUILTIN_COURSES_JSON).unwrap_or_default()
+}
+
+pub fn progress_path() -> PathBuf {
+    data_dir().join("progress.json")
+}
+
+pub fn load_progress_from(path: &Path) -> Progress {
+    fs::read_to_string(path)
+        .ok()
+        .and_then(|s| serde_json::from_str(&s).ok())
+        .unwrap_or_default()
+}
+
+pub fn load_progress() -> Progress {
+    load_progress_from(&progress_path())
+}
+
+pub fn save_progress_to(path: &Path, progress: &Progress) -> io::Result<()> {
+    if let Some(parent) = path.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    let json = serde_json::to_string_pretty(progress).unwrap_or_default();
+    fs::write(path, json)
+}
+
+pub fn save_progress(progress: &Progress) -> io::Result<()> {
+    save_progress_to(&progress_path(), progress)
+}
 
 fn home_dir() -> PathBuf {
     if let Ok(dir) = std::env::var("READ4SPEED_HOME") {
@@ -57,7 +92,13 @@ pub fn load_courses_from(path: &Path) -> Vec<Course> {
 }
 
 pub fn load_courses() -> Vec<Course> {
-    load_courses_from(&data_path())
+    let mut courses = builtin_courses();
+    for course in load_courses_from(&data_path()) {
+        if !courses.iter().any(|c| c.id == course.id) {
+            courses.push(course);
+        }
+    }
+    courses
 }
 
 pub fn save_courses_to(path: &Path, courses: &[Course]) -> io::Result<()> {

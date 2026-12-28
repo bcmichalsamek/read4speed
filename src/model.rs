@@ -65,6 +65,8 @@ pub enum ExerciseKind {
     Count,
     /// Pick one numbered option.
     Choice,
+    /// Lines of `body` are shown one at a time in a fixed rhythm.
+    Blocks,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
