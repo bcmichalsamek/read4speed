@@ -2,35 +2,33 @@
 
 ## Souhrn
 
-Aplikace **read4speed** je Rust program (`read4speed`) s minimálním
-prostředím: pouze standardní knihovny + serde/serde_json (JSON databáze).
-Kromě klasického CLI reálně implementovaného režimu existuje plán
-terminálního **TUI** (user interface), který bude navržen tak, aby
-podporoval pohyb mezi kurzy a jejich testy.
+**read4speed** je Rust program s minimálním prostředím: standardní
+knihovna + `serde`/`serde_json` pro JSON databázi a `ratatui`/`crossterm`
+pro terminální rozhraní. Obsahuje funkční CLI a terminální TUI.
 
 ## Funkce (implementované)
 
 - `read4speed list` — vypíše nainstalované kurzy.
-- `read4speed install <owner/repo>` — kloní repozitář z GitHub (nebo lokální
-  cestou), najde v něm `courses.json`, načte kurzy a slučí je do lokální
-  databáze (dedup podle `id`).
+- `read4speed install <owner/repo>` — naklonuje repozitář z GitHubu (nebo
+  z lokální cesty), najde v něm `courses.json`, načte kurzy a sloučí je
+  do lokální databáze (dedup podle `id`).
 - `read4speed run <id-or-number>` — spustí kurz podle ID nebo čísla.
 - `read4speed` / `help` — zobrazí pomoc.
 
 ## Funkce TUI (implementováno)
 
-Spustit bez argumentů v terminálu (`read4speed`; detekce `stdin.is_terminal()`):
+Spustit bez argumentů v terminálu (`read4speed`; detekce
+`stdin.is_terminal()`):
 
 - Seznam kurzů (vybraný kurz zvýrazněn `>`).
 - `j` / `k` (nebo šipky) — posun výběru, `Enter` — detail kurzu
-  (id, title, description, github, path).
-- `r` v detailu — spuštění kurzu (výpis průběhu), `Esc` — zpět na seznam.
+  (`id`, `title`, `description`, `github`, `path`).
+- `r` v detailu — spuštění kurzu, `Esc` — zpět na seznam.
 - `i` — instalace kurzu přímo z TUI (textový vstup pro `owner/repo`
   nebo lokální cestu).
 - `q` — ukončení.
 
-Použito: `ratatui` + `crossterm` (`ratatui::try_init()` / `restore()`),
-vykreslení přes `Paragraph`, minimální závislosti.
+Použito: `ratatui::try_init()` / `restore()`, vykreslení přes `Paragraph`.
 
 ## Funkce plánované pro TUI
 
@@ -59,21 +57,21 @@ Databáze se ukládá na `~/.read4speed/courses.json` (na Windows pod
 
 - Kurz je reprezentován repozitářem (git repo) s `courses.json`.
 - Instalace: `git clone --depth 1 <url> <tmp>` → najít `courses.json`
-  rekurzivně → načíst do `Vec<Course>` → slučit do lokální databáze
+  rekurzivně → načíst do `Vec<Course>` → sloučit do lokální databáze
   (dedup podle `id`).
 - Lokální cesty jsou přijaty jako vstup (např. `./mycourse.git`).
 
 ## Roadmap a plánované funkce
 
-- **Storage**: JSON databáze (implementováno); pláno rozšíření o více
-  formátů a správa kurzů jako samostatných repozitářů.
-- **Web download / install**: instalace přímo z URL (GitHub) — implementováno
-  přes `git clone`; pláno podpora archivů (zip/tar) a HTTP download.
+- **Storage**: JSON databáze (implementováno); plánuje se rozšíření o
+  další formáty a správa kurzů jako samostatných repozitářů.
+- **Web download / install**: instalace z GitHubu přes `git clone`
+  (implementováno); plánována podpora archivů (zip/tar) a HTTP download.
 - **Testy a lekce**: kurz může obsahovat testy/lekce (plán).
-- **Jazyky**: UI bude primárně česky (první), později rozšíření na
-  angličtinu.
+- **Jazyky**: rozhraní začíná česky, později anglicky.
 
 ## Odkazy
 
-- [Rychloctení](Rychlocteni.md)
-- [Vyuka](Vyuka.md)
+- [Rychločtení](Rychlocteni.md)
+- [Výuka](Vyuka.md)
+- [Čeština — databáze oprav](CzJazyk.md)

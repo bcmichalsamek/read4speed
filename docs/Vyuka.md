@@ -1,4 +1,4 @@
-# Vyuka — metody rychloctení
+# Výuka — metody rychločtení
 
 ## Metoda seriálu (rychločtení)
 
@@ -6,13 +6,13 @@ Seriál z 80. let kombinoval duševní trénink s reálnými cvičeními. Zákla
 prvky metody jsou:
 
 - **rychločtení** — schopnost číst větší textové bloky rychleji, aniž by
-  ztrátil obsah a smysl.
+  ztratil obsah a smysl.
 - **racionální čtení** — širší soubor metod a strategií:
   *rychlovyhledávání + rychločtení + rychlostudium*.
-- **deep reading** — hluboké porozumění textu.
+- **hluboké čtení** — hluboké porozumění textu.
 - **paměť** — paměťní cvičení (pamatování textů, opakování, asociace).
-- **koncentrace a tvořívost** — práce s pozorností.
-- **„SIMD for MIND"** — obrat použitý v seriálu pro trénink duševních
+- **koncentrace a tvořivost** — práce s pozorností.
+- **„SIMD for MIND“** — obrat použitý v seriálu pro trénink duševních
   schopností.
 
 ## Praktický trénink

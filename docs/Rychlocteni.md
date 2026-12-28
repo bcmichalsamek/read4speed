@@ -1,16 +1,16 @@
-# Rychloctení — seriál, kurz a metoda
+# Rychločtení — seriál, kurz a metoda
 
 ## Televizní seriál v Československu (80. léta)
 
 - **David Gruber** připravil v roce 1985 námět a scénář **desetidílného
-  vzdělávacího seriálu „Kurs rychlého čtení"** pro Československou
+  vzdělávacího seriálu „Kurs rychlého čtení“** pro Československou
   televizi, redakci Publicistiky, dokumentaristiky a vzdělávání,
   **Studio Ostrava** (vyrobeno 1986, vysíláno 1987); seriál také
   moderoval.
 - V 80. letech vycházely jeho kurzy rychločtení v *Mladém světě*,
   *Československé televizi*, *Květech* a *Technickém týdeníku* i na
   Slovensku.
-- Později sestavil i desetidílný seriál „Kurz rychlého čtení" s
+- Později sestavil i desetidílný seriál „Kurz rychlého čtení“ s
   moderátorkou Evou Jurinovou v TV Metropol (2011).
 
 Projekt **read4speed** na tento seriál navazuje a dokumentuje jej.
@@ -23,7 +23,7 @@ Projekt **read4speed** na tento seriál navazuje a dokumentuje jej.
 - **50.–60. léta:** Evelyn Woodová z University of Utah zpopularizovala
   *Evelyn Wood Speed Reading Dynamics*.
 - **1972:** český překlad Wolfganga Zielkeho *Čteme rychleji, čteme
-  lépe* zavedl v češtině termín „rychlé čtení" / „rychločtení".
+  lépe* zavedl v češtině termín „rychlé čtení“ / „rychločtení“.
 - **1980:** Jozef Mistrík (Univerzita Komenského, Bratislava) vydal
   *Rýchle čítanie*.
 - **2012:** v ČR vznikla online aplikace *Rozečti.se* (Nápad roku).
@@ -39,4 +39,5 @@ Projekt **read4speed** na tento seriál navazuje a dokumentuje jej.
 - **Racionální čtení** = širší soubor metod a strategií
   (rychlovyhledávání + rychločtení + rychlostudium).
 
-Viz [Vyuka](Vyuka.md) a [Aplikace](Aplikace.md).
+Viz [Výuka](Vyuka.md), [Aplikace](Aplikace.md) a
+[Čeština — databáze oprav](CzJazyk.md).
