@@ -4,14 +4,54 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::{SystemTime, UNIX_EPOCH};
 
+use crate::i18n::{Config, Lang};
 use crate::model::{Course, Progress, validate_course};
 
-pub const BUILTIN_COURSES_JSON: &str = include_str!("../builtin/kurs_rychleho_cteni.json");
+pub const BUILTIN_CS_SPEED: &str = include_str!("../builtin/kurs_rychleho_cteni.cs.json");
+pub const BUILTIN_EN_SPEED: &str = include_str!("../builtin/kurs_rychleho_cteni.en.json");
+pub const BUILTIN_PL_SPEED: &str = include_str!("../builtin/kurs_rychleho_cteni.pl.json");
+pub const BUILTIN_SK_SPEED: &str = include_str!("../builtin/kurs_rychleho_cteni.sk.json");
+
+pub const BUILTIN_CS_2026: &str = include_str!("../builtin/rychlocteni_2026.cs.json");
+pub const BUILTIN_EN_2026: &str = include_str!("../builtin/rychlocteni_2026.en.json");
+pub const BUILTIN_PL_2026: &str = include_str!("../builtin/rychlocteni_2026.pl.json");
+pub const BUILTIN_SK_2026: &str = include_str!("../builtin/rychlocteni_2026.sk.json");
+
+pub const BUILTIN_CS_TREK: &str = include_str!("../builtin/star_trek.cs.json");
+pub const BUILTIN_EN_TREK: &str = include_str!("../builtin/star_trek.en.json");
+pub const BUILTIN_PL_TREK: &str = include_str!("../builtin/star_trek.pl.json");
+pub const BUILTIN_SK_TREK: &str = include_str!("../builtin/star_trek.sk.json");
+
+pub const BUILTIN_CS_ATARI: &str = include_str!("../builtin/atari_8bit.cs.json");
+pub const BUILTIN_EN_ATARI: &str = include_str!("../builtin/atari_8bit.en.json");
+pub const BUILTIN_PL_ATARI: &str = include_str!("../builtin/atari_8bit.pl.json");
+pub const BUILTIN_SK_ATARI: &str = include_str!("../builtin/atari_8bit.sk.json");
+
+fn builtin_sources(lang: Lang) -> [&'static str; 4] {
+    match lang {
+        Lang::Cs => [BUILTIN_CS_SPEED, BUILTIN_CS_2026, BUILTIN_CS_TREK, BUILTIN_CS_ATARI],
+        Lang::En => [BUILTIN_EN_SPEED, BUILTIN_EN_2026, BUILTIN_EN_TREK, BUILTIN_EN_ATARI],
+        Lang::Pl => [BUILTIN_PL_SPEED, BUILTIN_PL_2026, BUILTIN_PL_TREK, BUILTIN_PL_ATARI],
+        Lang::Sk => [BUILTIN_SK_SPEED, BUILTIN_SK_2026, BUILTIN_SK_TREK, BUILTIN_SK_ATARI],
+    }
+}
 
 /// Courses shipped with the binary. They are always available even without
 /// `~/.read4speed/courses.json`.
+pub fn builtin_courses_for_lang(lang: Lang) -> Vec<Course> {
+    let mut out = Vec::new();
+    for src in builtin_sources(lang) {
+        for c in parse_courses(src).unwrap_or_default() {
+            if !out.iter().any(|x: &Course| x.id == c.id) {
+                out.push(c);
+            }
+        }
+    }
+    out
+}
+
 pub fn builtin_courses() -> Vec<Course> {
-    parse_courses(BUILTIN_COURSES_JSON).unwrap_or_default()
+    builtin_courses_for_lang(Lang::Cs)
 }
 
 pub fn progress_path() -> PathBuf {
@@ -65,6 +105,24 @@ pub fn data_path() -> PathBuf {
     data_dir().join("courses.json")
 }
 
+pub fn config_path() -> PathBuf {
+    data_dir().join("config.json")
+}
+
+pub fn load_config() -> Config {
+    fs::read_to_string(config_path())
+        .ok()
+        .and_then(|s| serde_json::from_str(&s).ok())
+        .unwrap_or_default()
+}
+
+pub fn save_config(config: &Config) -> io::Result<()> {
+    if let Some(parent) = config_path().parent() {
+        fs::create_dir_all(parent)?;
+    }
+    fs::write(config_path(), serde_json::to_string_pretty(config).unwrap_or_default())
+}
+
 /// Parse either an array of courses (the `courses.json` format) or one object.
 pub fn parse_courses(content: &str) -> Result<Vec<Course>, String> {
     let value: serde_json::Value =
@@ -97,7 +155,17 @@ pub fn load_stored_courses() -> Vec<Course> {
 }
 
 pub fn load_courses() -> Vec<Course> {
-    let mut courses = builtin_courses();
+    load_courses_for_lang(Lang::Cs)
+}
+
+pub fn load_courses_for_lang(lang: Lang) -> Vec<Course> {
+    let mut courses = builtin_courses_for_lang(lang);
+    // fallback to Czech builtins if some ids missing
+    for c in builtin_courses_for_lang(Lang::Cs) {
+        if !courses.iter().any(|x| x.id == c.id) {
+            courses.push(c);
+        }
+    }
     for course in load_stored_courses() {
         if !courses.iter().any(|c| c.id == course.id) {
             courses.push(course);

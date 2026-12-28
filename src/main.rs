@@ -6,13 +6,16 @@ use ratatui::layout::Rect;
 use ratatui::style::{Color, Style};
 use ratatui::widgets::{Block, Borders, Paragraph, Wrap};
 
+mod i18n;
 mod model;
 mod store;
 mod training;
 
+use i18n::{Config, Lang, Theme, Ui};
 use model::Course;
 use store::{
-    install_from_source, load_courses, uninstall_course, update_course, update_courses,
+    install_from_source, load_config, load_courses, load_courses_for_lang, save_config,
+    uninstall_course, update_course, update_courses,
 };
 use training::{TrainAction, Training};
 
@@ -20,17 +23,18 @@ fn first_line(s: &str) -> String {
     s.lines().next().unwrap_or("").trim().to_string()
 }
 
-/// Human-readable run info for a course.
 fn run_course(c: &Course) -> String {
     format!(
-        "Running course: {}\nDescription: {}\n",
+        "{}: {}\n{}: {}\n",
+        "Course",
         c.title,
+        "Description",
         first_line(&c.description)
     )
 }
 
-fn find_course(arg: &str) -> Option<Course> {
-    let courses = load_courses();
+fn find_course(arg: &str, lang: Lang) -> Option<Course> {
+    let courses = load_courses_for_lang(lang);
     if let Ok(number) = arg.parse::<usize>() {
         courses.get(number.saturating_sub(1)).cloned()
     } else {
@@ -38,18 +42,20 @@ fn find_course(arg: &str) -> Option<Course> {
     }
 }
 
-/// Print help
-fn print_help() {
-    eprintln!("read4speed - Speed reading course manager");
-    eprintln!("Usage:");
-    eprintln!("  read4speed                Show this help (or open TUI when stdin is a terminal)");
+fn print_help(lang: Lang) {
+    let ui = Ui::new(lang);
+    eprintln!("read4speed");
+    eprintln!("{}:", ui.usage());
+    eprintln!("  read4speed                TUI / help");
     eprintln!("  read4speed list           List installed courses");
-    eprintln!("  read4speed install SRC    Install from GitHub (owner/repo), URL, archive or local path");
-    eprintln!("  read4speed update [ID]    Refresh installed courses from their source");
-    eprintln!("  read4speed uninstall ID   Remove an installed course");
-    eprintln!("  read4speed run ID         Run a course by ID or number");
+    eprintln!("  read4speed install SRC    {}", ui.help_install());
+    eprintln!("  read4speed update [ID]    {}", ui.help_update());
+    eprintln!("  read4speed uninstall ID   {}", ui.help_uninstall());
+    eprintln!("  read4speed run ID         {}", ui.help_run());
     eprintln!("Options:");
-    eprintln!("  --retro                   Start with the 4:3 retro frame (toggle with F2)");
+    eprintln!("  --lang cs|en|pl|sk        {}", ui.help_lang());
+    eprintln!("  --theme default|retro|contrast  {}", ui.help_theme());
+    eprintln!("  --retro                   theme=retro (shortcut)");
 }
 
 // ---------------------------------------------------------------------------
@@ -63,6 +69,7 @@ enum Screen {
     ConfirmUninstall,
 }
 
+
 struct AppState {
     courses: Vec<Course>,
     selected: usize,
@@ -71,99 +78,115 @@ struct AppState {
     pending_uninstall: String,
     output: Option<String>,
     training: Option<Training>,
-    retro: bool,
+    config: Config,
+    tick: u64,
 }
 
 impl AppState {
-    fn new(retro: bool) -> Self {
+    fn new(config: Config) -> Self {
         AppState {
-            courses: load_courses(),
+            courses: load_courses_for_lang(config.lang),
             selected: 0,
             screen: Screen::List,
             install_input: String::new(),
             pending_uninstall: String::new(),
             output: None,
             training: None,
-            retro,
+            config,
+            tick: 0,
         }
     }
+
+    fn ui(&self) -> Ui { Ui::new(self.config.lang) }
 
     fn selected_course(&self) -> Option<&Course> {
         self.courses.get(self.selected)
     }
+
+    fn reload_courses(&mut self) {
+        let id = self.selected_course().map(|c| c.id.clone());
+        self.courses = load_courses_for_lang(self.config.lang);
+        if let Some(id) = id {
+            if let Some(i) = self.courses.iter().position(|c| c.id == id) { self.selected = i; }
+        }
+        if self.selected >= self.courses.len() && !self.courses.is_empty() {
+            self.selected = self.courses.len() - 1;
+        }
+    }
+
+    fn set_lang(&mut self, lang: Lang) {
+        self.config.lang = lang;
+        self.reload_courses();
+        let _ = save_config(&self.config);
+        if let Some(t) = self.training.as_mut() { t.set_lang(lang); }
+    }
+
+    fn cycle_lang(&mut self) {
+        self.set_lang(self.config.lang.next());
+    }
+
+    fn cycle_theme(&mut self) {
+        self.config.theme = self.config.theme.next();
+        let _ = save_config(&self.config);
+    }
+}
+
+fn bar(value: f64, max: f64, width: usize) -> String {
+    let width = width.max(1);
+    let ratio = if max <= 0.0 { 0.0 } else { (value / max).clamp(0.0, 1.0) };
+    let filled = (ratio * width as f64).round() as usize;
+    let filled = filled.min(width);
+    format!("[{}{}]", "█".repeat(filled), "░".repeat(width - filled))
+}
+
+fn spinner(tick: u64) -> &'static str {
+    match tick % 4 { 0 => "|", 1 => "/", 2 => "-", _ => "\\" }
 }
 
 fn handle_key(state: &mut AppState, key: KeyEvent) -> bool {
-    // Only react to Press events (unified mode).
-    if key.kind != KeyEventKind::Press {
-        return true;
-    }
-    if key.code == KeyCode::F(2) {
-        state.retro = !state.retro;
-        return true;
-    }
+    if key.kind != KeyEventKind::Press { return true; }
+    if key.code == KeyCode::F(2) { state.cycle_theme(); return true; }
     if let Some(training) = state.training.as_mut() {
         return match training.handle_key(key) {
             TrainAction::Continue => true,
-            TrainAction::BackToCourse => {
-                state.training = None;
-                true
-            }
+            TrainAction::BackToCourse => { state.training = None; true }
             TrainAction::Quit => false,
         };
     }
+    let ui = state.ui();
     match state.screen {
         Screen::List => match key.code {
             KeyCode::Char('j') | KeyCode::Down => {
-                if !state.courses.is_empty() {
-                    state.selected = (state.selected + 1).min(state.courses.len() - 1);
-                }
+                if !state.courses.is_empty() { state.selected = (state.selected + 1).min(state.courses.len() - 1); }
             }
-            KeyCode::Char('k') | KeyCode::Up => {
-                if state.selected > 0 {
-                    state.selected -= 1;
-                }
-            }
-            KeyCode::Enter => {
-                if state.selected < state.courses.len() {
-                    state.screen = Screen::Detail;
-                }
-            }
-            KeyCode::Char('i') => {
-                state.screen = Screen::InstallInput;
-                state.install_input.clear();
-            }
-            KeyCode::Char('t') => state.retro = !state.retro,
+            KeyCode::Char('k') | KeyCode::Up => { state.selected = state.selected.saturating_sub(1); }
+            KeyCode::Enter => { if state.selected < state.courses.len() { state.screen = Screen::Detail; } }
+            KeyCode::Char('i') => { state.screen = Screen::InstallInput; state.install_input.clear(); }
+            KeyCode::Char('l') => state.cycle_lang(),
+            KeyCode::Char('t') => state.cycle_theme(),
             KeyCode::Char('q') => return false,
             _ => {}
         },
         Screen::Detail => match key.code {
-            KeyCode::Esc | KeyCode::Enter => {
-                state.screen = Screen::List;
-            }
+            KeyCode::Esc | KeyCode::Enter => { state.screen = Screen::List; }
             KeyCode::Char('r') => {
                 if let Some(c) = state.selected_course().cloned() {
-                    state.training = Some(Training::new(c));
+                    state.training = Some(Training::new(c, state.config.lang));
                 }
             }
             KeyCode::Char('u') => {
                 if let Some(c) = state.selected_course().cloned() {
                     match update_course(&c.id) {
-                        Ok(updated) => {
-                            state.courses = load_courses();
-                            state.output = Some(format!("Updated: {}\n", updated.title));
-                        }
-                        Err(e) => state.output = Some(format!("Update failed: {e}\n")),
+                        Ok(updated) => { state.reload_courses(); state.output = Some(format!("{}: {}\n", ui.updated(), updated.title)); }
+                        Err(e) => state.output = Some(format!("{}: {e}\n", ui.failed())),
                     }
                 }
             }
             KeyCode::Char('d') => {
-                if let Some(c) = state.selected_course() {
-                    state.pending_uninstall = c.id.clone();
-                    state.screen = Screen::ConfirmUninstall;
-                }
+                if let Some(c) = state.selected_course() { state.pending_uninstall = c.id.clone(); state.screen = Screen::ConfirmUninstall; }
             }
-            KeyCode::Char('t') => state.retro = !state.retro,
+            KeyCode::Char('l') => state.cycle_lang(),
+            KeyCode::Char('t') => state.cycle_theme(),
             KeyCode::Char('q') => return false,
             _ => {}
         },
@@ -174,26 +197,20 @@ fn handle_key(state: &mut AppState, key: KeyEvent) -> bool {
                 if !input.is_empty() {
                     match install_from_source(&input) {
                         Ok(added) => {
-                            state.courses = load_courses();
+                            state.reload_courses();
                             state.selected = 0;
-                            state.output = Some(format!(
-                                "Installed {} course(s) from {}.\n",
-                                added.len(),
-                                input
-                            ));
+                            if added.is_empty() {
+                                state.output = Some(format!("{}\n", ui.no_new_courses()));
+                            } else {
+                                state.output = Some(format!("{} {} {} {}.\n", ui.installed(), added.len(), ui.courses_word(), ui.from_word()));
+                            }
                         }
-                        Err(e) => {
-                            state.output = Some(format!("Install failed: {e}\n"));
-                        }
+                        Err(e) => { state.output = Some(format!("{}: {e}\n", ui.failed())); }
                     }
                 }
             }
-            KeyCode::Esc => {
-                state.screen = Screen::List;
-            }
-            KeyCode::Backspace => {
-                state.install_input.pop();
-            }
+            KeyCode::Esc => { state.screen = Screen::List; }
+            KeyCode::Backspace => { state.install_input.pop(); }
             KeyCode::Char(c) => state.install_input.push(c),
             _ => {}
         },
@@ -201,14 +218,8 @@ fn handle_key(state: &mut AppState, key: KeyEvent) -> bool {
             KeyCode::Char('y') | KeyCode::Char('Y') | KeyCode::Enter => {
                 let id = std::mem::take(&mut state.pending_uninstall);
                 match uninstall_course(&id) {
-                    Ok(c) => {
-                        state.courses = load_courses();
-                        if state.selected >= state.courses.len() && !state.courses.is_empty() {
-                            state.selected = state.courses.len() - 1;
-                        }
-                        state.output = Some(format!("Uninstalled: {}\n", c.title));
-                    }
-                    Err(e) => state.output = Some(format!("Uninstall failed: {e}\n")),
+                    Ok(c) => { state.reload_courses(); state.output = Some(format!("{}: {}\n", ui.uninstalled(), c.title)); }
+                    Err(e) => state.output = Some(format!("{}: {e}\n", ui.failed())),
                 }
                 state.screen = Screen::List;
             }
@@ -223,113 +234,119 @@ fn handle_key(state: &mut AppState, key: KeyEvent) -> bool {
 }
 
 fn list_text(state: &AppState) -> String {
-    let mut s = String::from("Installed courses:\n");
+    let ui = state.ui();
+    let mut s = String::new();
+    s.push_str(&format!("read4speed  [{}]  [{}]\n", ui.lang_label(), state.config.lang.label()));
+    s.push_str(&format!("{}  [{}: {}]\n\n", ui.installed_courses(), ui.theme_label(), state.config.theme.name(state.config.lang)));
     if state.courses.is_empty() {
-        s.push_str("No courses. Use 'i' to install one.\n");
+        s.push_str(&format!("{}\n", ui.no_courses()));
     }
     for (i, c) in state.courses.iter().enumerate() {
         let marker = if i == state.selected { ">" } else { " " };
-        s.push_str(&format!("{marker}) {} — {}\n", c.title, first_line(&c.description)));
+        let lessons = c.lessons.len();
+        s.push_str(&format!("{marker} {:<28} {:>2} {}  {}\n", c.title, lessons, ui.lessons_label(), first_line(&c.description)));
     }
-    s.push_str("Keys: j/k move, Enter select, i install, q quit\n");
-    if let Some(out) = &state.output {
-        s.push_str(out);
-    }
+    s.push_str(&format!("\n{}\n", ui.list_keys()));
+    if let Some(out) = &state.output { s.push_str(out); }
     s
 }
 
 fn detail_text(state: &AppState) -> String {
+    let ui = state.ui();
     let mut s = String::new();
     if let Some(c) = state.selected_course() {
-        s.push_str(&format!("Course: {}\n", c.id));
-        s.push_str(&format!("Title: {}\n", c.title));
-        s.push_str(&format!("Description: {}\n", first_line(&c.description)));
+        s.push_str(&format!("{}: {}\n", ui.course_label(), c.id));
+        s.push_str(&format!("{}: {}\n", ui.title_label(), c.title));
+        s.push_str(&format!("{}: {}\n", ui.desc_label(), first_line(&c.description)));
         s.push_str(&format!("GitHub: {}\n", c.github.as_deref().unwrap_or("-")));
         s.push_str(&format!("Path: {}\n", c.path.as_deref().unwrap_or("-")));
-        s.push_str(&format!(
-            "Language: {}\n",
-            c.language.as_deref().unwrap_or("-")
-        ));
-        s.push_str(&format!("Lessons: {}\n", c.lessons.len()));
+        s.push_str(&format!("{}: {}\n", ui.lang_label(), c.language.as_deref().unwrap_or("-")));
+        s.push_str(&format!("{}: {}\n", ui.lessons_label(), c.lessons.len()));
         if !c.lessons.is_empty() {
+            let progress = crate::store::load_progress();
+            let cp = progress.courses.get(&c.id);
+            let mut total_score: u32 = 0;
+            let mut scored: u32 = 0;
             for (i, lesson) in c.lessons.iter().enumerate() {
-                s.push_str(&format!("  {}. {}\n", i + 1, lesson.title));
+                let lp = cp.and_then(|x| x.lessons.get(&lesson.id));
+                let mark = if lp.map(|p| p.completed).unwrap_or(false) { "x" } else { " " };
+                let mut extra = String::new();
+                if let Some(p) = lp {
+                    if let Some(wpm) = p.best_wpm { extra.push_str(&format!(" {:>4.0} {}", wpm, ui.wpm())); }
+                    if let Some(score) = p.best_score { extra.push_str(&format!(" {}%", score)); total_score += score; scored += 1; }
+                }
+                s.push_str(&format!("  [{}] {:>2}. {}{}\n", mark, i + 1, lesson.title, extra));
+            }
+            if scored > 0 {
+                let avg = total_score as f64 / scored as f64;
+                s.push_str(&format!("\n{}: {} {:.0}%\n", ui.total(), bar(avg, 100.0, 20), avg));
             }
         }
-        s.push_str("Keys: j/k move, Esc back, r run, u update, d uninstall, F2 retro, q quit\n");
+        s.push_str(&format!("\n{}\n", ui.detail_keys()));
     } else {
-        s.push_str("No course selected.\n");
+        s.push_str(&format!("{}\n", ui.no_course_selected()));
     }
-    if let Some(out) = &state.output {
-        s.push('\n');
-        s.push_str(out);
-    }
+    if let Some(out) = &state.output { s.push('\n'); s.push_str(out); }
     s
 }
 
 fn render(state: &AppState, frame: &mut ratatui::Frame) {
+    let ui = state.ui();
     let text = if let Some(training) = &state.training {
         training.render_text()
     } else {
         match &state.screen {
             Screen::List => list_text(state),
             Screen::Detail => detail_text(state),
-            Screen::InstallInput => {
-                format!(
-                    "Install from repo, URL or local archive:\n{}\n\nKeys: type, Enter confirm, Esc cancel\n",
-                    state.install_input
-                )
-            }
-            Screen::ConfirmUninstall => {
-                format!(
-                    "Uninstall course '{}'? Its lessons and local data will be removed.\n\nKeys: y/Enter confirm, n/Esc cancel\n",
-                    state.pending_uninstall
-                )
-            }
+            Screen::InstallInput => format!("{}\n{}\n\n{}\n", ui.install_prompt(), state.install_input, ui.install_keys()),
+            Screen::ConfirmUninstall => format!("{} '{}'? \n\n{}\n", ui.uninstall_prompt(), state.pending_uninstall, ui.uninstall_keys()),
         }
     };
-    draw_text(frame, &text, state.retro);
+    draw_text(frame, &text, state.config.theme, state.tick);
 }
 
-fn draw_text(frame: &mut ratatui::Frame, text: &str, retro: bool) {
+fn draw_text(frame: &mut ratatui::Frame, text: &str, theme: Theme, tick: u64) {
     let area = frame.area();
-    if !retro {
+    let (bg, fg, border, title) = match theme {
+        Theme::Default => (Color::Reset, Color::Reset, Color::Cyan, format!(" read4speed {} ", spinner(tick))),
+        Theme::RetroCst => (Color::Rgb(12, 24, 84), Color::Rgb(240, 228, 170), Color::Rgb(240, 200, 90), format!(" ČST · read4speed {} ", spinner(tick))),
+        Theme::HighContrast => (Color::Black, Color::White, Color::LightGreen, format!(" READ4SPEED {} ", spinner(tick))),
+    };
+    if matches!(theme, Theme::Default) {
+        let block = Block::default().borders(Borders::ALL).border_style(Style::default().fg(border)).title(title);
+        let inner = block.inner(area);
+        frame.render_widget(block, area);
         let paragraph = Paragraph::new(text.to_string()).wrap(Wrap { trim: false });
-        frame.render_widget(paragraph, area);
+        frame.render_widget(paragraph, inner);
         return;
     }
-    let height = area.height.min(area.width * 3 / 4).max(3).min(area.height);
-    let width = (height * 4 / 3).min(area.width).max(3);
-    let x = area.x + area.width.saturating_sub(width) / 2;
-    let y = area.y + area.height.saturating_sub(height) / 2;
-    let rect = Rect::new(x, y, width, height);
-    let bg = Color::Rgb(12, 24, 84);
-    let fg = Color::Rgb(240, 228, 170);
+    let height = area.height.saturating_sub(2).max(3);
+    let width = match theme { Theme::RetroCst => (height * 4 / 3).min(area.width.saturating_sub(2)).max(20), _ => area.width.saturating_sub(2).max(20) };
+    let x = area.x + area.width.saturating_sub(width + 2) / 2;
+    let y = area.y + area.height.saturating_sub(height + 2) / 2;
+    let rect = Rect::new(x, y, (width + 2).min(area.width), (height + 2).min(area.height));
     let block = Block::default()
         .borders(Borders::ALL)
-        .border_style(Style::default().fg(Color::Rgb(240, 200, 90)).bg(bg))
-        .title(" ČST · read4speed ")
+        .border_style(Style::default().fg(border).bg(bg))
+        .title(title)
         .style(Style::default().bg(bg).fg(fg));
     let inner = block.inner(rect);
     frame.render_widget(block, rect);
-    let paragraph = Paragraph::new(text.to_string())
-        .wrap(Wrap { trim: false })
-        .style(Style::default().bg(bg).fg(fg));
+    let paragraph = Paragraph::new(text.to_string()).wrap(Wrap { trim: false }).style(Style::default().bg(bg).fg(fg));
     frame.render_widget(paragraph, inner);
 }
 
-fn run_tui(initial: Option<Course>, retro: bool) {
+fn run_tui(initial: Option<Course>, config: Config) {
     let mut terminal = match ratatui::try_init() {
         Ok(t) => t,
         Err(_) => return,
     };
-    let mut state = AppState::new(retro);
+    let mut state = AppState::new(config);
     if let Some(course) = initial {
-        if let Some(idx) = state.courses.iter().position(|c| c.id == course.id) {
-            state.selected = idx;
-        }
+        if let Some(idx) = state.courses.iter().position(|c| c.id == course.id) { state.selected = idx; }
         state.screen = Screen::Detail;
-        state.training = Some(Training::new(course));
+        let lang = state.config.lang;
+        state.training = Some(Training::new(course, lang));
     }
 
     loop {
@@ -337,58 +354,60 @@ fn run_tui(initial: Option<Course>, retro: bool) {
             eprintln!("draw error: {e}");
             break;
         }
-        let timeout = state
-            .training
-            .as_ref()
-            .and_then(|t| t.poll_timeout());
-        if let Some(timeout) = timeout {
-            match event::poll(timeout) {
-                Ok(true) => match event::read() {
-                    Ok(Event::Key(key)) => {
-                        if !handle_key(&mut state, key) {
-                            break;
-                        }
-                    }
-                    Ok(_) => {}
-                    Err(_) => break,
-                },
-                Ok(false) => {}
-                Err(_) => break,
-            }
-            if let Some(training) = state.training.as_mut() {
-                training.tick();
-            }
-        } else {
-            match event::read() {
-                Ok(Event::Key(key)) => {
-                    if !handle_key(&mut state, key) {
-                        break;
-                    }
-                }
+        let timeout = state.training.as_ref().and_then(|t| t.poll_timeout()).or(Some(std::time::Duration::from_millis(250)));
+        match event::poll(timeout.unwrap_or(std::time::Duration::from_millis(250))) {
+            Ok(true) => match event::read() {
+                Ok(Event::Key(key)) => { if !handle_key(&mut state, key) { break; } }
                 Ok(_) => {}
                 Err(_) => break,
-            }
+            },
+            Ok(false) => {}
+            Err(_) => break,
         }
+        state.tick = state.tick.wrapping_add(1);
+        if let Some(training) = state.training.as_mut() { training.tick(); }
     }
 
     ratatui::restore();
 }
-
-// ---------------------------------------------------------------------------
-// CLI
-// ---------------------------------------------------------------------------
+fn parse_theme_arg(args: &[String]) -> Option<Theme> {
+    let mut it = args.iter();
+    while let Some(a) = it.next() {
+        if a == "--theme" { return it.next().map(|v| match v.as_str() { "retro"|"cst" => Theme::RetroCst, "contrast"|"high-contrast" => Theme::HighContrast, _ => Theme::Default }); }
+        if let Some(v) = a.strip_prefix("--theme=") { return Some(match v { "retro"|"cst" => Theme::RetroCst, "contrast"|"high-contrast" => Theme::HighContrast, _ => Theme::Default }); }
+    }
+    None
+}
+fn parse_lang_arg(args: &[String]) -> Option<Lang> {
+    let mut it = args.iter();
+    while let Some(a) = it.next() {
+        if a == "--lang" { return it.next().map(|v| Lang::from_code(v)); }
+        if let Some(v) = a.strip_prefix("--lang=") { return Some(Lang::from_code(v)); }
+    }
+    None
+}
 
 fn main() {
     let raw_args: Vec<String> = env::args().collect();
-    let retro = raw_args.iter().any(|a| a == "--retro");
-    let args: Vec<String> = raw_args.into_iter().filter(|a| a != "--retro").collect();
+    let mut config = load_config();
+    if raw_args.iter().any(|a| a == "--retro") { config.theme = Theme::RetroCst; }
+    if let Some(t) = parse_theme_arg(&raw_args) { config.theme = t; }
+    if let Some(l) = parse_lang_arg(&raw_args) { config.lang = l; }
+    let args: Vec<String> = raw_args.into_iter().filter(|a| a != "--retro" && !a.starts_with("--lang") && !a.starts_with("--theme") && !matches!(a.as_str(),"cs"|"en"|"pl"|"sk" if false)).collect();
+    // remove values consumed by --lang/--theme
+    let mut cleaned: Vec<String> = Vec::new();
+    let mut i = 0;
+    while i < args.len() {
+        if args[i] == "--lang" || args[i] == "--theme" { i += 2; continue; }
+        cleaned.push(args[i].clone()); i += 1;
+    }
+    let args = cleaned;
 
     if args.len() < 2 {
-        // No command: open the TUI when stdin is a terminal, otherwise show help.
         if std::io::stdin().is_terminal() {
-            run_tui(None, retro);
+            run_tui(None, config);
         } else {
-            print_help();
+            print_help(config.lang);
         }
         return;
     }
@@ -418,79 +437,45 @@ fn main() {
                 return;
             }
             let source = &args[2];
-            println!("Installing course from: {source}");
+            println!("Installing: {source}");
             match install_from_source(source) {
                 Ok(courses) => {
-                    if courses.is_empty() {
-                        println!("No new courses installed from {source} (already installed or built-in).");
-                    } else {
-                        println!("Installed {} course(s) from {source}.", courses.len());
-                        for c in &courses {
-                            println!("  {} — {}", c.id, c.title);
-                        }
-                    }
+                    if courses.is_empty() { println!("No new courses installed from {source}."); }
+                    else { println!("Installed {} course(s).", courses.len()); for c in &courses { println!("  {} — {}", c.id, c.title); } }
                 }
-                Err(e) => {
-                    eprintln!("Install failed: {e}");
-                }
+                Err(e) => { eprintln!("Install failed: {e}"); }
             }
         }
         "update" => {
             let target = args.get(2).map(|s| s.as_str());
-            let target_id = target.map(|t| {
-                find_course(t).map(|c| c.id).unwrap_or_else(|| t.to_string())
-            });
+            let target_id = target.map(|t| find_course(t, config.lang).map(|c| c.id).unwrap_or_else(|| t.to_string()));
             let results = update_courses(target_id.as_deref());
-            if results.is_empty() {
-                println!("No installed courses to update.");
-            }
-            for (id, result) in results {
-                match result {
-                    Ok(c) => println!("Updated: {} ({})", c.title, id),
-                    Err(e) => eprintln!("Update failed for {id}: {e}"),
-                }
-            }
+            if results.is_empty() { println!("No installed courses to update."); }
+            for (id, result) in results { match result { Ok(c) => println!("Updated: {} ({})", c.title, id), Err(e) => eprintln!("Update failed for {id}: {e}"), } }
         }
         "uninstall" => {
-            if args.len() < 3 {
-                eprintln!("Usage: read4speed uninstall <course-id-or-number>");
-                return;
-            }
+            if args.len() < 3 { eprintln!("Usage: read4speed uninstall <course-id-or-number>"); return; }
             let arg = &args[2];
-            let id = find_course(arg).map(|c| c.id).unwrap_or_else(|| arg.clone());
-            match uninstall_course(&id) {
-                Ok(c) => println!("Uninstalled: {} ({})", c.title, c.id),
-                Err(e) => eprintln!("Uninstall failed: {e}"),
-            }
+            let id = find_course(arg, config.lang).map(|c| c.id).unwrap_or_else(|| arg.clone());
+            match uninstall_course(&id) { Ok(c) => println!("Uninstalled: {} ({})", c.title, c.id), Err(e) => eprintln!("Uninstall failed: {e}"), }
         }
         "run" => {
-            if args.len() < 3 {
-                eprintln!("Usage: read4speed run <course-id-or-number>");
-                return;
-            }
+            if args.len() < 3 { eprintln!("Usage: read4speed run <course-id-or-number>"); return; }
             let arg = &args[2];
-            match find_course(arg) {
+            match find_course(arg, config.lang) {
                 Some(c) => {
                     if std::io::stdin().is_terminal() && std::io::stdout().is_terminal() {
-                        run_tui(Some(c), retro);
+                        run_tui(Some(c), config);
                     } else {
                         print!("{}", run_course(&c));
-                        for (i, lesson) in c.lessons.iter().enumerate() {
-                            println!("  {}. {}", i + 1, lesson.title);
-                        }
+                        for (i, lesson) in c.lessons.iter().enumerate() { println!("  {}. {}", i + 1, lesson.title); }
                     }
                 }
-                None => {
-                    eprintln!("Course not found. Use 'list' to see available courses.");
-                }
+                None => { eprintln!("Course not found. Use 'list' to see available courses."); }
             }
         }
-        "help" | "--help" | "-h" => {
-            print_help();
-        }
-        _ => {
-            print_help();
-        }
+        "help" | "--help" | "-h" => { print_help(config.lang); }
+        _ => { print_help(config.lang); }
     }
 }
 
@@ -532,8 +517,8 @@ mod tests {
         let courses = sample_courses();
         assert_eq!(first_line(&courses[0].description), "First description");
         let out = run_course(&courses[0]);
-        assert!(out.contains("Running course: First course"));
-        assert!(out.contains("Description: First description"));
+        assert!(out.contains("First course"));
+        assert!(out.contains("First description"));
     }
 
     #[test]
@@ -546,7 +531,8 @@ mod tests {
             pending_uninstall: String::new(),
             output: None,
             training: None,
-            retro: false,
+            config: Config::default(),
+            tick: 0,
         };
         assert!(matches!(state.screen, Screen::List));
         assert!(list_text(&state).contains("First course"));
@@ -556,8 +542,9 @@ mod tests {
 
         assert!(handle_key(&mut state, key(KeyCode::Enter)));
         assert!(matches!(state.screen, Screen::Detail));
-        assert!(detail_text(&state).contains("Course: second"));
-        assert!(detail_text(&state).contains("Second course"));
+        let d = detail_text(&state);
+        assert!(d.contains("second"));
+        assert!(d.contains("Second course"));
 
         assert!(handle_key(&mut state, key(KeyCode::Char('r'))));
         assert!(state.training.is_some());
@@ -566,9 +553,9 @@ mod tests {
         assert!(matches!(state.screen, Screen::Detail));
 
         assert!(handle_key(&mut state, key(KeyCode::F(2))));
-        assert!(state.retro);
+        assert!(matches!(state.config.theme, Theme::RetroCst));
         assert!(handle_key(&mut state, key(KeyCode::F(2))));
-        assert!(!state.retro);
+        assert!(matches!(state.config.theme, Theme::HighContrast));
 
         assert!(handle_key(&mut state, key(KeyCode::Esc)));
         assert!(matches!(state.screen, Screen::List));
@@ -586,7 +573,8 @@ mod tests {
             pending_uninstall: String::new(),
             output: None,
             training: None,
-            retro: false,
+            config: Config::default(),
+            tick: 0,
         };
         assert!(handle_key(&mut state, key(KeyCode::Char('i'))));
         assert!(matches!(state.screen, Screen::InstallInput));

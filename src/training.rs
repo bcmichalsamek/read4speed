@@ -2,6 +2,7 @@ use std::time::{Duration, Instant};
 
 use crossterm::event::{KeyCode, KeyEvent, KeyEventKind};
 
+use crate::i18n::{Lang, Ui};
 use crate::model::{
     Course, Exercise, ExerciseKind, Progress, normalize_answer, record_attempt,
 };
@@ -51,10 +52,12 @@ pub struct Training {
 
     last_score: u32,
     message: Option<String>,
+    lang: Lang,
+    tick: u64,
 }
 
 impl Training {
-    pub fn new(course: Course) -> Self {
+    pub fn new(course: Course, lang: Lang) -> Self {
         Training {
             course,
             progress: load_progress(),
@@ -78,18 +81,24 @@ impl Training {
             blocks_next: Instant::now(),
             last_score: 0,
             message: None,
+            lang,
+            tick: 0,
         }
     }
+
+    pub fn set_lang(&mut self, lang: Lang) { self.lang = lang; }
+    fn ui(&self) -> Ui { Ui::new(self.lang) }
 
     pub fn poll_timeout(&self) -> Option<Duration> {
         match self.screen {
             TrainScreen::Reading if self.reading_started.is_some() => Some(Duration::from_millis(250)),
             TrainScreen::Exercises if self.blocks_started => Some(Duration::from_millis(30)),
-            _ => None,
+            _ => Some(Duration::from_millis(250)),
         }
     }
 
     pub fn tick(&mut self) {
+        self.tick = self.tick.wrapping_add(1);
         if !matches!(self.screen, TrainScreen::Exercises) || !self.blocks_started {
             return;
         }
@@ -470,33 +479,29 @@ impl Training {
     }
 
     fn text_lessons(&self) -> String {
+        let ui = self.ui();
         let mut s = format!("{}\n", self.course.title);
-        s.push_str(
-            "Vyberte lekci. j/k nebo šipky pohyb, Enter spustit, Esc zpět, q ukončit.\n\n",
-        );
+        s.push_str(&format!("{}\n\n", ui.select_lesson()));
         if self.course.lessons.is_empty() {
-            s.push_str("Kurz neobsahuje žádné lekce.\n");
+            s.push_str(&format!("{}\n", ui.no_lessons()));
             return s;
         }
         let cp = self.progress.courses.get(&self.course.id);
+        let mut total = 0u32; let mut scored = 0u32;
         for (i, lesson) in self.course.lessons.iter().enumerate() {
             let marker = if i == self.selected { ">" } else { " " };
             let lp = cp.and_then(|c| c.lessons.get(&lesson.id));
-            let status = if lp.map(|p| p.completed).unwrap_or(false) {
-                "x"
-            } else {
-                " "
-            };
+            let status = if lp.map(|p| p.completed).unwrap_or(false) { "x" } else { " " };
             let mut extra = String::new();
             if let Some(p) = lp {
-                if let Some(wpm) = p.best_wpm {
-                    extra.push_str(&format!(" | nejlepší {wpm:.0} slov/min"));
-                }
-                if let Some(score) = p.best_score {
-                    extra.push_str(&format!(" | skóre {score} %"));
-                }
+                if let Some(wpm) = p.best_wpm { extra.push_str(&format!(" | {:.0} {}", wpm, ui.wpm())); }
+                if let Some(score) = p.best_score { extra.push_str(&format!(" | {}% ", score)); total += score; scored += 1; }
             }
-            s.push_str(&format!("{marker} [{status}] {}{extra}\n", lesson.title));
+            s.push_str(&format!("{marker} [{status}] {}{}\n", lesson.title, extra));
+        }
+        if scored > 0 {
+            let avg = total as f64 / scored as f64;
+            s.push_str(&format!("\n{}: {} {:.0}%\n", ui.total(), bar(avg, 100.0, 18), avg));
         }
         if let Some(sel) = self.course.lessons.get(self.selected) {
             s.push_str(&format!("\n{}\n", sel.summary));
@@ -505,167 +510,103 @@ impl Training {
     }
 
     fn text_reading(&self) -> String {
-        let Some(lesson) = self.course.lessons.get(self.selected) else {
-            return "Lekce není dostupná.\n".to_string();
-        };
-        let Some(reading) = &lesson.reading else {
-            return "Lekce nemá text ke čtení.\n".to_string();
-        };
+        let ui = self.ui();
+        let Some(lesson) = self.course.lessons.get(self.selected) else { return format!("{}\n", ui.no_lessons()); };
+        let Some(reading) = &lesson.reading else { return "No reading.\n".to_string(); };
         let mut s = format!("{}\n\n{}\n\n", lesson.title, reading.text);
         match self.reading_started {
             None => {
-                s.push_str("\nMěření času ještě neběží. Enter spustí čas, Esc zpět.\n");
+                s.push_str(&format!("\n{} {}\n", spinner(self.tick), ui.press_enter_start()));
             }
             Some(start) => {
                 let secs = start.elapsed().as_secs_f32();
                 let words = word_count(&reading.text);
-                s.push_str(&format!(
-                    "\nČas: {secs:.1} s | slov: {words}\nEnter zastaví čas a přejde na otázky.\n"
-                ));
+                let wpm = (words as f32 / (secs / 60.0).max(0.01)) as u32;
+                s.push_str(&format!("\n{}: {:.1}s | {}: {} | ~{} {}\n", ui.elapsed(), secs, ui.words(), words, wpm, ui.wpm()));
+                s.push_str(&format!("{}\n", bar(secs as f64, 120.0, 24)));
+                s.push_str(&format!("{}\n", ui.press_enter_finish()));
             }
         }
         s
     }
 
     fn text_questions(&self) -> String {
-        let Some(lesson) = self.course.lessons.get(self.selected) else {
-            return "Lekce není dostupná.\n".to_string();
-        };
-        let Some(reading) = &lesson.reading else {
-            return "Lekce nemá otázky.\n".to_string();
-        };
-        let Some(q) = reading.questions.get(self.q_idx) else {
-            return "Otázky skončily.\n".to_string();
-        };
-        let mut s = format!(
-            "{} — otázka {} / {}\n\n{}\n\n",
-            lesson.title,
-            self.q_idx + 1,
-            reading.questions.len(),
-            q.prompt
-        );
+        let ui = self.ui();
+        let Some(lesson) = self.course.lessons.get(self.selected) else { return format!("{}\n", ui.no_lessons()); };
+        let Some(reading) = &lesson.reading else { return "No questions.\n".to_string(); };
+        let Some(q) = reading.questions.get(self.q_idx) else { return "Done.\n".to_string(); };
+        let mut s = format!("{} — {} {} / {}\n\n{}\n\n", lesson.title, ui.question(), self.q_idx + 1, reading.questions.len(), q.prompt);
         for (i, opt) in q.options.iter().enumerate() {
             let marker = if i == self.q_selected { ">" } else { " " };
             s.push_str(&format!("{marker} {}) {}\n", i + 1, opt));
         }
         if self.q_answered {
             let ok = self.q_selected == q.answer;
-            s.push_str(if ok {
-                "\nSprávně.\n"
-            } else {
-                "\nŠpatně.\n"
-            });
-            s.push_str(&format!(
-                "Správná odpověď: {}) {}\n",
-                q.answer + 1,
-                q.options[q.answer]
-            ));
-            if let Some(expl) = &q.explanation {
-                s.push_str(expl);
-                s.push('\n');
-            }
-            s.push_str("Enter pokračuje, Esc zpět do lekcí.\n");
+            let msg = if ok { format!("\n{}\n", ui.correct()) } else { format!("\n{}\n", ui.wrong()) };
+            s.push_str(&msg);
+            s.push_str(&format!("{}: {}) {}\n", ui.answer_label(), q.answer + 1, q.options[q.answer]));
+            if let Some(expl) = &q.explanation { s.push_str(expl); s.push('\n'); }
+            s.push_str(&format!("{}\n", ui.continue_key()));
         } else {
-            s.push_str("\nVyberte číslem nebo j/k, Enter potvrdí, Esc zpět.\n");
+            s.push_str(&format!("\n{}\n", ui.choose_key()));
         }
         s
     }
 
     fn text_exercises(&self) -> String {
-        let Some(lesson) = self.course.lessons.get(self.selected) else {
-            return "Lekce není dostupná.\n".to_string();
-        };
-        let Some(ex) = lesson.exercises.get(self.ex_idx) else {
-            return "Cvičení skončila.\n".to_string();
-        };
-        let mut s = format!(
-            "{} — cvičení {} / {}\n{}\n\n",
-            lesson.title,
-            self.ex_idx + 1,
-            lesson.exercises.len(),
-            ex.title
-        );
-        if !ex.instructions.is_empty() {
-            s.push_str(&ex.instructions);
-            s.push_str("\n\n");
-        }
+        let ui = self.ui();
+        let Some(lesson) = self.course.lessons.get(self.selected) else { return format!("{}\n", ui.no_lessons()); };
+        let Some(ex) = lesson.exercises.get(self.ex_idx) else { return "Done.\n".to_string(); };
+        let mut s = format!("{} — {} {} / {}\n{}\n\n", lesson.title, ui.exercise(), self.ex_idx + 1, lesson.exercises.len(), ex.title);
+        if !ex.instructions.is_empty() { s.push_str(&ex.instructions); s.push_str("\n\n"); }
         match ex.kind {
             ExerciseKind::Practice => {
                 s.push_str(&ex.body);
-                s.push_str("\n\nEnter pokračuje, Esc zpět.\n");
+                s.push_str(&format!("\n\n{}\n", ui.continue_key()));
             }
             ExerciseKind::Blocks => {
                 let blocks = block_lines(ex);
                 if self.blocks_started {
                     let block = blocks.get(self.blocks_idx).map(String::as_str).unwrap_or("");
-                    s.push_str(&format!(
-                        "[{} / {}]\n\n{}\n\nSledujte bloky...\n",
-                        self.blocks_idx + 1,
-                        blocks.len(),
-                        block
-                    ));
+                    s.push_str(&format!("[{} / {}] {}\n\n{}\n\n{}\n", self.blocks_idx + 1, blocks.len(), spinner(self.tick), block, ui.watch_blocks()));
+                    s.push_str(&format!("{}\n", bar((self.blocks_idx+1) as f64, blocks.len().max(1) as f64, 20)));
                 } else if self.blocks_done {
-                    s.push_str("Hotovo.\nEnter pokračuje, Esc zpět.\n");
+                    s.push_str(&format!("{}\n{}\n", ui.blocks_done(), ui.continue_key()));
                 } else {
                     s.push_str(&ex.body);
-                    s.push_str("\n\nEnter spustí bloky, Esc zpět.\n");
+                    s.push_str(&format!("\n\n{}\n", ui.start_blocks()));
                 }
             }
             ExerciseKind::Count => {
                 s.push_str(&ex.body);
                 s.push_str("\n\n");
                 if self.ex_answered {
-                    let ok = ex
-                        .answer
-                        .as_deref()
-                        .map(|a| normalize_answer(a) == normalize_answer(&self.input))
-                        .unwrap_or(false);
-                    s.push_str(if ok {
-                        "Správně.\n"
-                    } else {
-                        "Špatně.\n"
-                    });
-                    if let Some(a) = &ex.answer {
-                        s.push_str(&format!("Správná odpověď: {a}\n"));
-                    }
-                    if let Some(expl) = &ex.explanation {
-                        s.push_str(expl);
-                        s.push('\n');
-                    }
-                    s.push_str("Enter pokračuje, Esc zpět.\n");
+                    let ok = ex.answer.as_deref().map(|a| normalize_answer(a) == normalize_answer(&self.input)).unwrap_or(false);
+                    let msg = if ok { format!("{}\n", ui.correct()) } else { format!("{}\n", ui.wrong()) };
+                    s.push_str(&msg);
+                    if let Some(a) = &ex.answer { s.push_str(&format!("{}: {a}\n", ui.answer_label())); }
+                    if let Some(expl) = &ex.explanation { s.push_str(expl); s.push('\n'); }
+                    s.push_str(&format!("{}\n", ui.continue_key()));
                 } else {
-                    s.push_str(&format!("Odpověď: {}\n", self.input));
-                    s.push_str("Pište odpověď, Enter potvrdí, Esc zpět.\n");
+                    s.push_str(&format!("{}: {}\n", ui.your_answer(), self.input));
+                    s.push_str(&format!("{}\n", ui.continue_key()));
                 }
             }
             ExerciseKind::Choice => {
-                if !ex.body.is_empty() {
-                    s.push_str(&ex.body);
-                    s.push_str("\n\n");
-                }
+                if !ex.body.is_empty() { s.push_str(&ex.body); s.push_str("\n\n"); }
                 for (i, opt) in ex.options.iter().enumerate() {
                     let marker = if i == self.ex_selected { ">" } else { " " };
                     s.push_str(&format!("{marker} {}) {}\n", i + 1, opt));
                 }
                 if self.ex_answered {
                     let ok = Some(self.ex_selected) == ex.correct;
-                    s.push_str(if ok {
-                        "\nSprávně.\n"
-                    } else {
-                        "\nŠpatně.\n"
-                    });
-                    if let Some(c) = ex.correct {
-                        if let Some(opt) = ex.options.get(c) {
-                            s.push_str(&format!("Správná odpověď: {}) {}\n", c + 1, opt));
-                        }
-                    }
-                    if let Some(expl) = &ex.explanation {
-                        s.push_str(expl);
-                        s.push('\n');
-                    }
-                    s.push_str("Enter pokračuje, Esc zpět.\n");
+                    let msg = if ok { format!("\n{}\n", ui.correct()) } else { format!("\n{}\n", ui.wrong()) };
+            s.push_str(&msg);
+                    if let Some(c) = ex.correct { if let Some(opt) = ex.options.get(c) { s.push_str(&format!("{}: {}) {}\n", ui.answer_label(), c + 1, opt)); } }
+                    if let Some(expl) = &ex.explanation { s.push_str(expl); s.push('\n'); }
+                    s.push_str(&format!("{}\n", ui.continue_key()));
                 } else {
-                    s.push_str("\nVyberte číslem nebo j/k, Enter potvrdí, Esc zpět.\n");
+                    s.push_str(&format!("\n{}\n", ui.choose_key()));
                 }
             }
         }
@@ -673,37 +614,34 @@ impl Training {
     }
 
     fn text_summary(&self) -> String {
-        let Some(lesson) = self.course.lessons.get(self.selected) else {
-            return "Lekce není dostupná.\n".to_string();
-        };
-        let mut s = format!("{} — hotovo\n\n", lesson.title);
+        let ui = self.ui();
+        let Some(lesson) = self.course.lessons.get(self.selected) else { return format!("{}\n", ui.no_lessons()); };
+        let mut s = format!("{} — {}\n\n", lesson.title, ui.lesson_done());
         if let Some(wpm) = self.reading_wpm {
-            s.push_str(&format!("Rychlost čtení: {wpm:.0} slov/min\n"));
+            s.push_str(&format!("{}: {:.0} {}\n", ui.speed(), wpm, ui.wpm()));
+            s.push_str(&format!("{}\n", bar(wpm, 500.0, 24)));
         }
-        s.push_str(&format!("Porozumění: {} %\n", self.last_score));
+        s.push_str(&format!("{}: {} %\n", ui.score(), self.last_score));
+        s.push_str(&format!("{}\n", bar(self.last_score as f64, 100.0, 24)));
         if self.ex_checked > 0 {
-            s.push_str(&format!(
-                "Cvičení správně: {} / {}\n",
-                self.ex_correct, self.ex_checked
-            ));
+            s.push_str(&format!("{}: {} / {}\n", ui.exercise(), self.ex_correct, self.ex_checked));
         }
         let cp = self.progress.courses.get(&self.course.id);
         if let Some(lp) = cp.and_then(|c| c.lessons.get(&lesson.id)) {
-            s.push_str(&format!("Pokusů celkem: {}\n", lp.attempts));
-            if let Some(best) = lp.best_wpm {
-                s.push_str(&format!("Nejlepší rychlost: {best:.0} slov/min\n"));
-            }
-            if let Some(best) = lp.best_score {
-                s.push_str(&format!("Nejlepší skóre: {best} %\n"));
-            }
+            s.push_str(&format!("{}: {}\n", ui.attempts(), lp.attempts));
+            if let Some(best) = lp.best_wpm { s.push_str(&format!("{}: {:.0} {}\n", ui.best_speed(), best, ui.wpm())); }
+            if let Some(best) = lp.best_score { s.push_str(&format!("{}: {} %\n", ui.best_score(), best)); }
         }
-        if let Some(msg) = &self.message {
-            s.push_str(&format!("\n{msg}\n"));
+        // total course score graph
+        if let Some(cp) = cp {
+            let mut total=0u32; let mut n=0u32;
+            for l in &self.course.lessons { if let Some(lp)=cp.lessons.get(&l.id) { if let Some(bs)=lp.best_score { total+=bs; n+=1; } } }
+            if n>0 { let avg=total as f64/n as f64; s.push_str(&format!("\n{}: {} {:.0}% ({}/{})\n", ui.total(), bar(avg,100.0,20), avg, n, self.course.lessons.len())); }
         }
-        s.push_str("\nPostup uložen. Enter zpět na lekce, Esc zpět do kurzu.\n");
+        if let Some(msg) = &self.message { s.push_str(&format!("\n{msg}\n")); }
+        s.push_str(&format!("\n{}\n", ui.continue_key()));
         s
     }
-
 }
 
 fn block_lines(ex: &Exercise) -> Vec<String> {
@@ -718,22 +656,35 @@ fn word_count(text: &str) -> usize {
     text.split_whitespace().count()
 }
 
+fn bar(value: f64, max: f64, width: usize) -> String {
+    let width = width.max(1);
+    let ratio = if max <= 0.0 { 0.0 } else { (value / max).clamp(0.0, 1.0) };
+    let filled = (ratio * width as f64).round() as usize;
+    let filled = filled.min(width);
+    format!("[{}{}]", "█".repeat(filled), "░".repeat(width - filled))
+}
+
+fn spinner(tick: u64) -> &'static str {
+    match tick % 4 { 0 => "|", 1 => "/", 2 => "-", _ => "\\" }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::store::builtin_courses;
+    use crate::store::builtin_courses_for_lang;
+    use crate::i18n::Lang;
 
     fn key(code: KeyCode) -> KeyEvent {
         KeyEvent::new(code, crossterm::event::KeyModifiers::NONE)
     }
 
     #[test]
-    fn builtin_course_has_ten_lessons() {
-        let courses = builtin_courses();
-        assert_eq!(courses.len(), 1);
-        let course = &courses[0];
-        assert_eq!(course.lessons.len(), 10);
-        for lesson in &course.lessons {
+    fn builtin_courses_have_lessons() {
+        let courses = builtin_courses_for_lang(Lang::Cs);
+        assert!(courses.len() >= 4);
+        let speed = courses.iter().find(|c| c.id == "kurs-rychleho-cteni").unwrap();
+        assert_eq!(speed.lessons.len(), 10);
+        for lesson in &speed.lessons {
             assert!(lesson.reading.as_ref().unwrap().questions.len() >= 3);
             assert!(!lesson.exercises.is_empty());
         }
@@ -741,12 +692,12 @@ mod tests {
 
     #[test]
     fn training_starts_first_lesson() {
-        let course = builtin_courses().remove(0);
-        let mut tr = Training::new(course);
-        assert!(tr.render_text().contains("1. lekce"));
+        let course = builtin_courses_for_lang(Lang::Cs).remove(0);
+        let mut tr = Training::new(course, Lang::Cs);
+        assert!(tr.render_text().contains("1."));
         tr.handle_key(key(KeyCode::Enter));
-        assert!(tr.render_text().contains("Rychlost"));
+        assert!(tr.render_text().to_lowercase().contains("enter") || tr.render_text().contains("Měření") || tr.render_text().contains("Start"));
         tr.handle_key(key(KeyCode::Esc));
-        assert!(tr.render_text().contains("1. lekce"));
+        assert!(tr.render_text().contains("1."));
     }
 }

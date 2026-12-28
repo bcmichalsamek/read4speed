@@ -14,14 +14,14 @@ git branch -m main
 ## Structure
 - Standard GitHub layout: `.github/workflows/` for CI
 - Root-level `AGENTS.md`, `README.md`, `Cargo.toml`, `Cargo.lock`
-- Rust source in `src/` (`main.rs`, `model.rs`, data module, `training.rs`), built-in course in `builtin/`, build helper `scripts/build.sh`
+- Rust source in `src/` (`main.rs`, `model.rs`, data module, `training.rs`, `i18n.rs`), built-in courses in `builtin/*.cs.json|en.json|pl.json|sk.json`, build helper `scripts/build.sh`
 - `.github/workflows/ci.yml` (build/test), `.github/workflows/release.yml` (win64, linux-amd64, rpi64)
 - Thematic Czech docs in `docs/`: `Rychlocteni.md`, `Vyuka.md`, `Aplikace.md`, `CzJazyk.md`, `howitlooked.md`
 - Before writing Czech text, load `docs/CzJazyk.md` as the language database; `/goal` runs the language audit until zero violations.
 
 ## Rust app commands
 - `cargo build` — build the binary
-- `read4speed` (no args, terminal stdin) — TUI: course list, detail, run, install input
+- `read4speed` (no args, terminal stdin) — TUI: course list, detail, training, install, lang/theme switch
 - `cargo run -- list` — list installed courses
 - `cargo run -- install <source>` — install from GitHub (`owner/repo`), URL, archive or local path; parse its `courses.json`, merge (dedup by `id`)
 - `cargo run -- update [id-or-number]` — refresh installed courses from their stored source
@@ -30,7 +30,7 @@ git branch -m main
 
 ## Course data
 - Stored at `~/.read4speed/courses.json` (default JSON format)
-- Each course: `{ id, title, description, language, github, installed, path, lessons }`; progress is stored in `~/.read4speed/progress.json`
+- Each course: `{ id, title, description, language, github, installed, path, lessons }`; progress in `~/.read4speed/progress.json`, config in `~/.read4speed/config.json`
 
 ## AI development context
 - opencode 2 (almost vanilla), free opencode/openrouter models; avoiding well-known dominant models, currently not DeepSeek as default.

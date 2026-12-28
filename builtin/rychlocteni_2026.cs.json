@@ -1,0 +1,123 @@
+[
+  {
+    "id": "rychlocteni-2026-soutez",
+    "title": "Rychločtení 2026 — soutěžní trénink",
+    "description": "Krátký soutěžní kurz pro porovnání výkonu: 6 testů různé povahy, časovaný odhad, porozumění i přesnost. Vhodné pro ty, kdo se chtějí poměřit.",
+    "language": "cs",
+    "github": null,
+    "installed": true,
+    "path": "builtin",
+    "lessons": [
+      {
+        "id": "soutez-1-sprint",
+        "title": "Test 1 — Sprint (krátký text)",
+        "summary": "Krátký text na čas. Cíl: rychlost bez ztráty smyslu.",
+        "reading": {
+          "text": "Na městské knihovně visel lístek: dnes zavřeno kvůli výměně osvětlení. Přesto se před dveřmi zastavilo několik lidí. Jeden z nich přišel vrátit román, který už měl týden po termínu. Druhý si chtěl jen v klidu přečíst noviny. Třetí čekal na kamaráda a vůbec netušil, že se dovnitř nedostane. Knihovnice vyšla ven, vysvětlila situaci a poradila, kam mohou lidé zajít. Za pět minut bylo jasno a malá fronta se rozplynula. Nejrychlejší informace bývá ta, která je stručná a přesná.",
+          "questions": [
+            {"prompt":"Proč byla knihovna zavřená?","options":["Kvůli výměně osvětlení","Kvůli inventuře","Kvůli svátku","Kvůli poruše vody"],"answer":0,"explanation":"Lístek uváděl výměnu osvětlení."},
+            {"prompt":"Co chtěl vrátit první člověk?","options":["Noviny","Román","Časopis","Kartu"],"answer":1,"explanation":"Přišel vrátit román po termínu."},
+            {"prompt":"Kolik lidí se podle textu zastavilo před dveřmi?","options":["Několik","Dva","Sto","Nikdo"],"answer":0,"explanation":"Text uvádí několik lidí."},
+            {"prompt":"Co udělala knihovnice?","options":["Odešla bez vysvětlení","Vysvětlila situaci a poradila","Zavolala policii","Otevřela okno"],"answer":1,"explanation":"Vyšla ven, vysvětlila situaci a poradila."}
+          ]
+        },
+        "exercises": [
+          {"title":"Počet slov v řádku","instructions":"Spočítejte, kolik slov má tento řádek (číslo napište).","body":"Rychlé čtení potřebuje klid a jasný cíl.","kind":"count","answer":"7","explanation":"Řádek má 7 slov."},
+          {"title":"Sprint bloky","instructions":"Sledujte bloky. Nevracejte se.","body":"stručná zpráva\njasný cíl\npřesná odpověď\nklidná hlava","kind":"blocks"}
+        ]
+      },
+      {
+        "id": "soutez-2-detail",
+        "title": "Test 2 — Lov detailů",
+        "summary": "Delší text s čísly a jmény. Cíl: přesnost.",
+        "reading": {
+          "text": "V sobotu 14. března se konal městský orientační závod. Start byl na náměstí v 9:30, první závodníci dorazili do cíle krátce po desáté. Trasa měřila 4,2 kilometru a měla osm kontrol. Přihlásilo se 126 lidí, ale na start se postavilo jen 118. Nejmladšímu účastníkovi bylo 12 let, nejstaršímu 71. Počasí bylo chladné, kolem šesti stupňů, a foukal slabý vítr. Organizátoři připravili čaj, vodu a jednoduché občerstvení. Výsledky byly vyvěšeny ve 12:15 na nástěnce u školy. Nikdo se nezranil a závod skončil bez stížností.",
+          "questions": [
+            {"prompt":"Kdy byl start závodu?","options":["V 9:30","V 10:00","V 8:15","V 12:15"],"answer":0,"explanation":"Start byl v 9:30."},
+            {"prompt":"Kolik kontrol měla trasa?","options":["6","8","10","12"],"answer":1,"explanation":"Trasa měla osm kontrol."},
+            {"prompt":"Kolik lidí se postavilo na start?","options":["126","118","71","112"],"answer":1,"explanation":"Přihlásilo se 126, na start přišlo 118."},
+            {"prompt":"Jak dlouhá byla trasa?","options":["2,4 km","4,2 km","8 km","12 km"],"answer":1,"explanation":"Trasa měřila 4,2 kilometru."},
+            {"prompt":"Kde byly vyvěšeny výsledky?","options":["Na náměstí","U školy","V knihovně","Na radnici"],"answer":1,"explanation":"Výsledky byly na nástěnce u školy."}
+          ]
+        },
+        "exercises": [
+          {"title":"Najdi číslo","instructions":"Spočítejte, kolik čísel v řadě je větších než 20.","body":"7 21 19 30 5 44 18 25 2 60","kind":"count","answer":"5","explanation":"Větší než 20 jsou 21, 30, 44, 25 a 60."},
+          {"title":"Volba detailu","instructions":"Vyberte správnou odpověď.","body":"","kind":"choice","options":["Při detailním čtení pomáhá vracet se k číslům v textu","Čísla je lepší hádat","Jména nejsou důležitá","Detailní čtení znamená číst bez pozornosti"],"correct":0,"explanation":"U detailů rozhoduje přesnost."}
+        ]
+      },
+      {
+        "id": "soutez-3-scan",
+        "title": "Test 3 — Skenování",
+        "summary": "Rychlé hledání vzoru v řadách. Cíl: pohyb očí a odolnost proti chybě.",
+        "reading": {
+          "text": "Při skenování nehledáte význam každého slova. Hledáte tvar, číslo nebo znak, který odpovídá zadání. Oči se při tom pohybují rychle po řádcích a mozek filtruje šum. Je to podobné jako při hledání jména v seznamu nebo ceny na účtence. Chyba vzniká ve chvíli, kdy se čtenář unaví a začne „vidět“ to, co očekává. Pomáhá krátký rytmus, jasné zadání a kontrola na konci. Soutěžní skenování není o pocitu rychlosti, ale o počtu správných nálezů za čas.",
+          "questions": [
+            {"prompt":"Co je při skenování cílem?","options":["Pochopit každé slovo","Najít hledaný tvar nebo znak","Zapamatovat celý text","Číst nahlas"],"answer":1,"explanation":"Skenování hledá konkrétní vzor."},
+            {"prompt":"Kdy vzniká chyba podle textu?","options":["Když je zadání jasné","Když se čtenář unaví a vidí očekávání","Když je text krátký","Když je světlo"],"answer":1,"explanation":"Únava vede k očekávání místo vnímání."},
+            {"prompt":"Co rozhoduje v soutěžním skenování?","options":["Pocit rychlosti","Počet správných nálezů","Délka textu","Barva papíru"],"answer":1,"explanation":"Rozhoduje počet správných nálezů."}
+          ]
+        },
+        "exercises": [
+          {"title":"Písmeno A","instructions":"Spočítejte všechna velká písmena A v řadě.","body":"A K L A M N A P Q R A T A U V A","kind":"count","answer":"6","explanation":"A je na 6 místech."},
+          {"title":"Sudá čísla","instructions":"Spočítejte, kolik sudých čísel je v řadě.","body":"11 24 35 42 57 68 73 80 91 102","kind":"count","answer":"5","explanation":"Sudá jsou 24, 42, 68, 80 a 102."},
+          {"title":"Skenovací bloky","instructions":"Sledujte bloky a hledejte v mysli tvar čísel.","body":"A-24-K\nM-35-P\nR-42-T\nU-68-V\nX-80-Z","kind":"blocks"}
+        ]
+      },
+      {
+        "id": "soutez-4-pamet",
+        "title": "Test 4 — Paměť po přečtení",
+        "summary": "Čtení s důrazem na zapamatování. Cíl: vybavit klíčové údaje.",
+        "reading": {
+          "text": "Expedice vyrazila ve čtvrtek ráno. V batohu měla tři mapy, dvě čelovky a jednu lékárničku. První zastávka byla u mostu, druhá u rozhledny. Vedoucí skupiny se jmenoval Martin a zapisoval čas. Skupina ušla dopoledne sedm kilometrů, odpoledne už jen čtyři. Na noc se ubytovala ve srubu, kde bylo osm lůžek. Ráno pršelo, ale plán se neměnil: návrat měl být v neděli před polednem.",
+          "questions": [
+            {"prompt":"Kolik map měla expedice?","options":["Jednu","Dvě","Tři","Čtyři"],"answer":2,"explanation":"Text uvádí tři mapy."},
+            {"prompt":"Jak se jmenoval vedoucí skupiny?","options":["Petr","Martin","Karel","Jan"],"answer":1,"explanation":"Vedoucí se jmenoval Martin."},
+            {"prompt":"Kolik kilometrů skupina ušla dopoledne?","options":["4","7","8","10"],"answer":1,"explanation":"Dopoledne ušla sedm kilometrů."},
+            {"prompt":"Kdy měl být návrat?","options":["V sobotu večer","V neděli před polednem","V pondělí ráno","V pátek"],"answer":1,"explanation":"Návrat měl být v neděli před polednem."},
+            {"prompt":"Kolik lůžek bylo ve srubu?","options":["6","7","8","9"],"answer":2,"explanation":"Ve srubu bylo osm lůžek."}
+          ]
+        },
+        "exercises": [
+          {"title":"Zapamatuj si řadu","instructions":"Přečtěte řadu, zakryjte ji očima a napište, kolik čísel obsahuje.","body":"14 9 27 3 18 6 31","kind":"count","answer":"7","explanation":"Řada obsahuje 7 čísel."},
+          {"title":"Paměťový blok","instructions":"Sledujte bloky. Po skončení si zkuste vybavit poslední.","body":"most\nrozhledna\nsrub\nneděle","kind":"blocks"}
+        ]
+      },
+      {
+        "id": "soutez-5-tlak",
+        "title": "Test 5 — Porozumění pod tlakem",
+        "summary": "Delší text a otázky na hlavní myšlenku i detail. Cíl: klid pod časem.",
+        "reading": {
+          "text": "Malá firma řešila, proč jí ubývají zákazníci. Majitel si myslel, že problém je v ceně. Když ale prošel e-maily a poznámky z pokladny, zjistil něco jiného. Lidé si stěžovali na pomalé odpovědi a nejasné dodací lhůty. Cena byla až třetí na seznamu. Firma proto nastavila jednoduché pravidlo: na zprávu odpovědět do jednoho dne a u objednávky hned napsat, kdy bude hotová. Za měsíc se počet stížností snížil a zákazníci se začali vracet. Nezměnila se nabídka, změnila se jistota, kterou firma dávala.",
+          "questions": [
+            {"prompt":"Co si majitel původně myslel?","options":["Že problém je v ceně","Že problém je v barvě loga","Že je málo pracovníků","Že je potřeba větší sklad"],"answer":0,"explanation":"Myslel si, že problém je v ceně."},
+            {"prompt":"Co bylo podle zpráv hlavním problémem?","options":["Vysoká cena","Pomalé odpovědi a nejasné lhůty","Malý výběr","Dlouhé otevírací doby"],"answer":1,"explanation":"Zákazníci si stěžovali na pomalé odpovědi a nejasné lhůty."},
+            {"prompt":"Jaké pravidlo firma nastavila?","options":["Neodpovídat na e-maily","Odpovědět do jednoho dne a uvést lhůtu","Zvýšit cenu","Zrušit objednávky"],"answer":1,"explanation":"Odpověď do dne a jasná lhůta."},
+            {"prompt":"Co se změnilo podle závěru?","options":["Nabídka","Jistota pro zákazníky","Počet produktů","Adresa firmy"],"answer":1,"explanation":"Změnila se jistota, kterou firma dávala."}
+          ]
+        },
+        "exercises": [
+          {"title":"Počítání písmen E","instructions":"Spočítejte, kolikrát se v textu objeví velké písmeno E.","body":"E M A I L E D E N E S E T","kind":"count","answer":"5","explanation":"E se objevuje 5krát."},
+          {"title":"Výběr strategie","instructions":"Vyberte nejlepší soutěžní strategii.","body":"","kind":"choice","options":["Číst pořád stejně bez ohledu na zadání","Podle zadání volit rychlost a kontrolu","Hádat odpovědi bez čtení","Přeskočit všechny otázky"],"correct":1,"explanation":"Soutěž vyžaduje volbu tempa podle zadání."}
+        ]
+      },
+      {
+        "id": "soutez-6-finale",
+        "title": "Test 6 — Finále (mix)",
+        "summary": "Závěrečný mix: rychlost, detail, rozhodnutí. Porovnejte si celkový výkon.",
+        "reading": {
+          "text": "Finálový test neměří jen rychlost. Měří i to, zda umíte zvolit správný postup. Někdy je lepší číst plynule, jindy se zastavit u čísla nebo jména. Soutěžní čtenář si hlídá čas, ale nenechá se jím zpanikařit. Když si není jistý, vrátí se jen k místu, kde je odpověď. Po šesti testech už máte dost údajů: časy, skóre a typ chyb. Z toho poznáte, jestli vám unikají detaily, nebo zda zpomalujete zbytečně. Dobrá zpráva je, že obojí se dá trénovat.",
+          "questions": [
+            {"prompt":"Co finálový test měří kromě rychlosti?","options":["Jen barvu očí","Volbu správného postupu","Počet stran v knize","Výšku písma"],"answer":1,"explanation":"Měří i volbu správného postupu."},
+            {"prompt":"Co dělá soutěžní čtenář, když si není jistý?","options":["Panikaří","Vrátí se k místu s odpovědí","Skončí","Hádat bez čtení"],"answer":1,"explanation":"Vrátí se jen k místu, kde je odpověď."},
+            {"prompt":"Co po šesti testech máte?","options":["Jen pocit","Časy, skóre a typ chyb","Pouze počet stran","Nic"],"answer":1,"explanation":"Text uvádí časy, skóre a typ chyb."}
+          ]
+        },
+        "exercises": [
+          {"title":"Finální počet","instructions":"Spočítejte, kolik čísel v řadě je menších než 10.","body":"3 12 8 15 1 20 9 4 11 7","kind":"count","answer":"6","explanation":"Menší než 10 jsou 3, 8, 1, 9, 4 a 7."},
+          {"title":"Finální volba","instructions":"Vyberte nejlepší závěr.","body":"","kind":"choice","options":["Výsledek je náhoda a trénink nepomůže","Z chyb lze poznat, co trénovat dál","Rychlost je jediná hodnota","Detail nikdy není důležitý"],"correct":1,"explanation":"Typ chyb ukazuje další trénink."},
+          {"title":"Finální bloky","instructions":"Poslední soustředění: sledujte bloky.","body":"čas\npřesnost\nklid\npostup\nskóre\nzlepšení","kind":"blocks"}
+        ]
+      }
+    ]
+  }
+]

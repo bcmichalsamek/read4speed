@@ -1,0 +1,94 @@
+[
+  {
+    "id": "star-trek-vedomosti",
+    "title": "Star Trek — test znalostí",
+    "description": "Krátký kvízový kurz ze světa Star Trek: lodě, postavy, pojmy a události. 6 lekcí, otázky s vysvětlením.",
+    "language": "cs",
+    "github": null,
+    "installed": true,
+    "path": "builtin",
+    "lessons": [
+      {
+        "id": "st-1-tos",
+        "title": "1. Původní série",
+        "summary": "Základní fakta o původní sérii Star Trek.",
+        "reading": {"text":"Původní seriál Star Trek (The Original Series) se začal vysílat v roce 1966. Příběhy sledují posádku hvězdné lodi USS Enterprise pod velením kapitána Jamese T. Kirka. Prvním důstojníkem je poloviční Vulcan Spock, lodním lékařem Leonard McCoy. Seriál vytvořil Gene Roddenberry. Přestože měl původně jen tři řady, stal se základem celé rozsáhlé série příběhů.","questions":[
+          {"prompt":"Kdy se začal vysílat původní Star Trek?","options":["1966","1976","1986","1956"],"answer":0,"explanation":"Původní seriál měl premiéru v roce 1966."},
+          {"prompt":"Kdo velí USS Enterprise v původní sérii?","options":["Jean-Luc Picard","James T. Kirk","Benjamin Sisko","Kathryn Janeway"],"answer":1,"explanation":"Velitelem je kapitán James T. Kirk."},
+          {"prompt":"Kdo vytvořil Star Trek?","options":["George Lucas","Gene Roddenberry","Isaac Asimov","Steven Spielberg"],"answer":1,"explanation":"Tvůrcem je Gene Roddenberry."}
+        ]},
+        "exercises":[
+          {"title":"Číslo lodi","instructions":"Vyberte správné označení Enterprise z původní série.","body":"","kind":"choice","options":["NCC-1701","NX-01","NCC-74656","NCC-1701-D"],"correct":0,"explanation":"Původní Enterprise má označení NCC-1701."},
+          {"title":"Posádka","instructions":"Přečtěte jména nahlas v duchu jako bloky a Enter.","body":"Kirk\nSpock\nMcCoy\nUhura\nSulu\nChekov","kind":"practice"}
+        ]
+      },
+      {
+        "id": "st-2-tng",
+        "title": "2. Nová generace",
+        "summary": "Posádka Enterprise-D a éra Picarda.",
+        "reading": {"text":"Star Trek: The Next Generation se odehrává přibližně sto let po původní sérii. Kapitán Jean-Luc Picard velí lodi USS Enterprise-D. Mezi známé postavy patří android Data, poradkyně Deanna Troi, šéf strojovny Geordi La Forge a první důstojník William Riker. Klingon Worf slouží jako důstojník bezpečnosti. Seriál rozšířil svět Star Treku o nové civilizace i morální dilemata.","questions":[
+          {"prompt":"Jak se jmenuje kapitán Enterprise-D?","options":["James Kirk","Jean-Luc Picard","Christopher Pike","Jonathan Archer"],"answer":1,"explanation":"Kapitánem je Jean-Luc Picard."},
+          {"prompt":"Kdo je android v posádce?","options":["Spock","Data","Worf","Odo"],"answer":1,"explanation":"Android se jmenuje Data."},
+          {"prompt":"Jakou roli má Worf na Enterprise-D?","options":["Lékař","Pilot","Důstojník bezpečnosti","Kuchař"],"answer":2,"explanation":"Worf je důstojník bezpečnosti."}
+        ]},
+        "exercises":[
+          {"title":"Počet postav","instructions":"Spočítejte, kolik jmen je v seznamu.","body":"Picard\nRiker\nData\nTroi\nLa Forge\nWorf\nCrusher","kind":"count","answer":"7","explanation":"V seznamu je 7 jmen."}
+        ]
+      },
+      {
+        "id": "st-3-pojmy",
+        "title": "3. Pojmy a technologie",
+        "summary": "Transportér, warp, traktorový paprsek a další pojmy.",
+        "reading": {"text":"Ve světě Star Treku se lodě pohybují warp pohonem, který umožňuje cestování rychleji než světlo. Transportér přenáší osoby nebo předměty jako energii na jiné místo. Traktorový paprsek dokáže zachytit objekt v prostoru. Tricordér je příruční přístroj pro měření a analýzu. Replikátor vytváří jídlo a předměty podle vzoru. Tyto pojmy se staly typickým znakem celé série.","questions":[
+          {"prompt":"K čemu slouží transportér?","options":["K vaření","K přenosu osob nebo předmětů","K opravě lodi","K řízení času"],"answer":1,"explanation":"Transportér přenáší osoby nebo předměty."},
+          {"prompt":"Co umožňuje warp pohon?","options":["Ponoření pod vodu","Cestování rychleji než světlo","Neviditelnost","Čtení myšlenek"],"answer":1,"explanation":"Warp umožňuje cestování rychleji než světlo."},
+          {"prompt":"Co je tricordér?","options":["Zbraň","Příruční měřicí a analytický přístroj","Hudební nástroj","Typ lodě"],"answer":1,"explanation":"Tricordér slouží k měření a analýze."}
+        ]},
+        "exercises":[
+          {"title":"Technologie","instructions":"Vyberte zařízení, které vytváří jídlo.","body":"","kind":"choice","options":["Replikátor","Phaser","Transportér","Deflektor"],"correct":0,"explanation":"Replikátor vytváří jídlo a předměty."},
+          {"title":"Pojmy","instructions":"Sledujte bloky.","body":"warp\ntransportér\ntricordér\nreplikátor","kind":"blocks"}
+        ]
+      },
+      {
+        "id": "st-4-rasy",
+        "title": "4. Rasy a svět",
+        "summary": "Vulcani, Klingoni, Ferengové a Federace.",
+        "reading": {"text":"Spojená federace planet je společenství mnoha světů. Vulcani jsou známí důrazem na logiku a sebeovládání. Klingoni mají válečnickou kulturu a kladou důraz na čest. Ferengové jsou obchodníci, kteří se řídí pravidly zisku. Borg je kolektivní společenství, které asimiluje jiné druhy. Různé kultury vytvářejí konflikty i spojenectví, která posouvají příběhy dál.","questions":[
+          {"prompt":"Čím jsou známí Vulcani?","options":["Obchodem","Logikou a sebeovládáním","Námořnictvím","Zpěvem"],"answer":1,"explanation":"Vulcani kladou důraz na logiku a sebeovládání."},
+          {"prompt":"Co je typické pro Ferengy?","options":["Obchod a zisk","Pěstování obilí","Tichá meditace","Stavba pyramid"],"answer":0,"explanation":"Ferengové jsou známí obchodem a pravidly zisku."},
+          {"prompt":"Co dělá Borg?","options":["Pěstuje květiny","Asimiluje jiné druhy","Píše kroniky","Staví mosty"],"answer":1,"explanation":"Borg asimiluje jiné druhy do kolektivu."}
+        ]},
+        "exercises":[
+          {"title":"Kdo je kdo","instructions":"Vyberte rasu známou válečnickou ctí.","body":"","kind":"choice","options":["Vulcani","Klingoni","Ferengové","Betazoidi"],"correct":1,"explanation":"Klingoni jsou spojeni s válečnickou kulturou a ctí."}
+        ]
+      },
+      {
+        "id": "st-5-dalsi-serie",
+        "title": "5. Další série",
+        "summary": "DS9, Voyager, Enterprise a novější éra.",
+        "reading": {"text":"Po Nové generaci přišly další seriály. Deep Space Nine se odehrává na stanici u červí díry. Voyager sleduje loď, která se ocitla daleko od domova v kvadrantu Delta. Enterprise se vrací k počátkům lidského mezihvězdného létání. Novější série navázaly na známé postavy i témata a přidaly nové kapitány a posádky. Společným motivem zůstává průzkum, spolupráce a otázky, jak se chovat v neznámých situacích.","questions":[
+          {"prompt":"Kde se odehrává Deep Space Nine?","options":["Na Zemi","Na stanici u červí díry","Na Marsu","V podmořské základně"],"answer":1,"explanation":"DS9 se odehrává na stanici u červí díry."},
+          {"prompt":"Co je základní situace seriálu Voyager?","options":["Loď je daleko od domova","Loď se nikdy nepohne","Posádka žije na Zemi","Děj je ve středověku"],"answer":0,"explanation":"Voyager je daleko od domova v kvadrantu Delta."},
+          {"prompt":"K čemu se vrací seriál Enterprise?","options":["K budoucnosti galaxie","K počátkům lidského mezihvězdného létání","K životu pod mořem","K době dinosaurů"],"answer":1,"explanation":"Enterprise se vrací k počátkům lidského mezihvězdného létání."}
+        ]},
+        "exercises":[
+          {"title":"Počet sérií","instructions":"Spočítejte, kolik názvů seriálů je v seznamu.","body":"TOS\nTNG\nDS9\nVoyager\nEnterprise","kind":"count","answer":"5","explanation":"Seznam obsahuje 5 názvů."}
+        ]
+      },
+      {
+        "id": "st-6-finale",
+        "title": "6. Finále znalostí",
+        "summary": "Mix otázek napříč celým světem Star Trek.",
+        "reading": {"text":"Star Trek spojuje dobrodružství s otázkami odpovědnosti. Posádky řeší střety kultur, technické havárie i osobní dilemata. Důležitou rolí hraje kapitán, ale stejně tak tým: lékař, vědec, pilot i inženýr. Díky tomu může jeden příběh mluvit o přátelství, jiný o válce a další o vědě. Právě tato kombinace udělala ze Star Treku dlouhodobě rozpoznatelný svět.","questions":[
+          {"prompt":"Co je podle textu společným rysem Star Treku?","options":["Jen závody aut","Dobrodružství a otázky odpovědnosti","Pouze vaření","Jen sportovní výsledky"],"answer":1,"explanation":"Text spojuje dobrodružství s otázkami odpovědnosti."},
+          {"prompt":"Kdo kromě kapitána hraje důležitou roli?","options":["Jen kapitán","Celý tým","Pouze počítač","Nikdo"],"answer":1,"explanation":"Text zdůrazňuje roli týmu."},
+          {"prompt":"Jaký je cíl tohoto kvízu?","options":["Ověřit základní znalosti světa Star Trek","Naučit se plavat","Opravit motor","Spočítat daně"],"answer":0,"explanation":"Jde o krátký kvíz znalostí Star Treku."}
+        ]},
+        "exercises":[
+          {"title":"Finální volba","instructions":"Vyberte loď kapitána Kirka.","body":"","kind":"choice","options":["USS Enterprise NCC-1701","USS Voyager","USS Defiant","USS Discovery"],"correct":0,"explanation":"Kirk velí Enterprise NCC-1701."},
+          {"title":"Finální bloky","instructions":"Sledujte bloky.","body":"Enterprise\nwarp\nFederace\nposádka\nprůzkum","kind":"blocks"}
+        ]
+      }
+    ]
+  }
+]

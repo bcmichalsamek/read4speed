@@ -22,8 +22,8 @@ funkční CLI, terminální TUI a vestavěný kurz.
 - `read4speed run <id-or-number>` — spustí kurz podle ID nebo čísla.
   V terminálu spustí interaktivní trénink, jinak vypíše přehled.
 - `read4speed` / `help` — zobrazí pomoc.
-- `--retro` — start režimu s původním vzhledem; v TUI se mění klávesou
-  F2.
+- `--lang cs|en|pl|sk` — jazyk rozhraní.
+- `--theme default|retro|contrast` — vzhled/barevný režim (v TUI `t` nebo `F2`).
 
 ## Funkce TUI (implementované)
 

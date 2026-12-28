@@ -1,0 +1,947 @@
+[
+  {
+    "id": "kurs-rychleho-cteni",
+    "title": "Kurs szybkiego czytania",
+    "description": "Dziesięć lekcji według struktury oryginalnego kursu telewizyjnego: czytanie na czas, pytania sprawdzające zrozumienie i ćwiczenia dla oczu oraz pamięci.",
+    "language": "pl",
+    "github": null,
+    "installed": true,
+    "path": "builtin",
+    "lessons": [
+      {
+        "id": "lekce-1",
+        "title": "1. Lekcja — Pierwszy pomiar",
+        "summary": "Poznaj swoją szybkość czytania i rozumienie.",
+        "reading": {
+          "text": "Every morning at half past six people gather at the station on their way to work. Someone reads the newspaper, another checks the timetable. Most of them read slowly, word by word, and still remember little after finishing a paragraph. It is not because they lack intelligence. They lack the habit of seeing text as a whole.\n\nReading speed is measured in words per minute. If a text contains two hundred and fifty words and you read it in one minute, you read at two hundred and fifty words per minute. The number alone means nothing. What matters is how much of the text you actually understand. A reader who flies through a page in ten seconds and cannot answer a simple question is not reading fast. They are only turning pages.\n\nGood training starts in a calm environment with one continuous text. First measure the time, then answer questions without looking back at the text. Only comparing both values shows where you stand. The goal is not to break records, but to gradually increase speed while keeping comprehension at least around seventy percent.",
+          "questions": [
+            {
+              "prompt": "When do people gather at the station according to the text?",
+              "options": [
+                "At half past six in the morning",
+                "At seven in the evening",
+                "At noon",
+                "At half past eight in the morning"
+              ],
+              "answer": 0,
+              "explanation": "The text states half past six in the morning."
+            },
+            {
+              "prompt": "How is reading speed measured?",
+              "options": [
+                "Pages per hour",
+                "Words per minute",
+                "Paragraphs",
+                "Letters per second"
+              ],
+              "answer": 1,
+              "explanation": "Reading speed is given in words per minute."
+            },
+            {
+              "prompt": "What matters more than the speed number itself?",
+              "options": [
+                "Paper color",
+                "Number of chapters",
+                "Understanding the text",
+                "Sentence length"
+              ],
+              "answer": 2,
+              "explanation": "What matters is how much of the text the reader understands."
+            },
+            {
+              "prompt": "What is a reader doing when they fly through a page and cannot answer?",
+              "options": [
+                "Reading very fast",
+                "Only turning pages",
+                "Memorizing",
+                "Taking notes"
+              ],
+              "answer": 1,
+              "explanation": "The text says they are only turning pages."
+            },
+            {
+              "prompt": "What comprehension level is the goal at the end of the text?",
+              "options": [
+                "At least around seventy percent",
+                "Exactly fifty percent",
+                "Always one hundred percent",
+                "At least twenty percent"
+              ],
+              "answer": 0,
+              "explanation": "The text mentions at least around seventy percent."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Even numbers",
+            "instructions": "Count how many even numbers are in the row. Type the number.",
+            "body": "12 7 24 31 48 53 60 71 84 95 18 27 36 45 112 99",
+            "kind": "count",
+            "answer": "8",
+            "explanation": "Even numbers are 12, 24, 48, 60, 84, 18, 36 and 112."
+          },
+          {
+            "title": "Word blocks",
+            "instructions": "Read each pair as one whole. Then press Enter.",
+            "body": "at the station\nmorning train\nquiet street\nold book\nclear morning\nlast stop",
+            "kind": "practice"
+          },
+          {
+            "title": "Word blocks in rhythm",
+            "instructions": "Words will alternate in a steady rhythm. Follow them without moving your head, then press Enter.",
+            "body": "speed\ncomprehension\ntiming\nconcentration\nattention\nhabit",
+            "kind": "blocks"
+          }
+        ]
+      },
+      {
+        "id": "lekce-2",
+        "title": "2. Lekcja — Oczy i ich ruch",
+        "summary": "Jak poruszają się oczy, fiksacja i pole widzenia.",
+        "reading": {
+          "text": "When reading, eyes do not move smoothly. They jump in short steps and pause briefly between jumps. These pauses are called fixations. During one fixation the eye captures several characters around the target point. The wider this field of view, the more words a reader can perceive at once.\n\nA beginner makes short jumps and many fixations on each line. An experienced reader skips a larger part of the line and stops only a few times. They also return less to text already read. Returning, called regression, takes time and often comes from uncertainty, not real need.\n\nThe field of view can be trained. It helps to read text split into columns, follow numbers in a table, or quickly recognize word pairs. During practice keep your head still and move your eyes only as much as needed. You do not need to read every letter separately. The brain can complete a word from shape and context if you give it a chance.\n\nLight and distance also matter. Text should not be too close or too far. Eyes should be able to scan the whole line without turning the head.",
+          "questions": [
+            {
+              "prompt": "What is a short eye pause during reading called?",
+              "options": [
+                "Regression",
+                "Fixation",
+                "Column",
+                "Accommodation"
+              ],
+              "answer": 1,
+              "explanation": "A short pause of the eye is a fixation."
+            },
+            {
+              "prompt": "What does regression mean in reading?",
+              "options": [
+                "Speeding up",
+                "Returning to text already read",
+                "Reading aloud",
+                "Head movement"
+              ],
+              "answer": 1,
+              "explanation": "Regression is returning to already read text."
+            },
+            {
+              "prompt": "What can an experienced reader do during one fixation?",
+              "options": [
+                "Capture more words at once",
+                "Read a whole book",
+                "Only one letter always",
+                "Nothing"
+              ],
+              "answer": 0,
+              "explanation": "A wider field of view allows perceiving more words at once."
+            },
+            {
+              "prompt": "Which exercise helps train the field of view?",
+              "options": [
+                "Writing dictation",
+                "Following numbers in a table",
+                "Listening to music",
+                "Drawing a map"
+              ],
+              "answer": 1,
+              "explanation": "The text mentions following numbers in a table."
+            },
+            {
+              "prompt": "What is recommended about text position?",
+              "options": [
+                "Hold text very close",
+                "Read only in darkness",
+                "Choose suitable distance and light",
+                "Turn head at every word"
+              ],
+              "answer": 2,
+              "explanation": "Text should be at suitable distance and well lit."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Letter R",
+            "instructions": "Count how many times capital R appears in the row.",
+            "body": "DFGB RWQK TRX RTE KPR WQ R",
+            "kind": "count",
+            "answer": "5",
+            "explanation": "R appears in RWQK, TRX, RTE, KPR and at the end."
+          },
+          {
+            "title": "Letter clusters",
+            "instructions": "Read each cluster in one glance and continue. Then press Enter.",
+            "body": "dfgb\nrwqk\nxwqz\nkptv\nmnbvc\nztrhk",
+            "kind": "practice"
+          },
+          {
+            "title": "Quick choice",
+            "instructions": "Choose the goal of a wider field of view.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Perceive more words during one fixation",
+              "Read each letter separately",
+              "Return after every sentence",
+              "Move head along the line"
+            ],
+            "correct": 0,
+            "explanation": "A wider field of view allows capturing more words during one fixation."
+          }
+        ]
+      },
+      {
+        "id": "lekce-3",
+        "title": "3. Lekcja — Cichy głos w głowie",
+        "summary": "Mowa wewnętrzna, regresja i koncentracja.",
+        "reading": {
+          "text": "Many people hear a quiet voice when reading that pronounces words. It is called inner speech. In slow reading it helps because the reader connects words with sound. When trying to read fast, it becomes a brake. The eye can capture a word before the inner voice can say it.\n\nThere are several ways to reduce inner speech. Following text with a finger or pointer helps set rhythm. Counting silently or lightly tapping a rhythm can also occupy speech muscles. The goal is not to stop understanding text, but to prevent every word from needing to be spoken first.\n\nAnother bad habit is regression. The reader goes back a word or sentence because they are unsure. Sometimes going back is useful, for example with difficult technical text. Often it is only habit and wastes time. Try placing a finger where you are and consciously do not return until the end of a paragraph.\n\nConcentration is also affected by fatigue. A short break after twenty minutes is often more useful than another hour of reading with foggy attention. When thoughts wander, return to the last sentence and continue without blame.",
+          "questions": [
+            {
+              "prompt": "Why is inner speech a brake in fast reading?",
+              "options": [
+                "The eye captures a word before the voice can say it",
+                "It causes headache",
+                "It prevents turning pages",
+                "Text becomes unreadable"
+              ],
+              "answer": 0,
+              "explanation": "Speaking words is slower than visual perception."
+            },
+            {
+              "prompt": "Which aid sets reading rhythm according to the text?",
+              "options": [
+                "Background music",
+                "Following text with a finger or pointer",
+                "Taking notes",
+                "Reading aloud"
+              ],
+              "answer": 1,
+              "explanation": "A finger or pointer helps keep reading rhythm."
+            },
+            {
+              "prompt": "When can regression be useful?",
+              "options": [
+                "Always in news",
+                "Never",
+                "In difficult technical text",
+                "Only in poetry"
+              ],
+              "answer": 2,
+              "explanation": "Going back can help with difficult technical text."
+            },
+            {
+              "prompt": "What does the text recommend after twenty minutes of reading?",
+              "options": [
+                "A short break",
+                "Longer reading without pause",
+                "Stop completely",
+                "Drink strong coffee"
+              ],
+              "answer": 0,
+              "explanation": "A short break helps keep attention."
+            },
+            {
+              "prompt": "What to do when thoughts wander?",
+              "options": [
+                "Start the book from beginning",
+                "Return to last sentence and continue",
+                "Stop reading for the whole day",
+                "Read text aloud again"
+              ],
+              "answer": 1,
+              "explanation": "The text recommends returning to the last sentence without blame."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Letter K",
+            "instructions": "Count how many capital K letters are in the row.",
+            "body": "KDK TLK MKN PKR KST VKZ HK",
+            "kind": "count",
+            "answer": "8",
+            "explanation": "K appears in KDK twice and in TLK, MKN, PKR, KST, VKZ, HK."
+          },
+          {
+            "title": "Words without inner voice",
+            "instructions": "Read words visually without pronouncing. Then press Enter.",
+            "body": "forest\nbridge\nwind\nbook\nblue\nbloom\nriver\ntomorrow",
+            "kind": "practice"
+          },
+          {
+            "title": "Choice about regression",
+            "instructions": "Choose the statement that matches the text.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Regression is always harmful",
+              "Regression happens only to beginners",
+              "Regression can be useful or useless",
+              "Regression speeds reading up"
+            ],
+            "correct": 2,
+            "explanation": "Going back may help with difficult text, otherwise it wastes time."
+          }
+        ]
+      },
+      {
+        "id": "lekce-4",
+        "title": "4. Lekcja — Czytanie blokami",
+        "summary": "Bloki znaczenia i płynny ruch oczu.",
+        "reading": {
+          "text": "When we learn to read, we assemble words from letters. Later we perceive whole words. An experienced reader goes further and perceives meaning blocks. These are two, three, or more words that belong together and the eye captures at once. For example \"morning train\" or \"by the river\" form one unit.\n\nReading in blocks is faster because the eye does not stop at every word. The reader skips linking words and focuses on meaning-bearing words. Experience with language and knowledge of the topic help. Someone who knows the topic can predict what comes next.\n\nYou can practice by dividing text with vertical lines into groups of three to five words. The eye then moves from one group to another. At first it feels unnatural, but after a few days the rhythm becomes automatic. It is important to keep comprehension. If it drops too much, reduce block size or slow down.\n\nBlocks are not fixed. Short sentences are easy, long complex sentences need shorter steps. A good reader adapts pace to the text, not the other way around.",
+          "questions": [
+            {
+              "prompt": "What is a meaning block?",
+              "options": [
+                "A group of words that belong together",
+                "A paragraph of a book",
+                "A font type",
+                "A bookmark"
+              ],
+              "answer": 0,
+              "explanation": "A meaning block is several words forming one meaning unit."
+            },
+            {
+              "prompt": "Why does reading in blocks speed up reading?",
+              "options": [
+                "The eye does not stop at every word",
+                "Words disappear",
+                "The reader skips whole pages",
+                "Text is shorter"
+              ],
+              "answer": 0,
+              "explanation": "Fewer fixations mean faster progress."
+            },
+            {
+              "prompt": "What helps predict the next text?",
+              "options": [
+                "Knowledge of the topic",
+                "Larger font",
+                "Longer paragraph",
+                "Reading aloud"
+              ],
+              "answer": 0,
+              "explanation": "Topic knowledge and language experience help prediction."
+            },
+            {
+              "prompt": "What to do when comprehension drops too much with blocks?",
+              "options": [
+                "Increase speed",
+                "Reduce blocks or slow down",
+                "Stop reading",
+                "Skip paragraph"
+              ],
+              "answer": 1,
+              "explanation": "The text recommends smaller blocks or slower pace."
+            },
+            {
+              "prompt": "How should a reader choose block size?",
+              "options": [
+                "Always five words",
+                "By text length and difficulty",
+                "By page color",
+                "Randomly"
+              ],
+              "answer": 1,
+              "explanation": "Block size adapts to the text."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Meaning blocks",
+            "instructions": "Perceive each line as one meaning unit. Then press Enter.",
+            "body": "by the river\nmorning train\nin front of house\nold library\niron bridge\ngreen forest",
+            "kind": "practice"
+          },
+          {
+            "title": "Numbers greater than 50",
+            "instructions": "Count how many numbers in the row are greater than 50.",
+            "body": "14 72 38 55 91 49 63 27 80 51 44 68",
+            "kind": "count",
+            "answer": "7",
+            "explanation": "Greater than 50 are 72, 55, 91, 63, 80, 51 and 68."
+          },
+          {
+            "title": "Blocks in rhythm",
+            "instructions": "Short blocks will appear one after another. Follow them without moving your head.",
+            "body": "by the river\nin front of house\nmorning train\ngreen forest\nlong road\nnew book",
+            "kind": "blocks"
+          }
+        ]
+      },
+      {
+        "id": "lekce-5",
+        "title": "5. Lekcja — Słowa kluczowe i orientacja",
+        "summary": "Nagłówki, pierwsze zdania i słowa kluczowe.",
+        "reading": {
+          "text": "Before reading a technical text, look at its structure. Heading, subheadings, first and last sentences of paragraphs, and highlighted words reveal a lot before actual reading. This quick survey is called orientation. It takes half a minute and saves many minutes of unnecessary reading.\n\nKeywords carry the main content of a message. They are usually nouns, verbs, and numbers. Words like \"therefore\", \"however\", \"on the contrary\", or \"because\" show relations between ideas. When you learn to notice them, it is easier to keep the logic of the text.\n\nIn fast reading it is not necessary to read every sentence with the same care. The first sentence of a paragraph usually carries the main idea, the rest explains or gives examples. For a familiar topic you can skip examples. For a new or difficult topic it is better to slow down.\n\nOrientation is also useful when looking for specific information. First browse contents and index, then find the section by heading. Only then read the selected place carefully. This is called selective reading and saves the most time in practice.",
+          "questions": [
+            {
+              "prompt": "What does text structure reveal before reading?",
+              "options": [
+                "Headings and first sentences of paragraphs",
+                "Printer name",
+                "Book price",
+                "Number of pages"
+              ],
+              "answer": 0,
+              "explanation": "Orientation is helped by headings, first sentences and highlighted words."
+            },
+            {
+              "prompt": "What is a quick survey of text before reading called?",
+              "options": [
+                "Regression",
+                "Orientation",
+                "Fixation",
+                "Block"
+              ],
+              "answer": 1,
+              "explanation": "The text calls this procedure orientation."
+            },
+            {
+              "prompt": "Which words show relations between ideas?",
+              "options": [
+                "Nouns",
+                "Numbers",
+                "Connectors like however and because",
+                "Proper names"
+              ],
+              "answer": 2,
+              "explanation": "Connecting words signal relations between ideas."
+            },
+            {
+              "prompt": "Where is the main idea of a paragraph usually found?",
+              "options": [
+                "In the last word",
+                "In the first sentence",
+                "In a footnote",
+                "In the book title"
+              ],
+              "answer": 1,
+              "explanation": "The main idea is usually carried by the first sentence."
+            },
+            {
+              "prompt": "What is reading aimed at finding specific information called?",
+              "options": [
+                "Selective reading",
+                "Pre-reading",
+                "Regression",
+                "Copying"
+              ],
+              "answer": 0,
+              "explanation": "The text calls it selective reading."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Odd numbers",
+            "instructions": "Count how many odd numbers are in the row.",
+            "body": "3 8 15 22 31 40 47 56 63 70 79 88",
+            "kind": "count",
+            "answer": "6",
+            "explanation": "Odd numbers are 3, 15, 31, 47, 63 and 79."
+          },
+          {
+            "title": "Keywords",
+            "instructions": "Choose which word is a key concept for orientation in text.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Illustration",
+              "Heading",
+              "Binding",
+              "Margin"
+            ],
+            "correct": 1,
+            "explanation": "Headings help the reader orient in text."
+          },
+          {
+            "title": "First sentences",
+            "instructions": "Read first words as a whole and continue. Then press Enter.",
+            "body": "Text has structure.\nA heading reveals topic.\nKeywords carry content.\nAn example explains a claim.",
+            "kind": "practice"
+          }
+        ]
+      },
+      {
+        "id": "lekce-6",
+        "title": "6. Lekcja — Pamięć wzrokowa",
+        "summary": "Pamięć krótkotrwała, tabele i kolumny.",
+        "reading": {
+          "text": "Visual memory determines how much text we can keep in mind at once. When we read slowly, we often remember only the last word. When we learn to perceive blocks, we can remember a whole sentence. Training is simple: look briefly at a row of numbers or words and then try to repeat them.\n\nTables are a good exercise. The reader gets a grid of numbers and looks for a value or counts how many numbers meet a condition. Eyes learn to move in columns and rows without returning. Newspaper columns work similarly because they are naturally narrower than a full-page line.\n\nMemory is closely related to attention. A tired person remembers less than a rested one, even at the same speed. Therefore it is good to practice briefly but regularly. Ten minutes a day brings more than two hours once a week.\n\nMemory can be checked simply: read a paragraph, put the text away, and write down three main ideas. If you remember them, you probably read with comprehension. If not, slow down and pay attention to paragraph structure.",
+          "questions": [
+            {
+              "prompt": "What determines how much text we keep in mind at once?",
+              "options": [
+                "Visual memory",
+                "Paper color",
+                "Book length",
+                "Writing speed"
+              ],
+              "answer": 0,
+              "explanation": "The text talks about visual memory."
+            },
+            {
+              "prompt": "What are number tables for?",
+              "options": [
+                "Learning alphabet",
+                "Training eye movement and finding values",
+                "Measuring temperature",
+                "Learning to count on fingers"
+              ],
+              "answer": 1,
+              "explanation": "Tables train eyes to move and search for values."
+            },
+            {
+              "prompt": "Why are newspaper columns comfortable for eyes?",
+              "options": [
+                "They are wider than a page",
+                "They are narrower",
+                "They have no letters",
+                "They are always colorful"
+              ],
+              "answer": 1,
+              "explanation": "Narrower columns need shorter eye movement."
+            },
+            {
+              "prompt": "What is true about regular practice?",
+              "options": [
+                "Once a month is enough",
+                "Long practice is always better",
+                "Short regular practice brings more",
+                "Practice is pointless"
+              ],
+              "answer": 2,
+              "explanation": "Ten minutes daily is more useful than occasional long effort."
+            },
+            {
+              "prompt": "How to check reading with comprehension?",
+              "options": [
+                "Count pages",
+                "Put text away and write three main ideas",
+                "Read text aloud again",
+                "Measure room temperature"
+              ],
+              "answer": 1,
+              "explanation": "The text suggests recalling three main ideas without looking."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Letter M",
+            "instructions": "Count how many capital M letters are in the row.",
+            "body": "MNT KLM VMR MPL ZSM QM WKM",
+            "kind": "count",
+            "answer": "7",
+            "explanation": "M appears in MNT, KLM, VMR, MPL, ZSM, QM and WKM."
+          },
+          {
+            "title": "Numbers in grid",
+            "instructions": "Find all even numbers in the text and count them.",
+            "body": "21 34 55 68 73 86 91 102 117 120 133 146",
+            "kind": "count",
+            "answer": "6",
+            "explanation": "Even numbers are 34, 68, 86, 102, 120 and 146."
+          },
+          {
+            "title": "Columns",
+            "instructions": "Read each word separately and keep rhythm. Then press Enter.",
+            "body": "table\nmemory\nattention\npractice\nparagraph\nidea",
+            "kind": "practice"
+          },
+          {
+            "title": "Memory blocks",
+            "instructions": "Follow blocks alternating at fixed interval. Then press Enter.",
+            "body": "34 68\n86 102\n120 146\n21 55\n73 117",
+            "kind": "blocks"
+          }
+        ]
+      },
+      {
+        "id": "lekce-7",
+        "title": "7. Lekcja — Szybkie czytanie w erze komputerów",
+        "summary": "Nadmiar informacji i czytanie na ekranie.",
+        "reading": {
+          "text": "Our time offers more text than ever before. News, email, articles, and documents come from many sides. Anyone who wanted to read everything would not manage. Speed reading is therefore not only a skill for students, but increasingly a tool for everyday work with information.\n\nReading on screen is different from paper. Longer lines, smaller font, and restless surroundings tire eyes faster. It helps to enlarge text, narrow the column, and take a short pause between longer sections. It is also important to turn off notifications that distract attention.\n\nThe most important skill is selection. Before starting a long document, read the title, introduction, and conclusion. Decide whether you need the information at all. Many texts are enough to scan selectively and stop only at paragraphs that carry a new idea.\n\nA computer can also support reading. A program can measure time, show text in blocks, and store results. Technology does not replace attention. Without it, even the fastest reader remains only a visitor to a page who takes nothing away.",
+          "questions": [
+            {
+              "prompt": "Why is reading fast not enough only for school?",
+              "options": [
+                "Texts grow and selection is needed",
+                "Schools no longer exist",
+                "Paper is expensive",
+                "Books disappeared"
+              ],
+              "answer": 0,
+              "explanation": "The amount of text grows, so selection is needed."
+            },
+            {
+              "prompt": "What helps when reading on screen?",
+              "options": [
+                "Smaller font and longer lines",
+                "Enlarge text and narrow column",
+                "Turn on all notifications",
+                "Read in dark"
+              ],
+              "answer": 1,
+              "explanation": "Larger text and narrower column save eyes."
+            },
+            {
+              "prompt": "How to start with a long document?",
+              "options": [
+                "Read it all from end",
+                "Read title, introduction and conclusion",
+                "Print all pages",
+                "Skip title"
+              ],
+              "answer": 1,
+              "explanation": "A quick overview comes from title, intro and conclusion."
+            },
+            {
+              "prompt": "What can a reading program do according to text?",
+              "options": [
+                "Replace attention",
+                "Measure time and show text blocks",
+                "Write a book",
+                "Turn off computer"
+              ],
+              "answer": 1,
+              "explanation": "A program can measure time, show blocks and store results."
+            },
+            {
+              "prompt": "What remains most important even with technology?",
+              "options": [
+                "Keyboard speed",
+                "Attention",
+                "Screen size",
+                "Program price"
+              ],
+              "answer": 1,
+              "explanation": "The conclusion emphasizes attention."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Numbers above 100",
+            "instructions": "Count how many numbers in the row are greater than 100.",
+            "body": "45 120 89 150 230 75 101 99 180 64",
+            "kind": "count",
+            "answer": "5",
+            "explanation": "Above 100 are 120, 150, 230, 101 and 180."
+          },
+          {
+            "title": "Selective reading",
+            "instructions": "Choose what to do first with a long document.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Read title, introduction and conclusion",
+              "Start from last letter",
+              "Print document",
+              "Delete it"
+            ],
+            "correct": 0,
+            "explanation": "Quick survey saves time."
+          },
+          {
+            "title": "Screen blocks",
+            "instructions": "Blocks alternate in a steady rhythm. Watch them and then press Enter.",
+            "body": "enlarge text\nnarrow column\nturn off notifications\nshort pause\ntitle and intro\nchoose essentials",
+            "kind": "blocks"
+          }
+        ]
+      },
+      {
+        "id": "lekce-8",
+        "title": "8. Lekcja — Zastrzeżenia psychologiczne",
+        "summary": "Wątpliwości, niecierpliwość i zmęczenie.",
+        "reading": {
+          "text": "Objections to speed reading are common. Some say fast reading cannot enjoy a text or that a reader must skip important details. These objections make sense for poetry or very complex legal text. For ordinary news, textbooks, and documentation, however, we lose much more time by slow reading than by choosing what matters.\n\nAnother common obstacle is impatience. A beginner wants results immediately, and when speed does not change after a week, they stop practicing. Yet the brain needs time to adopt a new way of reading. Change is usually noticed only after several weeks of regular practice.\n\nInner doubts also appear during fast reading. The reader feels they do not understand and returns back. They try again slowly and the habit becomes fixed. It helps to slow down consciously instead of returning and after a short section verify what you remember. If comprehension is sufficient, continue.\n\nRest also belongs to reading. A short walk or stretch after long work relaxes eyes and mind. Training should not be punishment, but a habit that fits even a busy day.",
+          "questions": [
+            {
+              "prompt": "Where do objections to speed reading make sense?",
+              "options": [
+                "For poetry and complex legal text",
+                "For ordinary news",
+                "For textbooks",
+                "For documentation"
+              ],
+              "answer": 0,
+              "explanation": "The text mentions poetry and complex legal texts."
+            },
+            {
+              "prompt": "What is a common obstacle for beginners?",
+              "options": [
+                "Too much time",
+                "Impatience",
+                "Lack of books",
+                "Too easy text"
+              ],
+              "answer": 1,
+              "explanation": "A beginner wants results immediately."
+            },
+            {
+              "prompt": "When does change usually appear according to text?",
+              "options": [
+                "By next day",
+                "After a year",
+                "After several weeks of regular practice",
+                "Never"
+              ],
+              "answer": 2,
+              "explanation": "The brain needs several weeks of regular practice."
+            },
+            {
+              "prompt": "What should a reader do instead of returning when unsure?",
+              "options": [
+                "Slow down consciously and verify comprehension",
+                "Stop completely",
+                "Read whole text again",
+                "Move to another book"
+              ],
+              "answer": 0,
+              "explanation": "A short comprehension check is more useful than returning after every sentence."
+            },
+            {
+              "prompt": "What does the text recommend after long work?",
+              "options": [
+                "Coffee",
+                "Walk or stretch",
+                "Another hour without pause",
+                "Sleep all day"
+              ],
+              "answer": 1,
+              "explanation": "A short walk or stretch relaxes eyes and mind."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Letter P",
+            "instructions": "Count how many capital P letters are in the row.",
+            "body": "PQR TKP LPM SNP PWR KPT ZP",
+            "kind": "count",
+            "answer": "7",
+            "explanation": "P appears in PQR, TKP, LPM, SNP, PWR, KPT and ZP."
+          },
+          {
+            "title": "Comprehension check",
+            "instructions": "Choose what helps against unnecessary returning.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Slow down consciously and verify what you remember",
+              "Return after every sentence",
+              "Read only aloud",
+              "Stop reading"
+            ],
+            "correct": 0,
+            "explanation": "A short comprehension check is more useful than returning after every sentence."
+          },
+          {
+            "title": "Calm words",
+            "instructions": "Read words in whole groups and then press Enter.",
+            "body": "calm pace\nregular practice\nshort break\nconscious attention\nordinary news\nnew habit",
+            "kind": "practice"
+          }
+        ]
+      },
+      {
+        "id": "lekce-9",
+        "title": "9. Lekcja — Różne teksty, różne tempo",
+        "summary": "Literatura, tekst techniczny, wiadomości i tabele.",
+        "reading": {
+          "text": "Not everything can be read at the same speed. A novel requires empathy with characters and attention to style. Poems are read slowly because rhythm and imagery do not tolerate rush. The answer to how fast to read is never complete without asking what we want from the text. We read differently for experience than for information.\n\nA technical article usually has a clear structure: introduction, methods, results, and conclusion. A reader looking for a specific fact can first scan conclusion and tables and only then return to methods. When studying a new field, it is better to read slowly and take notes. Speed reading is a tool, not a goal.\n\nNewspapers and magazines combine messages of different importance. A short news item often answers basic questions: who, what, when, where, and why. The first paragraph is usually most important. Longer reports and interviews need more time, especially when we care about opinion or story.\n\nTables, timetables, and lists are not read like sentences. We look for a value or column. Eyes move across rows, but attention focuses only on the place that answers our query. For each type of text, a different pace and method is suitable.",
+          "questions": [
+            {
+              "prompt": "Why are poems read slowly?",
+              "options": [
+                "Because of rhythm and imagery",
+                "Because they are short",
+                "Because they are in foreign language",
+                "Because law requires it"
+              ],
+              "answer": 0,
+              "explanation": "The text mentions rhythm and imagery."
+            },
+            {
+              "prompt": "What does a technical article typically contain?",
+              "options": [
+                "Introduction, methods, results and conclusion",
+                "Only poems",
+                "Only pictures",
+                "Menu"
+              ],
+              "answer": 0,
+              "explanation": "The text describes this usual structure of a technical article."
+            },
+            {
+              "prompt": "Which paragraph of news is usually most important?",
+              "options": [
+                "Last",
+                "First",
+                "Middle",
+                "None"
+              ],
+              "answer": 1,
+              "explanation": "The first paragraph usually carries the most important information."
+            },
+            {
+              "prompt": "How to read tables and timetables?",
+              "options": [
+                "Like a novel from start to end",
+                "Look for a value or column by query",
+                "Read every number aloud",
+                "Do not read them at all"
+              ],
+              "answer": 1,
+              "explanation": "In tables we look for a specific value."
+            },
+            {
+              "prompt": "What is true about speed reading according to text?",
+              "options": [
+                "It is a goal in itself",
+                "It is a tool, not a goal",
+                "It is only for poetry",
+                "It replaces study"
+              ],
+              "answer": 1,
+              "explanation": "The lesson conclusion emphasizes that speed reading is a tool."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Multiples of three",
+            "instructions": "Count how many numbers in the row are divisible by three.",
+            "body": "6 10 15 22 27 31 34 42 45 51 58 66",
+            "kind": "count",
+            "answer": "7",
+            "explanation": "Divisible by three: 6, 15, 27, 42, 45, 51 and 66."
+          },
+          {
+            "title": "Text type",
+            "instructions": "Choose what is suitable for a poem.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Slow reading because of rhythm and imagery",
+              "Quick reading in five seconds",
+              "Skip all verses",
+              "Read only title"
+            ],
+            "correct": 0,
+            "explanation": "A poem requires slower reading."
+          },
+          {
+            "title": "Table in rhythm",
+            "instructions": "Follow number pairs shown in sequence.",
+            "body": "6 15\n27 42\n45 51\n58 66\n10 22",
+            "kind": "blocks"
+          }
+        ]
+      },
+      {
+        "id": "lekce-10",
+        "title": "10. Lekcja — Podsumowanie i plan",
+        "summary": "Zasady i plan dalszego treningu.",
+        "reading": {
+          "text": "Ten lessons passed quickly. Let us recall the main principles. Reading speed is measured in words per minute, but without comprehension it is worthless. Eyes learn to stop less and perceive a wider field of view. Inner speech can be reduced by following text and keeping rhythm. Meaning blocks allow reading more words at once. Orientation by headings and first sentences saves time before reading itself.\n\nWhen reading on screen, enlarge font, narrow the column, and turn off notifications. For long documents start with introduction and conclusion. For fiction and poetry, slow down and let the text work. Speed reading is a tool used according to situation.\n\nTo keep the skill, ten to fifteen minutes several times a week is enough. It is good to alternate timed reading with questions, field-of-view exercises, and reading for pleasure. Each week you can record how speed and comprehension changed. Progress does not have to be even; regularity matters.\n\nFinally, compare your result from the first days with the last lesson. This comparison will show what the course brought you. Continue at your own pace and return to harder texts whenever you want.",
+          "questions": [
+            {
+              "prompt": "What is worthless without comprehension according to text?",
+              "options": [
+                "Reading speed",
+                "Page color",
+                "Book length",
+                "Number of lessons"
+              ],
+              "answer": 0,
+              "explanation": "Speed without comprehension is worthless."
+            },
+            {
+              "prompt": "What can be reduced by following text and keeping rhythm?",
+              "options": [
+                "Field of view",
+                "Inner speech",
+                "Font",
+                "Chapters"
+              ],
+              "answer": 1,
+              "explanation": "The text talks about reducing inner speech."
+            },
+            {
+              "prompt": "How should a reader approach fiction and poetry?",
+              "options": [
+                "Slow down and let text work",
+                "Skip all descriptions",
+                "Read only headings",
+                "Read as fast as possible"
+              ],
+              "answer": 0,
+              "explanation": "For fiction and poetry it is good to slow down."
+            },
+            {
+              "prompt": "How long and how often is enough to keep the skill?",
+              "options": [
+                "Ten to fifteen minutes several times a week",
+                "One whole day once a year",
+                "Five hours every day",
+                "Never needed"
+              ],
+              "answer": 0,
+              "explanation": "The text recommends ten to fifteen minutes several times a week."
+            },
+            {
+              "prompt": "What does comparing first and last measurement show?",
+              "options": [
+                "What the course brought you",
+                "How many pages book has",
+                "How fast you type",
+                "How much light is in room"
+              ],
+              "answer": 0,
+              "explanation": "Comparing results shows the course benefit."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Final count",
+            "instructions": "Count how many numbers in the row are less than 50.",
+            "body": "12 67 34 89 45 21 78 39 56 43 92 15",
+            "kind": "count",
+            "answer": "7",
+            "explanation": "Less than 50 are 12, 34, 45, 21, 39, 43 and 15."
+          },
+          {
+            "title": "Main principle",
+            "instructions": "Choose the main idea of the whole course.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Speed without comprehension is worthless",
+              "It is best to read every letter separately",
+              "Books should not be read",
+              "Always read aloud"
+            ],
+            "correct": 0,
+            "explanation": "Comprehension is more important than speed alone."
+          },
+          {
+            "title": "Final blocks",
+            "instructions": "Follow blocks alternating in a steady rhythm.",
+            "body": "speed and comprehension\nwider field of view\nmeaning blocks\ntext orientation\nregular practice\nown pace",
+            "kind": "blocks"
+          }
+        ]
+      }
+    ]
+  }
+]

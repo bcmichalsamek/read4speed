@@ -1,0 +1,471 @@
+[
+  {
+    "id": "rychlocteni-2026-soutez",
+    "title": "Szybkie czytanie 2026 — trening konkursowy",
+    "description": "Krótki kurs konkursowy do porównania wyników: 6 testów różnego rodzaju, czytanie na czas, rozumienie i dokładność. Dla osób, które chcą się sprawdzić.",
+    "language": "pl",
+    "github": null,
+    "installed": true,
+    "path": "builtin",
+    "lessons": [
+      {
+        "id": "soutez-1-sprint",
+        "title": "Test 1 — Sprint (krótki tekst)",
+        "summary": "Krótki tekst na czas. Cel: szybkość bez utraty sensu.",
+        "reading": {
+          "text": "A note hung on the city library door: closed today due to lighting replacement. Still, several people stopped outside. One came to return a novel that was already a week overdue. Another only wanted to read the newspaper in peace. The third was waiting for a friend and had no idea the library was closed. The librarian came out, explained the situation, and suggested where to go. In five minutes everything was clear and the small line dissolved. The fastest information is the one that is brief and accurate.",
+          "questions": [
+            {
+              "prompt": "Why was the library closed?",
+              "options": [
+                "Lighting replacement",
+                "Inventory",
+                "Holiday",
+                "Water leak"
+              ],
+              "answer": 0,
+              "explanation": "The note said lighting replacement."
+            },
+            {
+              "prompt": "What did the first person want to return?",
+              "options": [
+                "A newspaper",
+                "A novel",
+                "A magazine",
+                "A card"
+              ],
+              "answer": 1,
+              "explanation": "He came to return a novel."
+            },
+            {
+              "prompt": "How many people stopped outside?",
+              "options": [
+                "Several",
+                "Two",
+                "A hundred",
+                "Nobody"
+              ],
+              "answer": 0,
+              "explanation": "The text says several people."
+            },
+            {
+              "prompt": "What did the librarian do?",
+              "options": [
+                "Left without explaining",
+                "Explained and advised",
+                "Called police",
+                "Opened a window"
+              ],
+              "answer": 1,
+              "explanation": "She explained the situation and advised people."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Word count",
+            "instructions": "Count how many words are in this line (type the number).",
+            "body": "Fast reading needs calm and a clear goal.",
+            "kind": "count",
+            "answer": "8",
+            "explanation": "The line has 8 words."
+          },
+          {
+            "title": "Sprint blocks",
+            "instructions": "Watch the blocks. Do not go back.",
+            "body": "short message\nclear goal\naccurate answer\ncalm mind",
+            "kind": "blocks"
+          }
+        ]
+      },
+      {
+        "id": "soutez-2-detail",
+        "title": "Test 2 — Polowanie na szczegóły",
+        "summary": "Dłuższy tekst z liczbami i nazwami. Cel: dokładność.",
+        "reading": {
+          "text": "On Saturday, March 14, a city orienteering race took place. The start was at the square at 9:30, and the first runners reached the finish shortly after ten. The route was 4.2 kilometers long and had eight checkpoints. 126 people registered, but only 118 showed up at the start. The youngest participant was 12 years old, the oldest 71. The weather was cold, around six degrees, with a light wind. The organizers prepared tea, water, and simple snacks. Results were posted at 12:15 on the school notice board. Nobody was injured and the race ended without complaints.",
+          "questions": [
+            {
+              "prompt": "When did the race start?",
+              "options": [
+                "9:30",
+                "10:00",
+                "8:15",
+                "12:15"
+              ],
+              "answer": 0,
+              "explanation": "The start was at 9:30."
+            },
+            {
+              "prompt": "How many checkpoints were there?",
+              "options": [
+                "6",
+                "8",
+                "10",
+                "12"
+              ],
+              "answer": 1,
+              "explanation": "The route had eight checkpoints."
+            },
+            {
+              "prompt": "How many people showed up at the start?",
+              "options": [
+                "126",
+                "118",
+                "71",
+                "112"
+              ],
+              "answer": 1,
+              "explanation": "126 registered, 118 showed up."
+            },
+            {
+              "prompt": "How long was the route?",
+              "options": [
+                "2.4 km",
+                "4.2 km",
+                "8 km",
+                "12 km"
+              ],
+              "answer": 1,
+              "explanation": "The route was 4.2 kilometers."
+            },
+            {
+              "prompt": "Where were results posted?",
+              "options": [
+                "At the square",
+                "At the school",
+                "In the library",
+                "At city hall"
+              ],
+              "answer": 1,
+              "explanation": "On the school notice board."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Find the number",
+            "instructions": "Count how many numbers in the row are greater than 20.",
+            "body": "7 21 19 30 5 44 18 25 2 60",
+            "kind": "count",
+            "answer": "5",
+            "explanation": "Greater than 20: 21, 30, 44, 25, 60."
+          },
+          {
+            "title": "Detail choice",
+            "instructions": "Choose the correct answer.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "In detail reading it helps to return to numbers in text",
+              "It is better to guess numbers",
+              "Names do not matter",
+              "Detail reading means reading without attention"
+            ],
+            "correct": 0,
+            "explanation": "Details require accuracy."
+          }
+        ]
+      },
+      {
+        "id": "soutez-3-scan",
+        "title": "Test 3 — Skanowanie",
+        "summary": "Szybkie szukanie wzoru w rzędach. Cel: ruch oczu i odporność na błędy.",
+        "reading": {
+          "text": "When scanning, you do not look for the meaning of every word. You look for a shape, number, or symbol that matches the task. Eyes move quickly across lines and the brain filters noise. It is similar to looking for a name in a list or a price on a receipt. Errors appear when the reader gets tired and starts seeing what they expect. A short rhythm, a clear task, and a final check help. Competitive scanning is not about feeling fast, but about the number of correct finds per time.",
+          "questions": [
+            {
+              "prompt": "What is the goal of scanning?",
+              "options": [
+                "Understand every word",
+                "Find a target shape or symbol",
+                "Memorize the whole text",
+                "Read aloud"
+              ],
+              "answer": 1,
+              "explanation": "Scanning looks for a specific pattern."
+            },
+            {
+              "prompt": "When does an error appear according to the text?",
+              "options": [
+                "When the task is clear",
+                "When tired and seeing expectations",
+                "When text is short",
+                "When there is light"
+              ],
+              "answer": 1,
+              "explanation": "Fatigue makes expectation replace perception."
+            },
+            {
+              "prompt": "What matters in competitive scanning?",
+              "options": [
+                "Feeling fast",
+                "Number of correct finds",
+                "Text length",
+                "Paper color"
+              ],
+              "answer": 1,
+              "explanation": "Correct finds matter."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Letter A",
+            "instructions": "Count all capital letters A in the row.",
+            "body": "A K L A M N A P Q R A T A U V A",
+            "kind": "count",
+            "answer": "6",
+            "explanation": "A appears 6 times."
+          },
+          {
+            "title": "Even numbers",
+            "instructions": "Count how many even numbers are in the row.",
+            "body": "11 24 35 42 57 68 73 80 91 102",
+            "kind": "count",
+            "answer": "5",
+            "explanation": "Even: 24, 42, 68, 80, 102."
+          },
+          {
+            "title": "Scanning blocks",
+            "instructions": "Watch the blocks and mentally look for number shapes.",
+            "body": "A-24-K\nM-35-P\nR-42-T\nU-68-V\nX-80-Z",
+            "kind": "blocks"
+          }
+        ]
+      },
+      {
+        "id": "soutez-4-pamet",
+        "title": "Test 4 — Pamięć po przeczytaniu",
+        "summary": "Czytanie z naciskiem na zapamiętanie. Cel: odtworzyć kluczowe dane.",
+        "reading": {
+          "text": "The expedition left on Thursday morning. In the backpack there were three maps, two headlamps, and one first-aid kit. The first stop was at the bridge, the second at the lookout tower. The group leader was named Martin and he recorded the time. The group walked seven kilometers in the morning and only four in the afternoon. They slept in a cabin with eight beds. In the morning it rained, but the plan did not change: the return was set for Sunday before noon.",
+          "questions": [
+            {
+              "prompt": "How many maps did the expedition have?",
+              "options": [
+                "One",
+                "Two",
+                "Three",
+                "Four"
+              ],
+              "answer": 2,
+              "explanation": "The text says three maps."
+            },
+            {
+              "prompt": "What was the leader's name?",
+              "options": [
+                "Petr",
+                "Martin",
+                "Karel",
+                "Jan"
+              ],
+              "answer": 1,
+              "explanation": "The leader was Martin."
+            },
+            {
+              "prompt": "How many kilometers did the group walk in the morning?",
+              "options": [
+                "4",
+                "7",
+                "8",
+                "10"
+              ],
+              "answer": 1,
+              "explanation": "Seven kilometers in the morning."
+            },
+            {
+              "prompt": "When was the return planned?",
+              "options": [
+                "Saturday evening",
+                "Sunday before noon",
+                "Monday morning",
+                "Friday"
+              ],
+              "answer": 1,
+              "explanation": "Sunday before noon."
+            },
+            {
+              "prompt": "How many beds were in the cabin?",
+              "options": [
+                "6",
+                "7",
+                "8",
+                "9"
+              ],
+              "answer": 2,
+              "explanation": "There were eight beds."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Remember the row",
+            "instructions": "Read the row, cover it mentally, and type how many numbers it contains.",
+            "body": "14 9 27 3 18 6 31",
+            "kind": "count",
+            "answer": "7",
+            "explanation": "The row has 7 numbers."
+          },
+          {
+            "title": "Memory block",
+            "instructions": "Watch the blocks. Try to recall the last one.",
+            "body": "bridge\nlookout\ncabin\nSunday",
+            "kind": "blocks"
+          }
+        ]
+      },
+      {
+        "id": "soutez-5-tlak",
+        "title": "Test 5 — Rozumienie pod presją",
+        "summary": "Dłuższy tekst i pytania o główną myśl i szczegół. Cel: spokój pod czasem.",
+        "reading": {
+          "text": "A small company was trying to understand why it was losing customers. The owner thought the problem was price. But after reading emails and checkout notes, he found something else. People complained about slow replies and unclear delivery times. Price was only third on the list. The company set a simple rule: reply to a message within one day and state the delivery time right away. After a month complaints dropped and customers started returning. The offer did not change; the certainty the company provided did.",
+          "questions": [
+            {
+              "prompt": "What did the owner originally think?",
+              "options": [
+                "The problem was price",
+                "The logo color",
+                "Too few workers",
+                "Need a bigger warehouse"
+              ],
+              "answer": 0,
+              "explanation": "He thought the problem was price."
+            },
+            {
+              "prompt": "What was the main problem according to messages?",
+              "options": [
+                "High price",
+                "Slow replies and unclear delivery times",
+                "Small selection",
+                "Long opening hours"
+              ],
+              "answer": 1,
+              "explanation": "Customers complained about slow replies and unclear delivery times."
+            },
+            {
+              "prompt": "What rule did the company set?",
+              "options": [
+                "Do not answer emails",
+                "Reply within one day and state delivery time",
+                "Raise prices",
+                "Cancel orders"
+              ],
+              "answer": 1,
+              "explanation": "Reply within a day and give a clear delivery time."
+            },
+            {
+              "prompt": "What changed according to the conclusion?",
+              "options": [
+                "The offer",
+                "Certainty for customers",
+                "Number of products",
+                "Company address"
+              ],
+              "answer": 1,
+              "explanation": "The certainty provided by the company changed."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Count letter E",
+            "instructions": "Count how many times capital E appears in the text.",
+            "body": "E M A I L E D E N E S E T",
+            "kind": "count",
+            "answer": "5",
+            "explanation": "E appears 5 times."
+          },
+          {
+            "title": "Strategy choice",
+            "instructions": "Choose the best competition strategy.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Read the same way regardless of task",
+              "Choose speed and control based on the task",
+              "Guess answers without reading",
+              "Skip all questions"
+            ],
+            "correct": 1,
+            "explanation": "Competition requires choosing pace by task."
+          }
+        ]
+      },
+      {
+        "id": "soutez-6-finale",
+        "title": "Test 6 — Finał (mix)",
+        "summary": "Końcowy mix: szybkość, szczegół, decyzja. Porównaj swój wynik.",
+        "reading": {
+          "text": "The final test measures more than speed. It also measures whether you can choose the right approach. Sometimes it is better to read smoothly, other times to stop at a number or name. A competitive reader watches time but does not panic. When unsure, they return only to the place where the answer is. After six tests you have enough data: times, scores, and error types. From this you can see whether details slip away or whether you slow down unnecessarily. The good news is that both can be trained.",
+          "questions": [
+            {
+              "prompt": "What does the final test measure besides speed?",
+              "options": [
+                "Eye color",
+                "Choosing the right approach",
+                "Number of pages in a book",
+                "Font height"
+              ],
+              "answer": 1,
+              "explanation": "It measures choosing the right approach."
+            },
+            {
+              "prompt": "What does a competitive reader do when unsure?",
+              "options": [
+                "Panics",
+                "Returns to the place with the answer",
+                "Quits",
+                "Guesses without reading"
+              ],
+              "answer": 1,
+              "explanation": "They return only to the relevant place."
+            },
+            {
+              "prompt": "What do you have after six tests?",
+              "options": [
+                "Only a feeling",
+                "Times, scores, and error types",
+                "Only page count",
+                "Nothing"
+              ],
+              "answer": 1,
+              "explanation": "The text lists times, scores, and error types."
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "title": "Final count",
+            "instructions": "Count how many numbers in the row are less than 10.",
+            "body": "3 12 8 15 1 20 9 4 11 7",
+            "kind": "count",
+            "answer": "6",
+            "explanation": "Less than 10: 3, 8, 1, 9, 4, 7."
+          },
+          {
+            "title": "Final choice",
+            "instructions": "Choose the best conclusion.",
+            "body": "",
+            "kind": "choice",
+            "options": [
+              "Result is random and training does not help",
+              "Errors show what to train next",
+              "Speed is the only value",
+              "Detail never matters"
+            ],
+            "correct": 1,
+            "explanation": "Error types guide further training."
+          },
+          {
+            "title": "Final blocks",
+            "instructions": "Final focus: watch the blocks.",
+            "body": "time\naccuracy\ncalm\nmethod\nscore\nimprovement",
+            "kind": "blocks"
+          }
+        ]
+      }
+    ]
+  }
+]
