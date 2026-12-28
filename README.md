@@ -1,22 +1,41 @@
 # read4speed
 
-A faithful recreation and documentation of a famous Czech 1980s TV educational serial about **speed reading mental training**. The serial contained real working exercise programs for ZX Spectrum that were broadcast on TV. The author (Bc. Michal Samek) completed it as a child and has used it daily for 35+ years, which enabled the ability to read and "parse" much larger text blocks — described as "SIMD for MIND."
+A Rust-based course manager for the speed reading training materials (1980s Czech TV serial, ZX Spectrum exercise programs).
+
+## What it does
+- **List** installed courses
+- **Install** courses from GitHub (`owner/repo`)
+- **Run** a course by ID or number
+
+Course data is stored in `~/.read4speed/courses.json` (default JSON format).
 
 ## Author
 - **Name:** Bc. Michal Samek
 - **Email:** bc.michal.samek@gmail.com
 
-## AI Development Context
-- **Toolchain:** opencode 2 (almost vanilla) — standard OpenCode with minimal customizations.
-- **Models:** Free opencode / openrouter models. Deliberately avoids well-known dominant models; currently not using DeepSeek as the default.
-- **Cloud/infrastructure:** Local-first, cloud-light. No orchestra of agents, no complex orchestration pipelines.
-- **Workflow:** Tasks defined and driven by `/goal`. No additional orchestration frameworks or custom agent pipelines.
-- **Testing:** Utilizes free model testing capabilities within the opencode framework.
+## Rust TUI / CLI course app
+A minimal Rust CLI application (`read4speed`) manages courses stored in a JSON file. The app is being built out from a minimal functional core: course data model, list, install (GitHub), and run.
 
-## Repository purpose
-This preserves and documents the speed reading course and ZX Spectrum exercise programs from the 1980s TV serial. The author's 35+ years of daily use demonstrates the effectiveness of the method. The "SIMD for MIND" effect: trained ability to parse large text blocks quickly.
+Commands:
+- `read4speed` — show help
+- `read4speed list` — list installed courses
+- `read4speed install <owner/repo>` — install a course from GitHub
+- `read4speed run <id-or-number>` — run a course
+
+## Data format (courses.json)
+Each course is a JSON object:
+```json
+{
+  "id": "example-course",
+  "title": "Example Course",
+  "description": "First exercise description",
+  "github": "owner/repo",
+  "installed": true,
+  "path": null
+}
+```
 
 ## Important notes
-- Do not assume this is a standard software project with typical build/test/lint pipelines.
 - Do not remove or alter the author attribution (Bc. Michal Samek).
 - Do not change the fundamental premise about speed reading effectiveness.
+- This is not a standard software project with typical build/test/lint pipelines (yet).
