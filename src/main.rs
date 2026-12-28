@@ -1,131 +1,14 @@
 use std::env;
-use std::io::{self, IsTerminal};
-use std::path::{Path, PathBuf};
+use std::io::IsTerminal;
 
 use crossterm::event::{self, Event, KeyCode, KeyEvent, KeyEventKind};
 use ratatui::widgets::Paragraph;
-use serde::{Deserialize, Serialize};
 
-/// Course data structure — minimal description lang/database
-#[derive(Debug, Clone, Serialize, Deserialize)]
-struct Course {
-    id: String,
-    title: String,
-    description: String,
-    github: Option<String>,
-    installed: bool,
-    path: Option<String>,
-}
+mod model;
+mod store;
 
-/// Path for course data: ~/.read4speed/courses.json
-fn data_path() -> PathBuf {
-    #[cfg(target_os = "windows")]
-    let home = std::env::var("USERPROFILE").unwrap_or_default();
-    #[cfg(not(target_os = "windows"))]
-    let home = std::env::var("HOME").unwrap_or_default();
-    PathBuf::from(home).join(".read4speed").join("courses.json")
-}
-
-fn ensure_data_dir() {
-    if let Some(parent) = data_path().parent() {
-        let _ = std::fs::create_dir_all(parent);
-    }
-}
-
-fn load_courses() -> Vec<Course> {
-    if let Ok(data) = std::fs::read_to_string(data_path()) {
-        serde_json::from_str(&data).unwrap_or_default()
-    } else {
-        vec![]
-    }
-}
-
-fn save_courses(courses: &[Course]) {
-    ensure_data_dir();
-    if let Some(p) = data_path().parent() {
-        let _ = std::fs::create_dir_all(p);
-    }
-    let _ = std::fs::write(&data_path(), serde_json::to_string_pretty(courses).unwrap_or_default());
-}
-
-/// Recursively find a file by name under a directory.
-fn find_file_recursive(dir: &Path, name: &str) -> Option<PathBuf> {
-    if dir.is_file() {
-        if dir.file_name().map(|f| f == name).unwrap_or(false) {
-            return Some(dir.to_path_buf());
-        }
-        return None;
-    }
-    if let Ok(entries) = std::fs::read_dir(dir) {
-        for entry in entries.flatten() {
-            let path = entry.path();
-            if let Some(found) = find_file_recursive(&path, name) {
-                return Some(found);
-            }
-        }
-    }
-    None
-}
-
-/// Clone a repo (GitHub URL or local path) and merge its courses.json into the local data.
-fn install_from_git(repo: &str) -> io::Result<Vec<Course>> {
-    // Determine URL: if it looks like a path, use as-is; otherwise assume owner/repo on GitHub.
-    let url = if repo.contains("://") || repo.starts_with('/') || repo.starts_with('.') {
-        repo.to_string()
-    } else {
-        format!("https://github.com/{repo}.git")
-    };
-
-    // Create a unique temp directory for the clone
-    let tmp = std::env::temp_dir().join(format!("read4speed-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&tmp);
-
-    // Clone
-    let status = std::process::Command::new("git")
-        .args(["clone", "--depth", "1", &url])
-        .arg(&tmp)
-        .status()
-        .map_err(|e| io::Error::new(io::ErrorKind::Other, e.to_string()))?;
-    if !status.success() {
-        let _ = std::fs::remove_dir_all(&tmp);
-        return Err(io::Error::new(io::ErrorKind::Other, format!("git clone failed for {repo}")));
-    }
-
-    // Find courses.json in the cloned repo
-    let courses_json_path = match find_file_recursive(&tmp, "courses.json") {
-        Some(p) => p,
-        None => {
-            let _ = std::fs::remove_dir_all(&tmp);
-            return Err(io::Error::new(io::ErrorKind::Other, format!("courses.json not found in {repo}")));
-        }
-    };
-
-    // Parse courses.json (expect a JSON array of Course objects)
-    let content = std::fs::read_to_string(&courses_json_path)
-        .map_err(|e| io::Error::new(io::ErrorKind::Other, e.to_string()))?;
-    let mut fetched: Vec<Course> = serde_json::from_str(&content)
-        .map_err(|e| io::Error::new(io::ErrorKind::Other, format!("failed to parse courses.json: {e}")))?;
-
-    // Mark courses as installed and set their source repo
-    for c in fetched.iter_mut() {
-        c.installed = true;
-        c.path = Some(repo.to_string());
-    }
-
-    // Merge into local data (dedup by id, keep first occurrence)
-    let mut courses = load_courses();
-    for c in fetched {
-        if !courses.iter().any(|x| x.id == c.id) {
-            courses.push(c);
-        }
-    }
-    save_courses(&courses);
-
-    // Cleanup
-    let _ = std::fs::remove_dir_all(&tmp);
-
-    Ok(courses)
-}
+use model::Course;
+use store::{install_from_git, load_courses};
 
 fn first_line(s: &str) -> String {
     s.lines().next().unwrap_or("").trim().to_string()
@@ -279,6 +162,16 @@ fn detail_text(state: &AppState) -> String {
         s.push_str(&format!("Description: {}\n", first_line(&c.description)));
         s.push_str(&format!("GitHub: {}\n", c.github.as_deref().unwrap_or("-")));
         s.push_str(&format!("Path: {}\n", c.path.as_deref().unwrap_or("-")));
+        s.push_str(&format!(
+            "Language: {}\n",
+            c.language.as_deref().unwrap_or("-")
+        ));
+        s.push_str(&format!("Lessons: {}\n", c.lessons.len()));
+        if !c.lessons.is_empty() {
+            for (i, lesson) in c.lessons.iter().enumerate() {
+                s.push_str(&format!("  {}. {}\n", i + 1, lesson.title));
+            }
+        }
         s.push_str("Keys: j/k move, Esc back, r run, q quit\n");
     } else {
         s.push_str("No course selected.\n");
@@ -423,17 +316,21 @@ mod tests {
                 id: "first".into(),
                 title: "First course".into(),
                 description: "First description\nmore".into(),
+                language: Some("cs".into()),
                 github: Some("owner/repo".into()),
                 installed: true,
                 path: None,
+                lessons: vec![],
             },
             Course {
                 id: "second".into(),
                 title: "Second course".into(),
                 description: "Second description".into(),
+                language: None,
                 github: None,
                 installed: true,
                 path: None,
+                lessons: vec![],
             },
         ]
     }
